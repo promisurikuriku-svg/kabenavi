@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-title" content="壁ナビ" />
   <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="" />
   <link id="favicon" rel="icon" type="image/png" href="" />
-  <title>壁ナビ - 大学生のための扶養＆シフト逆算</title>
+  <title>壁ナビ - 社会保険＆税金のW扶養・損得シミュレーター</title>
 
   <!-- 専用アプリアイコンの自動生成（SVG -> PNG変換） -->
   <script>
@@ -48,8 +48,11 @@
       --primary: #2563eb;
       --primary-light: #eff6ff;
       --success: #059669;
-      --warning: #f59e0b;
-      --danger: #ef4444;
+      --success-bg: #ecfdf5;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
       --bg: #f1f5f9;
       --card: #ffffff;
       --text: #0f172a;
@@ -59,48 +62,95 @@
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif; -webkit-tap-highlight-color: transparent; }
     body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 84px; }
     
-    header { background: var(--card); padding: 14px 18px; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; }
-    .app-title { font-size: 19px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
-    .year-select { padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); font-weight: 700; font-size: 14px; background: var(--bg); color: var(--text); }
+    header { background: var(--card); padding: 12px 16px; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .app-title { font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+    .header-right { display: flex; align-items: center; gap: 8px; }
+    .year-select { padding: 6px 8px; border-radius: 8px; border: 1px solid var(--border); font-weight: 700; font-size: 13px; background: var(--bg); color: var(--text); }
+    .sync-badge { font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 99px; background: #f1f5f9; color: var(--sub); }
+    .sync-badge.online { background: #dcfce7; color: #166534; }
 
     .container { max-width: 480px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
     .tab-content { display: none; flex-direction: column; gap: 14px; }
     .tab-content.active { display: flex; }
-    .card { background: var(--card); border-radius: 16px; padding: 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    .card { background: var(--card); border-radius: 16px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
     .label { font-size: 12px; color: var(--sub); font-weight: 700; margin-bottom: 8px; display: block; }
 
-    .wall-group { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-    .wall-btn { padding: 9px 4px; border: 1px solid var(--border); background: #fff; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; color: var(--text); transition: 0.15s; }
-    .wall-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .custom-wall { margin-top: 10px; display: none; gap: 8px; }
-    .custom-wall.show { display: flex; }
+    /* W扶養ステータスカード */
+    .status-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .status-box { border-radius: 12px; padding: 12px; border: 1px solid var(--border); background: #f8fafc; }
+    .status-box.ok { background: var(--success-bg); border-color: #a7f3d0; }
+    .status-box.warn { background: var(--warning-bg); border-color: #fde68a; }
+    .status-box.ng { background: var(--danger-bg); border-color: #fecaca; }
+    .status-title { font-size: 11px; font-weight: 700; color: var(--sub); margin-bottom: 4px; display: flex; align-items: center; justify-content: space-between; }
+    .status-badge { font-size: 13px; font-weight: 800; margin-bottom: 4px; }
+    .status-box.ok .status-badge { color: var(--success); }
+    .status-box.warn .status-badge { color: var(--warning); }
+    .status-box.ng .status-badge { color: var(--danger); }
+    .status-detail { font-size: 11px; color: var(--text); line-height: 1.4; }
+    .sub-tax-bar { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); display: flex; justify-content: space-between; font-size: 11px; color: var(--sub); }
 
-    .gauge-box { text-align: center; padding: 6px 0; }
+    /* 損失シミュレーター＆アドバイスカード */
+    .loss-summary { background: #f8fafc; border-radius: 12px; padding: 12px; border: 1px solid var(--border); margin-bottom: 10px; }
+    .loss-summary.danger { background: var(--danger-bg); border-color: #fecaca; }
+    .loss-summary.safe { background: var(--primary-light); border-color: #bfdbfe; }
+    .loss-row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; padding: 4px 0; }
+    .loss-row.total { border-top: 1px solid rgba(0,0,0,0.08); margin-top: 6px; padding-top: 8px; font-weight: 800; font-size: 13px; }
+    .advice-box { background: #fffbeb; border-left: 4px solid var(--warning); border-radius: 8px; padding: 11px 12px; font-size: 12px; line-height: 1.55; color: #78350f; }
+    .advice-box.info { background: #eff6ff; border-left-color: var(--primary); color: #1e3a8a; }
+    .advice-box.alert { background: #fef2f2; border-left-color: var(--danger); color: #7f1d1d; }
+    .advice-title { font-weight: 800; margin-bottom: 4px; display: flex; align-items: center; gap: 4px; font-size: 12px; }
+    .recovery-pill { margin-top: 8px; background: #ffffff; border: 1px solid rgba(0,0,0,0.08); border-radius: 8px; padding: 8px 10px; font-size: 11px; color: var(--text); font-weight: 700; }
+
+    /* 基準切り替えセグメント */
+    .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--bg); padding: 4px; border-radius: 10px; margin-bottom: 12px; }
+    .mode-btn { padding: 7px 6px; border: none; border-radius: 8px; font-size: 12px; font-weight: 700; background: transparent; color: var(--sub); cursor: pointer; }
+    .mode-btn.active { background: var(--card); color: var(--primary); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+
+    /* メインゲージ */
+    .gauge-box { text-align: center; padding: 4px 0; }
     .badge { display: inline-block; padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; background: var(--primary-light); color: var(--primary); margin-bottom: 6px; }
-    .remaining-hours { font-size: 38px; font-weight: 800; color: var(--primary); line-height: 1.2; margin: 4px 0; letter-spacing: -0.5px; }
-    .remaining-money { font-size: 16px; font-weight: 700; color: var(--text); }
-    .bar-bg { width: 100%; height: 14px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin: 16px 0 8px; }
+    .remaining-hours { font-size: 36px; font-weight: 800; color: var(--primary); line-height: 1.2; margin: 4px 0; letter-spacing: -0.5px; }
+    .remaining-money { font-size: 15px; font-weight: 700; color: var(--text); }
+    .bar-bg { width: 100%; height: 14px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin: 14px 0 8px; }
     .bar-fill { height: 100%; background: var(--primary); transition: width 0.35s ease, background 0.35s ease; }
     .summary-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--sub); font-weight: 600; }
 
+    /* 月別ミニグラフ */
     .chart-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; align-items: end; height: 90px; padding-top: 14px; }
-    .chart-col { display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }
+    .chart-col { display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; position: relative; }
     .chart-bar { width: 100%; background: var(--primary); border-radius: 4px 4px 0 0; min-height: 3px; transition: height 0.3s; opacity: 0.85; }
+    .chart-bar.over-month { background: var(--danger); opacity: 1; }
     .chart-label { font-size: 10px; color: var(--sub); margin-top: 4px; }
 
-    input, select { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 15px; background: #fff; color: var(--text); }
+    /* フォーム要素 */
+    input, select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px; background: #fff; color: var(--text); }
     input:focus, select:focus { outline: none; border-color: var(--primary); }
     .row { display: flex; gap: 8px; margin-bottom: 10px; }
     .btn-primary { width: 100%; padding: 13px; background: var(--primary); color: #fff; border: none; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; }
     .btn-primary:active, .btn-export:active { opacity: 0.85; }
     .btn-export { width: 100%; padding: 13px; background: var(--success); color: #fff; border: none; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
-    .checkbox-row { display: flex; align-items: center; gap: 8px; font-size: 14px; margin-bottom: 12px; cursor: pointer; }
-    .checkbox-row input { width: 18px; height: 18px; margin: 0; }
+    .checkbox-row { display: flex; align-items: center; gap: 8px; font-size: 13px; margin-bottom: 10px; cursor: pointer; }
+    .checkbox-row input { width: 18px; height: 18px; margin: 0; flex-shrink: 0; }
 
-    .list-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+    .wall-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+    .wall-btn { padding: 8px 4px; border: 1px solid var(--border); background: #fff; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; color: var(--text); }
+    .wall-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Googleログインボタン */
+    .btn-google { width: 100%; padding: 12px; background: #ffffff; color: #1f2937; border: 1px solid #d1d5db; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; }
+    .user-profile { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .user-info { display: flex; align-items: center; gap: 10px; overflow: hidden; }
+    .user-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--primary-light); object-fit: cover; flex-shrink: 0; }
+    .user-name { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .user-email { font-size: 11px; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .btn-logout { padding: 6px 12px; background: #f1f5f9; color: var(--text); border: none; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
+
+    /* リスト表示 */
+    .list-item { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
     .list-item:last-child { border-bottom: none; padding-bottom: 0; }
     .del-btn { background: #fee2e2; color: var(--danger); border: none; padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
 
+    /* 下部ナビゲーションバー */
     .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 0 env(safe-area-inset-bottom, 10px); z-index: 30; }
     .nav-btn { background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 700; color: var(--sub); cursor: pointer; width: 33.3%; }
     .nav-btn.active { color: var(--primary); }
@@ -111,40 +161,96 @@
 
 <header>
   <div class="app-title">🛡️ 壁ナビ</div>
-  <select id="yearSelect" class="year-select" onchange="changeYear()">
-    <option value="2026">2026年</option>
-    <option value="2027">2027年</option>
-  </select>
+  <div class="header-right">
+    <span id="syncStatus" class="sync-badge">端末保存</span>
+    <select id="yearSelect" class="year-select" onchange="changeYear()">
+      <option value="2026">2026年</option>
+      <option value="2027">2027年</option>
+    </select>
+  </div>
 </header>
 
 <div class="container">
-  <!-- タブ1：ホーム -->
+
+  <!-- ==================== タブ1：ホーム ==================== -->
   <div id="tab-home" class="tab-content active">
+
+    <!-- 1. W扶養ステータス判定パネル -->
     <div class="card">
-      <span class="label">目標ライン（扶養の壁）</span>
-      <div class="wall-group" id="wallButtons">
-        <button class="wall-btn" data-val="1030000">103万</button>
-        <button class="wall-btn" data-val="1060000">106万</button>
-        <button class="wall-btn" data-val="1300000">130万</button>
-        <button class="wall-btn" data-val="custom">カスタム</button>
+      <span class="label">現在の扶養判定ステータス（リアルタイム）</span>
+      <div class="status-grid">
+        <div class="status-box ok" id="siStatusBox">
+          <div class="status-title">
+            <span>🏥 社会保険の扶養</span>
+            <span style="font-size:10px; cursor:pointer;" onclick="jumpToRules()">変更 ›</span>
+          </div>
+          <div class="status-badge" id="siStatusBadge">✅ 扶養内</div>
+          <div class="status-detail" id="siStatusDetail">あと ¥1,500,000<br>(交通費込で判定)</div>
+        </div>
+
+        <div class="status-box ok" id="taxStatusBox">
+          <div class="status-title">
+            <span>💴 税金の扶養(親)</span>
+            <span style="font-size:10px; cursor:pointer;" onclick="jumpToRules()">変更 ›</span>
+          </div>
+          <div class="status-badge" id="taxStatusBadge">✅ 控除満額内</div>
+          <div class="status-detail" id="taxStatusDetail">あと ¥1,590,000<br>(交通費除で判定)</div>
+        </div>
       </div>
-      <div class="custom-wall" id="customWallBox">
-        <input type="number" id="customWallInput" placeholder="目標年収（例: 1230000）" />
-        <button class="wall-btn active" style="width:84px;" onclick="applyCustomWall()">決定</button>
+
+      <div class="sub-tax-bar">
+        <span id="selfIncomeTaxStatus">本人の所得税(178万)：✅ 非課税</span>
+        <span id="selfResidentTaxStatus">住民税(119万目安)：✅ 非課税</span>
       </div>
     </div>
 
+    <!-- 2. 損失額シミュレーター＆アドバイス -->
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <span class="label" style="margin:0;">💸 扶養超過時の損得＆アドバイス</span>
+        <span style="font-size:10px; color:var(--primary); font-weight:700; cursor:pointer;" onclick="jumpToRules()">親の年収・手当設定 ›</span>
+      </div>
+
+      <div class="loss-summary safe" id="lossSummaryBox">
+        <div class="loss-row">
+          <span>① 自分の負担増（社保・税金）</span>
+          <strong id="selfBurdenText">¥0 / 年</strong>
+        </div>
+        <div class="loss-row">
+          <span>② 家族（親）の増税・手当喪失</span>
+          <strong id="parentBurdenText">¥0 / 年</strong>
+        </div>
+        <div class="loss-row total">
+          <span id="netImpactLabel">世帯トータルの実質手取り増</span>
+          <span id="netImpactValue" style="color:var(--primary);">+¥0</span>
+        </div>
+        <div id="recoveryBox" class="recovery-pill" style="display:none;"></div>
+      </div>
+
+      <div class="advice-box info" id="adviceBox">
+        <div class="advice-title" id="adviceTitle">💡 現在のアドバイス</div>
+        <div id="adviceBody">シフトを記録すると、扶養ラインまでのペース配分や損をしない働き方を自動提案します。</div>
+      </div>
+    </div>
+
+    <!-- 3. メインゲージ -->
     <div class="card gauge-box">
+      <div class="mode-switch">
+        <button class="mode-btn active" id="modeSiBtn" onclick="setGaugeMode('si')">🏥 社会保険の壁で逆算</button>
+        <button class="mode-btn" id="modeTaxBtn" onclick="setGaugeMode('tax')">💴 税金の壁で逆算</button>
+      </div>
+
       <div class="badge" id="baseJobBadge">計算基準：メインバイト</div>
       <div class="remaining-hours" id="remainingHours">約 0.0 時間</div>
-      <div class="remaining-money" id="remainingMoney">残り枠：¥1,030,000</div>
+      <div class="remaining-money" id="remainingMoney">残り枠：¥1,500,000</div>
       <div class="bar-bg"><div class="bar-fill" id="progressBar" style="width: 0%;"></div></div>
       <div class="summary-row">
-        <span id="totalEarnedText">累計・予定：¥0</span>
-        <span id="targetText">上限：¥1,030,000</span>
+        <span id="totalEarnedText">対象収入：¥0</span>
+        <span id="targetText">上限：¥1,500,000</span>
       </div>
     </div>
 
+    <!-- 4. クイックシフト登録 -->
     <div class="card">
       <span class="label">シフト・見込み収入を追加</span>
       <div class="row">
@@ -158,30 +264,44 @@
         <input type="checkbox" id="isNight" />
         <span>深夜割増（22時以降：時給 1.25倍）</span>
       </label>
+      <label class="checkbox-row">
+        <input type="checkbox" id="includeTransport" checked />
+        <span>この日の交通費（<span id="jobTransportPreview">¥400</span>）を社会保険計算に含める</span>
+      </label>
       <button class="btn-primary" onclick="addShift()">＋ シフトを記録する</button>
     </div>
 
+    <!-- 5. 月別推移グラフ -->
     <div class="card">
-      <span class="label">月別収入バランス（1月〜12月）</span>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+        <span class="label" style="margin:0;">月別収入バランス（1月〜12月）</span>
+        <span style="font-size:10px; color:var(--sub);" id="monthlyCapHint"></span>
+      </div>
       <div class="chart-grid" id="monthChart"></div>
     </div>
   </div>
 
-  <!-- タブ2：履歴・CSV出力 -->
+  <!-- ==================== タブ2：履歴・CSV出力 ==================== -->
   <div id="tab-history" class="tab-content">
     <div class="card">
       <span class="label">レポート出力（親への共有・確定申告用）</span>
-      <button class="btn-export" onclick="exportCSV()">📥 <span id="exportYearLabel">2026</span>年の収入データをCSVで保存</button>
-      <div style="font-size:11px; color:var(--sub); margin-top:8px;">※年間合計・月別集計・全シフト明細が1つのCSVファイルとしてダウンロードされます。</div>
+      <button class="btn-export" onclick="exportCSV()">📥 <span id="exportYearLabel">2026</span>年の収入・損得判定をCSV保存</button>
+      <div style="font-size:11px; color:var(--sub); margin-top:8px;">※社会保険・税金判定、自分と親の負担増試算、全シフト明細が1つのCSVに出力されます。</div>
     </div>
 
     <div class="card">
-      <span class="label">途中の累計収入を一括登録（アプリ導入前の分）</span>
-      <div class="row" style="margin-bottom:0;">
-        <input type="number" id="initialEarnedInput" placeholder="例: 450000" />
-        <button class="btn-primary" style="width:100px;" onclick="saveInitialEarned()">保存</button>
+      <span class="label">アプリ導入前の累計収入（1月〜現在までの分）</span>
+      <div class="row">
+        <div style="flex:1;">
+          <div style="font-size:11px; color:var(--sub); margin-bottom:4px;">給与のみの累計（税金用）</div>
+          <input type="number" id="initialWageInput" placeholder="例: 450000" />
+        </div>
+        <div style="flex:1;">
+          <div style="font-size:11px; color:var(--sub); margin-bottom:4px;">交通費の累計（社保用）</div>
+          <input type="number" id="initialTransportInput" placeholder="例: 20000" />
+        </div>
       </div>
-      <div style="font-size:11px; color:var(--sub); margin-top:6px;">※1月〜現在までにすでに稼いだ金額があれば入力してください。</div>
+      <button class="btn-primary" onclick="saveInitialEarned()">導入前の累計を保存</button>
     </div>
 
     <div class="card">
@@ -190,26 +310,91 @@
     </div>
   </div>
 
-  <!-- タブ3：バイト先・設定 -->
+  <!-- ==================== タブ3：扶養ルール・設定・同期 ==================== -->
   <div id="tab-jobs" class="tab-content">
+
+    <!-- 1. 親の会社（社会保険）＆税金・損失試算ルール設定 -->
+    <div class="card" id="rulesCard">
+      <span class="label">🏥 社会保険の扶養ルール（親の会社・健保組合ごと）</span>
+      <div class="wall-group" id="siWallButtons">
+        <button class="wall-btn" data-val="1500000">150万(大学生)</button>
+        <button class="wall-btn" data-val="1300000">130万(一般)</button>
+        <button class="wall-btn" data-val="custom">カスタム</button>
+      </div>
+      <div class="row" id="siCustomRow" style="display:none;">
+        <input type="number" id="siCustomInput" placeholder="社会保険の上限年収（円）" />
+        <button class="btn-primary" style="width:80px; padding:10px;" onclick="applySiCustom()">設定</button>
+      </div>
+
+      <label class="checkbox-row" style="margin-top:8px;">
+        <input type="checkbox" id="siIncludeTransportCheck" onchange="updateRules()" />
+        <span><strong>交通費を収入に含めて判定する</strong>（多くの健保組合で必須）</span>
+      </label>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="siMonthlyCheck" onchange="updateRules()" />
+        <span><strong>月収上限ルールを適用する</strong>（1ヶ月でも超えたらアウトな会社向け）</span>
+      </label>
+      <div class="row" id="siMonthlyLimitRow" style="display:none; margin-bottom:8px;">
+        <input type="number" id="siMonthlyLimitInput" placeholder="月額上限（例: 125000）" onchange="updateRules()" />
+      </div>
+
+      <span class="label" style="border-top:1px solid var(--border); padding-top:14px;">💴 税法上の扶養ライン（親の税金控除）</span>
+      <div class="wall-group" id="taxWallButtons">
+        <button class="wall-btn" data-val="1590000">159万(満額控除)</button>
+        <button class="wall-btn" data-val="1360000">136万(特定扶養)</button>
+        <button class="wall-btn" data-val="custom">カスタム</button>
+      </div>
+      <div class="row" id="taxCustomRow" style="display:none;">
+        <input type="number" id="taxCustomInput" placeholder="税金の上限年収（円）" />
+        <button class="btn-primary" style="width:80px; padding:10px;" onclick="applyTaxCustom()">設定</button>
+      </div>
+
+      <span class="label" style="border-top:1px solid var(--border); padding-top:14px;">👨‍👩‍👦 損失シミュレーション用（親の税率・会社の家族手当）</span>
+      <div class="row">
+        <div style="flex:1;">
+          <div style="font-size:11px; color:var(--sub); margin-bottom:4px;">親の年収目安（税率計算用）</div>
+          <select id="parentTaxRateSelect" onchange="updateRules()">
+            <option value="0.20">〜650万円（税率 約20%）</option>
+            <option value="0.30" selected>650万〜950万円（税率 約30%）</option>
+            <option value="0.33">950万〜1,200万円（税率 約33%）</option>
+            <option value="0.43">1,200万円〜（税率 約43%）</option>
+          </select>
+        </div>
+        <div style="flex:1;">
+          <div style="font-size:11px; color:var(--sub); margin-bottom:4px;">親の会社の家族手当（月額）</div>
+          <input type="number" id="parentAllowanceInput" placeholder="例: 10000（なければ0）" onchange="updateRules()" />
+        </div>
+      </div>
+      <div style="font-size:11px; color:var(--sub);">※親の会社から「扶養手当・家族手当（月1万〜2万円など）」が出ている場合、扶養を外れると年12万〜24万円の損失になります。</div>
+    </div>
+
+    <!-- 2. バイト先管理 -->
     <div class="card">
-      <span class="label">新しいバイト先を登録</span>
+      <span class="label">バイト先の登録（時給・1日あたりの交通費）</span>
       <div class="row">
         <input type="text" id="newJobName" placeholder="バイト先名（例: カフェ）" />
-        <input type="number" id="newJobWage" placeholder="時給（円）" style="width:120px;" />
+        <input type="number" id="newJobWage" placeholder="時給（円）" style="width:110px;" />
       </div>
       <div class="row">
-        <input type="number" id="newJobTransport" placeholder="1日あたりの交通費（円・非課税）" />
+        <input type="number" id="newJobTransport" placeholder="1日の往復交通費（円）" />
       </div>
-      <div style="font-size:11px; color:var(--sub); margin-bottom:10px;">※一般的な通勤交通費（月15万円まで）は非課税のため、扶養の年収計算から除外されます。</div>
       <button class="btn-primary" onclick="addJob()">バイト先を追加する</button>
+      <div id="jobList" style="margin-top:12px;"></div>
     </div>
 
+    <!-- 3. Googleアカウント連携カード -->
     <div class="card">
-      <span class="label">登録済みのバイト先（タップで基準に設定）</span>
-      <div id="jobList"></div>
+      <span class="label">クラウド同期（機種変更・iPad共有）</span>
+      <div id="authArea">
+        <button class="btn-google" onclick="loginWithGoogle()">
+          <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+          <span>Googleでログインして自動同期</span>
+        </button>
+      </div>
     </div>
 
+    <!-- 4. データ初期化 -->
     <div class="card">
       <span class="label">データ管理</span>
       <button class="del-btn" style="width:100%; padding:12px; font-size:14px;" onclick="resetAllData()">すべてのデータを初期化する</button>
@@ -218,22 +403,38 @@
 </div>
 
 <nav class="bottom-nav">
-  <button class="nav-btn active" onclick="switchTab('home', this)">
+  <button class="nav-btn active" id="nav-home" onclick="switchTab('home', this)">
     <span class="nav-icon">📊</span>
     <span>ホーム</span>
   </button>
-  <button class="nav-btn" onclick="switchTab('history', this)">
+  <button class="nav-btn" id="nav-history" onclick="switchTab('history', this)">
     <span class="nav-icon">📝</span>
     <span>履歴・出力</span>
   </button>
-  <button class="nav-btn" onclick="switchTab('jobs', this)">
+  <button class="nav-btn" id="nav-jobs" onclick="switchTab('jobs', this)">
     <span class="nav-icon">⚙️</span>
-    <span>バイト先設定</span>
+    <span>扶養ルール・設定</span>
   </button>
 </nav>
 
 <script>
-  const STORAGE_KEY = 'kabenavi_v2_data';
+  const STORAGE_KEY = 'kabenavi_v4_data';
+
+  function createDefaultYearData() {
+    return {
+      siLimit: 1500000,            // 社会保険の壁（大学生年代デフォルト150万）
+      siIncludeTransport: true,    // 社会保険は交通費を含めるか
+      siMonthlyCheck: false,       // 月額上限ルール（親の健保組合ごと）
+      siMonthlyLimit: 125000,      // 月額上限
+      taxLimit: 1590000,           // 税金の扶養壁（2026年：特定親族特別控除満額159万）
+      parentTaxRate: 0.30,         // 親の限界税率（所得税＋住民税10%）
+      parentMonthlyAllowance: 0,   // 親の会社の家族手当（月額）
+      gaugeMode: 'si',             // メインゲージの基準（'si' or 'tax'）
+      initialWage: 0,              // 導入前累計（給与のみ）
+      initialTransport: 0,         // 導入前累計（交通費）
+      shifts: []
+    };
+  }
 
   let appData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
     selectedYear: '2026',
@@ -242,25 +443,39 @@
       { id: 2, name: '単発・イベント', wage: 1300, transport: 0 }
     ],
     years: {
-      '2026': { limit: 1030000, initialEarned: 0, shifts: [] },
-      '2027': { limit: 1030000, initialEarned: 0, shifts: [] }
+      '2026': createDefaultYearData(),
+      '2027': createDefaultYearData()
     }
   };
 
   document.getElementById('shiftDate').valueAsDate = new Date();
   document.getElementById('yearSelect').value = appData.selectedYear;
 
-  function saveData() {
+  function saveData(skipCloud = false) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
     updateUI();
+    if (!skipCloud && window.syncToFirestore) {
+      window.syncToFirestore(appData);
+    }
   }
 
   function getYearData() {
     const y = appData.selectedYear;
     if (!appData.years[y]) {
-      appData.years[y] = { limit: 1030000, initialEarned: 0, shifts: [] };
+      appData.years[y] = createDefaultYearData();
     }
-    return appData.years[y];
+    const yd = appData.years[y];
+    if (yd.siLimit === undefined) yd.siLimit = 1500000;
+    if (yd.siIncludeTransport === undefined) yd.siIncludeTransport = true;
+    if (yd.siMonthlyCheck === undefined) yd.siMonthlyCheck = false;
+    if (yd.siMonthlyLimit === undefined) yd.siMonthlyLimit = Math.floor(yd.siLimit / 12);
+    if (yd.taxLimit === undefined) yd.taxLimit = yd.limit || 1590000;
+    if (yd.parentTaxRate === undefined) yd.parentTaxRate = 0.30;
+    if (yd.parentMonthlyAllowance === undefined) yd.parentMonthlyAllowance = 0;
+    if (yd.gaugeMode === undefined) yd.gaugeMode = 'si';
+    if (yd.initialWage === undefined) yd.initialWage = yd.initialEarned || 0;
+    if (yd.initialTransport === undefined) yd.initialTransport = 0;
+    return yd;
   }
 
   function changeYear() {
@@ -276,37 +491,85 @@
     updateUI();
   }
 
-  document.querySelectorAll('#wallButtons .wall-btn').forEach(btn => {
+  function jumpToRules() {
+    switchTab('jobs', document.getElementById('nav-jobs'));
+    document.getElementById('rulesCard').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function setGaugeMode(mode) {
+    getYearData().gaugeMode = mode;
+    saveData();
+  }
+
+  document.querySelectorAll('#siWallButtons .wall-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const val = btn.dataset.val;
-      const customBox = document.getElementById('customWallBox');
+      const customRow = document.getElementById('siCustomRow');
       if (val === 'custom') {
-        document.querySelectorAll('#wallButtons .wall-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('#siWallButtons .wall-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        customBox.classList.add('show');
+        customRow.style.display = 'flex';
       } else {
-        customBox.classList.remove('show');
-        getYearData().limit = Number(val);
+        customRow.style.display = 'none';
+        const yd = getYearData();
+        yd.siLimit = Number(val);
+        yd.siMonthlyLimit = Math.floor(yd.siLimit / 12);
         saveData();
       }
     });
   });
 
-  function applyCustomWall() {
-    const val = Number(document.getElementById('customWallInput').value);
+  function applySiCustom() {
+    const val = Number(document.getElementById('siCustomInput').value);
     if (val > 0) {
-      getYearData().limit = val;
+      const yd = getYearData();
+      yd.siLimit = val;
+      yd.siMonthlyLimit = Math.floor(val / 12);
       saveData();
     }
   }
 
-  function saveInitialEarned() {
-    const val = Number(document.getElementById('initialEarnedInput').value);
-    if (val >= 0) {
-      getYearData().initialEarned = val;
+  document.querySelectorAll('#taxWallButtons .wall-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const val = btn.dataset.val;
+      const customRow = document.getElementById('taxCustomRow');
+      if (val === 'custom') {
+        document.querySelectorAll('#taxWallButtons .wall-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        customRow.style.display = 'flex';
+      } else {
+        customRow.style.display = 'none';
+        getYearData().taxLimit = Number(val);
+        saveData();
+      }
+    });
+  });
+
+  function applyTaxCustom() {
+    const val = Number(document.getElementById('taxCustomInput').value);
+    if (val > 0) {
+      getYearData().taxLimit = val;
       saveData();
-      alert('初期累計額を保存しました');
     }
+  }
+
+  function updateRules() {
+    const yd = getYearData();
+    yd.siIncludeTransport = document.getElementById('siIncludeTransportCheck').checked;
+    yd.siMonthlyCheck = document.getElementById('siMonthlyCheck').checked;
+    const mLimit = Number(document.getElementById('siMonthlyLimitInput').value);
+    if (mLimit > 0) yd.siMonthlyLimit = mLimit;
+    yd.parentTaxRate = Number(document.getElementById('parentTaxRateSelect').value) || 0.30;
+    yd.parentMonthlyAllowance = Math.max(0, Number(document.getElementById('parentAllowanceInput').value) || 0);
+    saveData();
+  }
+
+  function saveInitialEarned() {
+    const yd = getYearData();
+    yd.initialWage = Math.max(0, Number(document.getElementById('initialWageInput').value) || 0);
+    yd.initialTransport = Math.max(0, Number(document.getElementById('initialTransportInput').value) || 0);
+    saveData();
+    alert('導入前の累計額を保存しました');
   }
 
   function addJob() {
@@ -333,16 +596,18 @@
     const jobId = Number(document.getElementById('jobSelect').value);
     const hours = Number(document.getElementById('shiftHours').value);
     const isNight = document.getElementById('isNight').checked;
+    const withTransport = document.getElementById('includeTransport').checked;
 
     if (!date || hours <= 0) return alert('日付と勤務時間を入力してください');
 
     const job = appData.jobs.find(j => j.id === jobId);
     const rate = isNight ? 1.25 : 1.0;
     const amount = Math.round(job.wage * hours * rate);
+    const transportAmount = withTransport ? (job.transport || 0) : 0;
     const shiftYear = date.slice(0, 4);
 
     if (!appData.years[shiftYear]) {
-      appData.years[shiftYear] = { limit: 1030000, initialEarned: 0, shifts: [] };
+      appData.years[shiftYear] = createDefaultYearData();
     }
 
     appData.years[shiftYear].shifts.push({
@@ -351,7 +616,8 @@
       jobName: job.name,
       hours,
       isNight,
-      amount
+      amount,
+      transportAmount
     });
 
     appData.years[shiftYear].shifts.sort((a, b) => b.date.localeCompare(a.date));
@@ -364,18 +630,129 @@
   }
 
   function deleteShift(id) {
-    const yData = getYearData();
-    yData.shifts = yData.shifts.filter(s => s.id !== id);
+    const yd = getYearData();
+    yd.shifts = yd.shifts.filter(s => s.id !== id);
     saveData();
   }
 
   function resetAllData() {
     if (confirm('保存されているすべてのデータを削除して初期化しますか？')) {
       localStorage.removeItem(STORAGE_KEY);
-      location.reload();
+      appData = {
+        selectedYear: '2026',
+        jobs: [{ id: 1, name: 'メインバイト', wage: 1150, transport: 400 }],
+        years: { '2026': createDefaultYearData(), '2027': createDefaultYearData() }
+      };
+      saveData();
+      alert('初期化しました');
     }
   }
 
+  // ==================== 扶養判定＆損得・アドバイス計算エンジン ====================
+  function evaluateStatus(yd) {
+    const shiftsWage = yd.shifts.reduce((sum, s) => sum + s.amount, 0);
+    const shiftsTransport = yd.shifts.reduce((sum, s) => sum + (s.transportAmount || 0), 0);
+
+    const totalTaxIncome = yd.initialWage + shiftsWage;
+    const totalSiIncome = totalTaxIncome + (yd.siIncludeTransport ? (yd.initialTransport + shiftsTransport) : 0);
+
+    const monthlySi = Array(12).fill(0);
+    const monthlyTax = Array(12).fill(0);
+    const monthlyHours = Array(12).fill(0);
+
+    yd.shifts.forEach(s => {
+      const mIdx = Number(s.date.slice(5, 7)) - 1;
+      if (mIdx >= 0 && mIdx < 12) {
+        monthlyTax[mIdx] += s.amount;
+        monthlySi[mIdx] += s.amount + (yd.siIncludeTransport ? (s.transportAmount || 0) : 0);
+        monthlyHours[mIdx] += s.hours;
+      }
+    });
+
+    const overMonths = [];
+    if (yd.siMonthlyCheck) {
+      monthlySi.forEach((val, idx) => {
+        if (val >= yd.siMonthlyLimit) overMonths.push(`${idx + 1}月`);
+      });
+    }
+
+    const siRemaining = Math.max(0, yd.siLimit - totalSiIncome);
+    const isSiOverAnnual = totalSiIncome >= yd.siLimit;
+    const isSiOverMonthly = overMonths.length > 0;
+
+    const taxRemaining = Math.max(0, yd.taxLimit - totalTaxIncome);
+    const isTaxOver = totalTaxIncome > yd.taxLimit;
+
+    // --- 損失シミュレーション計算 ---
+    // 1. 本人の負担増（年間）
+    let selfSocialInsurance = 0;
+    if (isSiOverAnnual || isSiOverMonthly) {
+      // 国民健康保険（所得割+均等割目安）＋国民年金（年約20.4万円）の合算目安（収入の約14.5%＋固定費、最低約23万円）
+      selfSocialInsurance = Math.round(Math.max(230000, totalTaxIncome * 0.145));
+    }
+    const selfResidentTax = totalTaxIncome > 1190000 ? Math.round((totalTaxIncome - 1190000) * 0.10 + 5000) : 0;
+    const selfIncomeTax = totalTaxIncome > 1780000 ? Math.round((totalTaxIncome - 1780000) * 0.05105) : 0;
+    const selfTotalBurden = selfSocialInsurance + selfResidentTax + selfIncomeTax;
+
+    // 2. 親（家族）の負担増（年間）
+    // 特定親族特別控除（159万超〜197万まで段階的に63万が0円へ減少）
+    let lostDeduction = 0;
+    if (totalTaxIncome > 1590000) {
+      const reductionRatio = Math.min(1, (totalTaxIncome - 1590000) / (1970000 - 1590000));
+      lostDeduction = Math.round(630000 * reductionRatio);
+    }
+    const parentTaxIncrease = Math.round(lostDeduction * yd.parentTaxRate);
+    // 親の会社の家族手当（社会保険または税金の扶養を外れた場合に喪失）
+    const isAnyDependentLost = isSiOverAnnual || isSiOverMonthly || (totalTaxIncome > 1970000);
+    const parentAllowanceLoss = isAnyDependentLost ? (yd.parentMonthlyAllowance * 12) : 0;
+    const parentTotalBurden = parentTaxIncrease + parentAllowanceLoss;
+
+    const totalHouseholdBurden = selfTotalBurden + parentTotalBurden;
+    const householdNetGain = totalTaxIncome - totalHouseholdBurden;
+
+    // 壁ギリギリで抑えた場合の世帯手取りベースラインとの比較（働き損判定）
+    const safeWallBase = Math.min(yd.siLimit - 1, yd.taxLimit);
+    const baseResidentTax = safeWallBase > 1190000 ? Math.round((safeWallBase - 1190000) * 0.10 + 5000) : 0;
+    const maxSafeHouseholdNet = safeWallBase - baseResidentTax;
+
+    const isWorkingLossZone = (isSiOverAnnual || isSiOverMonthly || isTaxOver) && (householdNetGain < maxSafeHouseholdNet);
+    const netLossVsWall = isWorkingLossZone ? (maxSafeHouseholdNet - householdNetGain) : 0;
+
+    // 働き損を取り返すために必要な目標年収（損益分岐点の概算）
+    const recoveryTargetIncome = isWorkingLossZone
+      ? Math.round((maxSafeHouseholdNet + parentTotalBurden - 119000) / 0.755)
+      : 0;
+
+    return {
+      shiftsWage,
+      shiftsTransport,
+      totalTaxIncome,
+      totalSiIncome,
+      siRemaining,
+      isSiOverAnnual,
+      isSiOverMonthly,
+      overMonths,
+      taxRemaining,
+      isTaxOver,
+      monthlySi,
+      monthlyTax,
+      monthlyHours,
+      selfSocialInsurance,
+      selfResidentTax,
+      selfIncomeTax,
+      selfTotalBurden,
+      parentTaxIncrease,
+      parentAllowanceLoss,
+      parentTotalBurden,
+      totalHouseholdBurden,
+      householdNetGain,
+      isWorkingLossZone,
+      netLossVsWall,
+      recoveryTargetIncome
+    };
+  }
+
+  // ==================== CSVエクスポート機能 ====================
   function escapeCSV(val) {
     const str = String(val ?? '');
     if (str.includes(',') || str.includes('"') || str.includes('\n')) {
@@ -386,48 +763,39 @@
 
   function exportCSV() {
     const year = appData.selectedYear;
-    const yData = getYearData();
-    const shiftsTotal = yData.shifts.reduce((sum, s) => sum + s.amount, 0);
-    const totalEarned = yData.initialEarned + shiftsTotal;
-    const remaining = Math.max(0, yData.limit - totalEarned);
+    const yd = getYearData();
+    const st = evaluateStatus(yd);
 
-    const monthlyTotals = Array(12).fill(0);
-    const monthlyHours = Array(12).fill(0);
-    yData.shifts.forEach(s => {
-      const mIdx = Number(s.date.slice(5, 7)) - 1;
-      if (mIdx >= 0 && mIdx < 12) {
-        monthlyTotals[mIdx] += s.amount;
-        monthlyHours[mIdx] += s.hours;
-      }
-    });
+    const siJudgeText = st.isSiOverAnnual ? '扶養外（年収上限超過）'
+      : st.isSiOverMonthly ? `要注意（月額上限超過: ${st.overMonths.join('・')}）`
+      : '扶養内';
+
+    const taxJudgeText = !st.isTaxOver ? '扶養内（親の控除満額）'
+      : st.totalTaxIncome <= 1970000 ? '段階減額ゾーン（特定親族特別控除）'
+      : '扶養外';
 
     const rows = [];
-    rows.push(['【年間収入サマリー】']);
-    rows.push(['対象年', '扶養上限額(円)', 'アプリ導入前累計(円)', 'シフト登録分合計(円)', '年間総合計(円)', '残り枠(円)']);
-    rows.push([`${year}年`, yData.limit, yData.initialEarned, shiftsTotal, totalEarned, remaining]);
+    rows.push(['【年間収入・W扶養＆損得サマリー】']);
+    rows.push(['対象年', '社会保険対象収入(円)', '社会保険判定', '税金対象給与(円)', '税金扶養判定', '本人の社保・税金負担(円)', '親の増税・手当喪失(円)', '世帯実質手取り(円)']);
+    rows.push([`${year}年`, st.totalSiIncome, siJudgeText, st.totalTaxIncome, taxJudgeText, st.selfTotalBurden, st.parentTotalBurden, st.householdNetGain]);
     rows.push([]);
 
     rows.push(['【月別収入合計（シフト登録分）】']);
-    rows.push(['月', '合計勤務時間(h)', '収入合計(円)']);
+    rows.push(['月', '勤務時間(h)', '給与のみ/税金用(円)', '社会保険判定用(円)']);
     for (let i = 0; i < 12; i++) {
-      rows.push([`${i + 1}月`, monthlyHours[i], monthlyTotals[i]]);
+      rows.push([`${i + 1}月`, st.monthlyHours[i], st.monthlyTax[i], st.monthlySi[i]]);
     }
     rows.push([]);
 
     rows.push(['【シフト履歴明細】']);
-    rows.push(['日付', 'バイト先', '勤務時間(h)', '深夜割増(1.25倍)', '支給額(円)']);
-    const sortedShifts = [...yData.shifts].sort((a, b) => a.date.localeCompare(b.date));
+    rows.push(['日付', 'バイト先', '勤務時間(h)', '深夜割増', '給与額(円)', '交通費(円)', '総支給額(円)']);
+    const sortedShifts = [...yd.shifts].sort((a, b) => a.date.localeCompare(b.date));
     if (sortedShifts.length === 0) {
-      rows.push(['記録なし', '', '', '', '']);
+      rows.push(['記録なし', '', '', '', '', '', '']);
     } else {
       sortedShifts.forEach(s => {
-        rows.push([
-          s.date,
-          s.jobName,
-          s.hours,
-          s.isNight ? 'あり' : 'なし',
-          s.amount
-        ]);
+        const tr = s.transportAmount || 0;
+        rows.push([s.date, s.jobName, s.hours, s.isNight ? 'あり' : 'なし', s.amount, tr, s.amount + tr]);
       });
     }
 
@@ -437,101 +805,257 @@
 
     const a = document.createElement('a');
     a.href = url;
-    a.download = `kabenavi_${year}_income.csv`;
+    a.download = `kabenavi_${year}_report.csv`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
   }
 
+  // ==================== 画面全体の描画更新 ====================
   function updateUI() {
-    const yData = getYearData();
+    const yd = getYearData();
+    const st = evaluateStatus(yd);
+
+    document.getElementById('yearSelect').value = appData.selectedYear;
     document.getElementById('exportYearLabel').textContent = appData.selectedYear;
 
-    const presetVals = ['1030000', '1060000', '1300000'];
-    const isPreset = presetVals.includes(String(yData.limit));
-    document.querySelectorAll('#wallButtons .wall-btn').forEach(btn => {
-      if (isPreset) {
-        btn.classList.toggle('active', btn.dataset.val === String(yData.limit));
-      } else {
-        btn.classList.toggle('active', btn.dataset.val === 'custom');
-      }
-    });
-    if (!isPreset) {
-      document.getElementById('customWallBox').classList.add('show');
-      document.getElementById('customWallInput').value = yData.limit;
+    // 1. W扶養ステータスカードの更新
+    const siBox = document.getElementById('siStatusBox');
+    const siBadge = document.getElementById('siStatusBadge');
+    const siDetail = document.getElementById('siStatusDetail');
+    const trLabel = yd.siIncludeTransport ? '交通費込' : '交通費除';
+
+    siBox.className = 'status-box';
+    if (st.isSiOverAnnual) {
+      siBox.classList.add('ng');
+      siBadge.textContent = '🚨 扶養オーバー';
+      siDetail.innerHTML = `+¥${(st.totalSiIncome - yd.siLimit + 1).toLocaleString()} 超過<br>(上限 ¥${yd.siLimit.toLocaleString()})`;
+    } else if (st.isSiOverMonthly) {
+      siBox.classList.add('warn');
+      siBadge.textContent = '⚠️ 月収上限超え';
+      siDetail.innerHTML = `${st.overMonths.join('・')}が月¥${yd.siMonthlyLimit.toLocaleString()}以上<br>年枠残 ¥${st.siRemaining.toLocaleString()}`;
+    } else if (st.totalSiIncome / yd.siLimit >= 0.85) {
+      siBox.classList.add('warn');
+      siBadge.textContent = '⚠️ 残りわずか';
+      siDetail.innerHTML = `あと ¥${st.siRemaining.toLocaleString()}<br>(${trLabel}で判定)`;
+    } else {
+      siBox.classList.add('ok');
+      siBadge.textContent = '✅ 扶養内';
+      siDetail.innerHTML = `あと ¥${st.siRemaining.toLocaleString()}<br>(${trLabel}で判定)`;
     }
 
+    const taxBox = document.getElementById('taxStatusBox');
+    const taxBadge = document.getElementById('taxStatusBadge');
+    const taxDetail = document.getElementById('taxStatusDetail');
+
+    taxBox.className = 'status-box';
+    if (!st.isTaxOver) {
+      if (st.totalTaxIncome / yd.taxLimit >= 0.85) {
+        taxBox.classList.add('warn');
+        taxBadge.textContent = '⚠️ 満額ライン目前';
+      } else {
+        taxBox.classList.add('ok');
+        taxBadge.textContent = '✅ 控除満額内';
+      }
+      taxDetail.innerHTML = `あと ¥${st.taxRemaining.toLocaleString()}<br>(給与のみ・交通費除)`;
+    } else if (st.totalTaxIncome <= 1970000) {
+      taxBox.classList.add('warn');
+      taxBadge.textContent = 'ℹ️ 控除段階減額';
+      taxDetail.innerHTML = `159万超〜197万ゾーン<br>(親の税金が少しずつ増加)`;
+    } else {
+      taxBox.classList.add('ng');
+      taxBadge.textContent = '🚨 税金の扶養外';
+      taxDetail.innerHTML = `197万円を超過<br>(親の扶養控除なし)`;
+    }
+
+    document.getElementById('selfIncomeTaxStatus').textContent = st.totalTaxIncome <= 1780000
+      ? '本人の所得税(178万)：✅ 非課税'
+      : '本人の所得税(178万)：⚠️ 課税対象';
+    document.getElementById('selfResidentTaxStatus').textContent = st.totalTaxIncome <= 1190000
+      ? '住民税(119万目安)：✅ 非課税'
+      : '住民税(119万目安)：ℹ️ 課税目安超';
+
+    // 2. バイト先取得（ゲージ＆損得リカバリー時間計算用）
     const select = document.getElementById('jobSelect');
     const prevVal = select.value;
     select.innerHTML = appData.jobs.map(j => `<option value="${j.id}">${j.name} (¥${j.wage})</option>`).join('');
     if (appData.jobs.some(j => String(j.id) === prevVal)) select.value = prevVal;
 
     const activeJob = appData.jobs.find(j => String(j.id) === select.value) || appData.jobs[0];
+    document.getElementById('jobTransportPreview').textContent = `¥${(activeJob.transport || 0).toLocaleString()}`;
 
-    const shiftsTotal = yData.shifts.reduce((sum, s) => sum + s.amount, 0);
-    const totalEarned = yData.initialEarned + shiftsTotal;
-    const remaining = Math.max(0, yData.limit - totalEarned);
-    const remHours = remaining / activeJob.wage;
-    const ratio = Math.min(100, (totalEarned / yData.limit) * 100);
+    // 3. 損失シミュレーター＆アドバイス更新
+    const lossBox = document.getElementById('lossSummaryBox');
+    const selfBurdenEl = document.getElementById('selfBurdenText');
+    const parentBurdenEl = document.getElementById('parentBurdenText');
+    const netLabelEl = document.getElementById('netImpactLabel');
+    const netValueEl = document.getElementById('netImpactValue');
+    const recoveryEl = document.getElementById('recoveryBox');
+    const adviceBox = document.getElementById('adviceBox');
+    const adviceTitle = document.getElementById('adviceTitle');
+    const adviceBody = document.getElementById('adviceBody');
+
+    const selfDetails = [];
+    if (st.selfSocialInsurance > 0) selfDetails.push(`社保約¥${st.selfSocialInsurance.toLocaleString()}`);
+    if (st.selfResidentTax > 0) selfDetails.push(`住民税約¥${st.selfResidentTax.toLocaleString()}`);
+    if (st.selfIncomeTax > 0) selfDetails.push(`所得税約¥${st.selfIncomeTax.toLocaleString()}`);
+    selfBurdenEl.textContent = st.selfTotalBurden > 0
+      ? `-¥${st.selfTotalBurden.toLocaleString()} (${selfDetails.join('+')})`
+      : '¥0 / 年';
+
+    const parentDetails = [];
+    if (st.parentTaxIncrease > 0) parentDetails.push(`増税約¥${st.parentTaxIncrease.toLocaleString()}`);
+    if (st.parentAllowanceLoss > 0) parentDetails.push(`手当喪失¥${st.parentAllowanceLoss.toLocaleString()}`);
+    parentBurdenEl.textContent = st.parentTotalBurden > 0
+      ? `-¥${st.parentTotalBurden.toLocaleString()} (${parentDetails.join('+')})`
+      : '¥0 / 年';
+
+    lossBox.className = 'loss-summary';
+    if (st.isWorkingLossZone) {
+      lossBox.classList.add('danger');
+      netLabelEl.textContent = '⚠️ 壁ギリギリ時と比べた世帯の純損失';
+      netValueEl.style.color = 'var(--danger)';
+      netValueEl.textContent = `-¥${st.netLossVsWall.toLocaleString()} の働き損`;
+
+      const neededExtra = Math.max(0, st.recoveryTargetIncome - st.totalTaxIncome);
+      const neededHours = (neededExtra / activeJob.wage).toFixed(1);
+      recoveryEl.style.display = 'block';
+      recoveryEl.innerHTML = `🔄 <strong>損を取り返すライン：年収 ¥${st.recoveryTargetIncome.toLocaleString()}</strong><br>（あと約 ¥${neededExtra.toLocaleString()} ／ ${activeJob.name}で約 ${neededHours}時間 働くと手取りが逆転します）`;
+    } else {
+      lossBox.classList.add('safe');
+      netLabelEl.textContent = '世帯トータルの実質手取り（税・社保引後）';
+      netValueEl.style.color = 'var(--primary)';
+      netValueEl.textContent = `¥${st.householdNetGain.toLocaleString()}`;
+      recoveryEl.style.display = 'none';
+    }
+
+    // アドバイス生成ロジック
+    adviceBox.className = 'advice-box';
+    const siRatio = st.totalSiIncome / yd.siLimit;
+    const taxRatio = st.totalTaxIncome / yd.taxLimit;
+
+    if (st.isWorkingLossZone) {
+      adviceBox.classList.add('alert');
+      adviceTitle.textContent = '🚨 アドバイス：「働き損ゾーン」脱出作戦';
+      adviceBody.innerHTML = `現在、扶養の壁を超えたことで保険料・税金の負担が収入増を上回っています。<br>
+      <strong>① 予定シフトの場合：</strong> まだ確定していないシフトなら、合計を <strong>¥${(yd.siLimit - 1).toLocaleString()}以下</strong> に削るのが最も手取りが多くなります。<br>
+      <strong>② すでに確定している場合：</strong> 中途半端にセーブせず、損益分岐点（<strong>年収¥${st.recoveryTargetIncome.toLocaleString()}</strong>）まで一気に稼ぎ切る方が世帯全体で得をします。また、親の年末調整に影響するため早めに家族へ共有しましょう。`;
+    } else if (st.isSiOverAnnual || st.isSiOverMonthly || st.isTaxOver) {
+      adviceBox.classList.add('info');
+      adviceTitle.textContent = '✅ アドバイス：扶養外でも手取りプラス達成！';
+      adviceBody.innerHTML = `扶養の壁を超えていますが、それ以上にしっかり稼げているため<strong>「働き損ゾーン」を突破して世帯の手取りはプラス</strong>になっています。親御さんの会社での扶養削除手続き（健康保険の切替・年末調整の変更）が漏れないよう確認しておきましょう。`;
+    } else if (siRatio >= 0.85 || taxRatio >= 0.85) {
+      adviceBox.classList.add('warn');
+      adviceTitle.textContent = '⚠️ アドバイス：壁ギリギリ！調整テクニック';
+      adviceBody.innerHTML = `上限の85%を超えています。年末に向けて以下の2点を意識すると安全に最大額まで稼げます。<br>
+      ・<strong>「支給日基準」を活用：</strong> 12月に働いた分でも、給料日が「翌年1月」のバイト先なら翌年分の収入としてカウントされます。<br>
+      ・<strong>交通費の扱い：</strong> 社会保険の判定に交通費が含まれる場合、シフト日数を減らして1日あたりの勤務時間を長くする方が交通費を抑えられます。`;
+    } else {
+      adviceBox.classList.add('info');
+      adviceTitle.textContent = '💡 アドバイス：順調なペースです';
+      adviceBody.innerHTML = `現在は社会保険・税金ともに扶養内で安全なペースです。夏休みや春休み、12月の繁忙期にシフトを増やす余力を残しつつ、この調子で記録を続けましょう。`;
+    }
+
+    // 4. メインゲージ（モード切替）
+    document.getElementById('modeSiBtn').classList.toggle('active', yd.gaugeMode === 'si');
+    document.getElementById('modeTaxBtn').classList.toggle('active', yd.gaugeMode === 'tax');
+
+    const isSiMode = yd.gaugeMode === 'si';
+    const currentVal = isSiMode ? st.totalSiIncome : st.totalTaxIncome;
+    const limitVal = isSiMode ? yd.siLimit : yd.taxLimit;
+    const remMoney = Math.max(0, limitVal - currentVal);
+    const remHours = remMoney / activeJob.wage;
+    const ratio = Math.min(100, (currentVal / limitVal) * 100);
 
     const bar = document.getElementById('progressBar');
     const hoursEl = document.getElementById('remainingHours');
     const moneyEl = document.getElementById('remainingMoney');
 
     document.getElementById('baseJobBadge').textContent = `計算基準：${activeJob.name}（時給¥${activeJob.wage}）`;
-    document.getElementById('totalEarnedText').textContent = `累計・予定：¥${totalEarned.toLocaleString()}`;
-    document.getElementById('targetText').textContent = `上限：¥${yData.limit.toLocaleString()}`;
+    document.getElementById('totalEarnedText').textContent = `${isSiMode ? '社保対象' : '税金対象'}：¥${currentVal.toLocaleString()}`;
+    document.getElementById('targetText').textContent = `上限：¥${limitVal.toLocaleString()}`;
     bar.style.width = ratio + '%';
 
-    if (totalEarned > yData.limit) {
+    if ((isSiMode && currentVal >= limitVal) || (!isSiMode && currentVal > limitVal)) {
       bar.style.background = 'var(--danger)';
       hoursEl.style.color = 'var(--danger)';
-      hoursEl.textContent = '⚠️ 扶養オーバー';
-      moneyEl.textContent = `+¥${(totalEarned - yData.limit).toLocaleString()} 超過しています`;
+      hoursEl.textContent = '⚠️ 上限オーバー';
+      moneyEl.textContent = `上限を ¥${(currentVal - limitVal).toLocaleString()} 超えています`;
     } else {
       const color = ratio >= 85 ? 'var(--warning)' : 'var(--primary)';
       bar.style.background = color;
       hoursEl.style.color = color;
       hoursEl.textContent = `約 ${remHours.toFixed(1)} 時間`;
-      moneyEl.textContent = `残り枠：¥${remaining.toLocaleString()}`;
+      moneyEl.textContent = `残り枠：¥${remMoney.toLocaleString()}`;
     }
 
-    const monthlyTotals = Array(12).fill(0);
-    yData.shifts.forEach(s => {
-      const monthIdx = Number(s.date.slice(5, 7)) - 1;
-      if (monthIdx >= 0 && monthIdx < 12) monthlyTotals[monthIdx] += s.amount;
-    });
-    const maxMonth = Math.max(...monthlyTotals, 10000);
-    document.getElementById('monthChart').innerHTML = monthlyTotals.map((val, idx) => {
+    // 5. 月別グラフ
+    const chartData = isSiMode ? st.monthlySi : st.monthlyTax;
+    const maxMonth = Math.max(...chartData, yd.siMonthlyCheck ? yd.siMonthlyLimit : 10000);
+    document.getElementById('monthlyCapHint').textContent = (isSiMode && yd.siMonthlyCheck)
+      ? `※赤バーは月収上限(¥${yd.siMonthlyLimit.toLocaleString()})超え`
+      : '';
+
+    document.getElementById('monthChart').innerHTML = chartData.map((val, idx) => {
       const heightPct = Math.round((val / maxMonth) * 100);
+      const isOverMonth = isSiMode && yd.siMonthlyCheck && val >= yd.siMonthlyLimit;
       return `
         <div class="chart-col">
-          <div class="chart-bar" style="height: ${Math.max(4, heightPct)}%;" title="${idx + 1}月: ¥${val.toLocaleString()}"></div>
+          <div class="chart-bar ${isOverMonth ? 'over-month' : ''}" style="height: ${Math.max(4, heightPct)}%;" title="${idx + 1}月: ¥${val.toLocaleString()}"></div>
           <div class="chart-label">${idx + 1}月</div>
         </div>
       `;
     }).join('');
 
-    document.getElementById('initialEarnedInput').value = yData.initialEarned || '';
+    // 6. 履歴タブの初期入力同期
+    document.getElementById('initialWageInput').value = yd.initialWage || '';
+    document.getElementById('initialTransportInput').value = yd.initialTransport || '';
 
-    document.getElementById('shiftList').innerHTML = yData.shifts.length === 0
+    document.getElementById('shiftList').innerHTML = yd.shifts.length === 0
       ? '<div style="text-align:center; color:var(--sub); font-size:13px; padding:16px 0;">まだシフト記録がありません</div>'
-      : yData.shifts.map(s => `
+      : yd.shifts.map(s => `
         <div class="list-item">
           <div>
             <div><strong>${s.date}</strong> ・ ${s.jobName} ${s.isNight ? '🌙' : ''}</div>
-            <div style="font-size:12px; color:var(--sub); margin-top:2px;">${s.hours}時間 → <strong>¥${s.amount.toLocaleString()}</strong></div>
+            <div style="font-size:11px; color:var(--sub); margin-top:2px;">
+              ${s.hours}h → 給与 <strong>¥${s.amount.toLocaleString()}</strong> ＋ 交通費 ¥${(s.transportAmount || 0).toLocaleString()}
+            </div>
           </div>
           <button class="del-btn" onclick="deleteShift(${s.id})">削除</button>
         </div>
       `).join('');
 
+    // 7. 設定タブの同期
+    const siPresets = ['1500000', '1300000'];
+    const isSiPreset = siPresets.includes(String(yd.siLimit));
+    document.querySelectorAll('#siWallButtons .wall-btn').forEach(btn => {
+      btn.classList.toggle('active', isSiPreset ? btn.dataset.val === String(yd.siLimit) : btn.dataset.val === 'custom');
+    });
+    document.getElementById('siCustomRow').style.display = isSiPreset ? 'none' : 'flex';
+    if (!isSiPreset) document.getElementById('siCustomInput').value = yd.siLimit;
+
+    document.getElementById('siIncludeTransportCheck').checked = yd.siIncludeTransport;
+    document.getElementById('siMonthlyCheck').checked = yd.siMonthlyCheck;
+    document.getElementById('siMonthlyLimitRow').style.display = yd.siMonthlyCheck ? 'flex' : 'none';
+    document.getElementById('siMonthlyLimitInput').value = yd.siMonthlyLimit;
+
+    const taxPresets = ['1590000', '1360000'];
+    const isTaxPreset = taxPresets.includes(String(yd.taxLimit));
+    document.querySelectorAll('#taxWallButtons .wall-btn').forEach(btn => {
+      btn.classList.toggle('active', isTaxPreset ? btn.dataset.val === String(yd.taxLimit) : btn.dataset.val === 'custom');
+    });
+    document.getElementById('taxCustomRow').style.display = isTaxPreset ? 'none' : 'flex';
+    if (!isTaxPreset) document.getElementById('taxCustomInput').value = yd.taxLimit;
+
+    document.getElementById('parentTaxRateSelect').value = String(yd.parentTaxRate);
+    document.getElementById('parentAllowanceInput').value = yd.parentMonthlyAllowance || '';
+
     document.getElementById('jobList').innerHTML = appData.jobs.map(j => `
       <div class="list-item">
         <div onclick="selectBaseJob(${j.id})" style="cursor:pointer; flex:1;">
           <div><strong>${j.name}</strong></div>
-          <div style="font-size:12px; color:var(--sub);">時給 ¥${j.wage.toLocaleString()} ／ 交通費 ¥${j.transport}/日</div>
+          <div style="font-size:12px; color:var(--sub);">時給 ¥${j.wage.toLocaleString()} ／ 交通費 ¥${(j.transport || 0).toLocaleString()}/日</div>
         </div>
         <button class="del-btn" onclick="deleteJob(${j.id})">削除</button>
       </div>
@@ -545,6 +1069,130 @@
   }
 
   updateUI();
+</script>
+
+<!-- Firebase Authentication & Firestore 自動同期モジュール -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  // ★ここにFirebaseコンソールで取得したご自身の firebaseConfig を貼り付けてください★
+  const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+    projectId: "YOUR_PROJECT_ID",
+    storageBucket: "YOUR_PROJECT_ID.appspot.com",
+    messagingSenderId: "YOUR_SENDER_ID",
+    appId: "YOUR_APP_ID"
+  };
+
+  let auth, db, currentUser = null, unsubscribeSnapshot = null;
+
+  if (firebaseConfig.apiKey !== "YOUR_API_KEY") {
+    const app = initializeApp(firebaseConfig);
+    auth = getAuth(app);
+    db = getFirestore(app);
+
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      updateAuthUI(user);
+
+      if (unsubscribeSnapshot) {
+        unsubscribeSnapshot();
+        unsubscribeSnapshot = null;
+      }
+
+      if (user) {
+        const userDocRef = doc(db, "users", user.uid);
+        let isFirstLoad = true;
+
+        unsubscribeSnapshot = onSnapshot(userDocRef, (docSnap) => {
+          if (docSnap.exists()) {
+            const cloudData = docSnap.data().appData;
+            if (cloudData) {
+              appData = cloudData;
+              saveData(true);
+            }
+          } else if (isFirstLoad) {
+            window.syncToFirestore(appData);
+          }
+          isFirstLoad = false;
+        }, (error) => {
+          console.error("Firestore sync error:", error);
+          document.getElementById('syncStatus').textContent = "同期エラー";
+        });
+      }
+    });
+  }
+
+  window.syncToFirestore = async function(dataToSave) {
+    if (!currentUser || !db) return;
+    const badge = document.getElementById('syncStatus');
+    badge.textContent = "同期中...";
+    try {
+      await setDoc(doc(db, "users", currentUser.uid), {
+        appData: dataToSave,
+        updatedAt: new Date().toISOString()
+      });
+      badge.textContent = "☁️ 同期済";
+      badge.classList.add('online');
+    } catch (e) {
+      console.error("Save error:", e);
+      badge.textContent = "保存失敗";
+      badge.classList.remove('online');
+    }
+  };
+
+  window.loginWithGoogle = async function() {
+    if (!auth) {
+      return alert("Firebaseの初期設定（firebaseConfigの貼り付け）がまだ完了していません。");
+    }
+    const provider = new GoogleAuthProvider();
+    try {
+      await signInWithPopup(auth, provider);
+    } catch (error) {
+      alert("ログインエラー: " + error.message);
+    }
+  };
+
+  window.logoutGoogle = async function() {
+    if (!auth) return;
+    if (confirm("ログアウトしますか？（ログアウト後もデータはクラウドに残ります）")) {
+      await signOut(auth);
+    }
+  };
+
+  function updateAuthUI(user) {
+    const authArea = document.getElementById('authArea');
+    const badge = document.getElementById('syncStatus');
+
+    if (user) {
+      badge.textContent = "☁️ 同期済";
+      badge.classList.add('online');
+      authArea.innerHTML = `
+        <div class="user-profile">
+          <div class="user-info">
+            <img class="user-avatar" src="${user.photoURL || ''}" alt="avatar" />
+            <div style="overflow:hidden;">
+              <div class="user-name">${user.displayName || 'Googleユーザー'}</div>
+              <div class="user-email">${user.email || ''}</div>
+            </div>
+          </div>
+          <button class="btn-logout" onclick="logoutGoogle()">ログアウト</button>
+        </div>
+      `;
+    } else {
+      badge.textContent = "端末保存";
+      badge.classList.remove('online');
+      authArea.innerHTML = `
+        <button class="btn-google" onclick="loginWithGoogle()">
+          <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+          <span>Googleでログインして自動同期</span>
+        </button>
+      `;
+    }
+  }
 </script>
 </body>
 </html>
