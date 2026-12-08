@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="壁ナビ" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="" />
+  <link id="favicon" rel="icon" type="image/png" href="" />
+  <title>壁ナビ - 大学生のための扶養＆シフト逆算</title>
+
+  <!-- 専用アプリアイコンの自動生成（SVG -> PNG変換） -->
+  <script>
+    (function generateAppIcon() {
+      const svgString = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180">
+          <defs>
+            <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#2563eb"/>
+              <stop offset="100%" stop-color="#1e40af"/>
+            </linearGradient>
+          </defs>
+          <rect width="180" height="180" fill="url(#bg)"/>
+          <path d="M90 28 L138 48 V88 C138 122 117 146 90 156 C63 146 42 122 42 88 V48 Z"
+                fill="#ffffff" fill-opacity="0.16" stroke="#ffffff" stroke-width="5" stroke-linejoin="round"/>
+          <text x="90" y="108" font-family="-apple-system, BlinkMacSystemFont, sans-serif"
+                font-size="64" font-weight="800" fill="#ffffff" text-anchor="middle">¥</text>
+        </svg>
+      `;
+      const canvas = document.createElement('canvas');
+      canvas.width = 180;
+      canvas.height = 180;
+      const ctx = canvas.getContext('2d');
+      const img = new Image();
+      img.onload = function () {
+        ctx.drawImage(img, 0, 0, 180, 180);
+        const pngUrl = canvas.toDataURL('image/png');
+        document.getElementById('appleTouchIcon').href = pngUrl;
+        document.getElementById('favicon').href = pngUrl;
+      };
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgString);
+    })();
+  </script>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-light: #eff6ff;
+      --success: #059669;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --sub: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 84px; }
+    
+    header { background: var(--card); padding: 14px 18px; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; }
+    .app-title { font-size: 19px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+    .year-select { padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); font-weight: 700; font-size: 14px; background: var(--bg); color: var(--text); }
+
+    .container { max-width: 480px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+    .tab-content { display: none; flex-direction: column; gap: 14px; }
+    .tab-content.active { display: flex; }
+    .card { background: var(--card); border-radius: 16px; padding: 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    .label { font-size: 12px; color: var(--sub); font-weight: 700; margin-bottom: 8px; display: block; }
+
+    .wall-group { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .wall-btn { padding: 9px 4px; border: 1px solid var(--border); background: #fff; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; color: var(--text); transition: 0.15s; }
+    .wall-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .custom-wall { margin-top: 10px; display: none; gap: 8px; }
+    .custom-wall.show { display: flex; }
+
+    .gauge-box { text-align: center; padding: 6px 0; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; background: var(--primary-light); color: var(--primary); margin-bottom: 6px; }
+    .remaining-hours { font-size: 38px; font-weight: 800; color: var(--primary); line-height: 1.2; margin: 4px 0; letter-spacing: -0.5px; }
+    .remaining-money { font-size: 16px; font-weight: 700; color: var(--text); }
+    .bar-bg { width: 100%; height: 14px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin: 16px 0 8px; }
+    .bar-fill { height: 100%; background: var(--primary); transition: width 0.35s ease, background 0.35s ease; }
+    .summary-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--sub); font-weight: 600; }
+
+    .chart-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; align-items: end; height: 90px; padding-top: 14px; }
+    .chart-col { display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }
+    .chart-bar { width: 100%; background: var(--primary); border-radius: 4px 4px 0 0; min-height: 3px; transition: height 0.3s; opacity: 0.85; }
+    .chart-label { font-size: 10px; color: var(--sub); margin-top: 4px; }
+
+    input, select { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 15px; background: #fff; color: var(--text); }
+    input:focus, select:focus { outline: none; border-color: var(--primary); }
+    .row { display: flex; gap: 8px; margin-bottom: 10px; }
+    .btn-primary { width: 100%; padding: 13px; background: var(--primary); color: #fff; border: none; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; }
+    .btn-primary:active, .btn-export:active { opacity: 0.85; }
+    .btn-export { width: 100%; padding: 13px; background: var(--success); color: #fff; border: none; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .checkbox-row { display: flex; align-items: center; gap: 8px; font-size: 14px; margin-bottom: 12px; cursor: pointer; }
+    .checkbox-row input { width: 18px; height: 18px; margin: 0; }
+
+    .list-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+    .list-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .del-btn { background: #fee2e2; color: var(--danger); border: none; padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 0 env(safe-area-inset-bottom, 10px); z-index: 30; }
+    .nav-btn { background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 700; color: var(--sub); cursor: pointer; width: 33.3%; }
+    .nav-btn.active { color: var(--primary); }
+    .nav-icon { font-size: 20px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="app-title">🛡️ 壁ナビ</div>
+  <select id="yearSelect" class="year-select" onchange="changeYear()">
+    <option value="2026">2026年</option>
+    <option value="2027">2027年</option>
+  </select>
+</header>
+
+<div class="container">
+  <!-- タブ1：ホーム -->
+  <div id="tab-home" class="tab-content active">
+    <div class="card">
+      <span class="label">目標ライン（扶養の壁）</span>
+      <div class="wall-group" id="wallButtons">
+        <button class="wall-btn" data-val="1030000">103万</button>
+        <button class="wall-btn" data-val="1060000">106万</button>
+        <button class="wall-btn" data-val="1300000">130万</button>
+        <button class="wall-btn" data-val="custom">カスタム</button>
+      </div>
+      <div class="custom-wall" id="customWallBox">
+        <input type="number" id="customWallInput" placeholder="目標年収（例: 1230000）" />
+        <button class="wall-btn active" style="width:84px;" onclick="applyCustomWall()">決定</button>
+      </div>
+    </div>
+
+    <div class="card gauge-box">
+      <div class="badge" id="baseJobBadge">計算基準：メインバイト</div>
+      <div class="remaining-hours" id="remainingHours">約 0.0 時間</div>
+      <div class="remaining-money" id="remainingMoney">残り枠：¥1,030,000</div>
+      <div class="bar-bg"><div class="bar-fill" id="progressBar" style="width: 0%;"></div></div>
+      <div class="summary-row">
+        <span id="totalEarnedText">累計・予定：¥0</span>
+        <span id="targetText">上限：¥1,030,000</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="label">シフト・見込み収入を追加</span>
+      <div class="row">
+        <input type="date" id="shiftDate" />
+        <select id="jobSelect" onchange="updateUI()"></select>
+      </div>
+      <div class="row">
+        <input type="number" id="shiftHours" step="0.5" min="0.5" placeholder="勤務時間（例: 5.5）" />
+      </div>
+      <label class="checkbox-row">
+        <input type="checkbox" id="isNight" />
+        <span>深夜割増（22時以降：時給 1.25倍）</span>
+      </label>
+      <button class="btn-primary" onclick="addShift()">＋ シフトを記録する</button>
+    </div>
+
+    <div class="card">
+      <span class="label">月別収入バランス（1月〜12月）</span>
+      <div class="chart-grid" id="monthChart"></div>
+    </div>
+  </div>
+
+  <!-- タブ2：履歴・CSV出力 -->
+  <div id="tab-history" class="tab-content">
+    <div class="card">
+      <span class="label">レポート出力（親への共有・確定申告用）</span>
+      <button class="btn-export" onclick="exportCSV()">📥 <span id="exportYearLabel">2026</span>年の収入データをCSVで保存</button>
+      <div style="font-size:11px; color:var(--sub); margin-top:8px;">※年間合計・月別集計・全シフト明細が1つのCSVファイルとしてダウンロードされます。</div>
+    </div>
+
+    <div class="card">
+      <span class="label">途中の累計収入を一括登録（アプリ導入前の分）</span>
+      <div class="row" style="margin-bottom:0;">
+        <input type="number" id="initialEarnedInput" placeholder="例: 450000" />
+        <button class="btn-primary" style="width:100px;" onclick="saveInitialEarned()">保存</button>
+      </div>
+      <div style="font-size:11px; color:var(--sub); margin-top:6px;">※1月〜現在までにすでに稼いだ金額があれば入力してください。</div>
+    </div>
+
+    <div class="card">
+      <span class="label">シフト・収入履歴一覧</span>
+      <div id="shiftList"></div>
+    </div>
+  </div>
+
+  <!-- タブ3：バイト先・設定 -->
+  <div id="tab-jobs" class="tab-content">
+    <div class="card">
+      <span class="label">新しいバイト先を登録</span>
+      <div class="row">
+        <input type="text" id="newJobName" placeholder="バイト先名（例: カフェ）" />
+        <input type="number" id="newJobWage" placeholder="時給（円）" style="width:120px;" />
+      </div>
+      <div class="row">
+        <input type="number" id="newJobTransport" placeholder="1日あたりの交通費（円・非課税）" />
+      </div>
+      <div style="font-size:11px; color:var(--sub); margin-bottom:10px;">※一般的な通勤交通費（月15万円まで）は非課税のため、扶養の年収計算から除外されます。</div>
+      <button class="btn-primary" onclick="addJob()">バイト先を追加する</button>
+    </div>
+
+    <div class="card">
+      <span class="label">登録済みのバイト先（タップで基準に設定）</span>
+      <div id="jobList"></div>
+    </div>
+
+    <div class="card">
+      <span class="label">データ管理</span>
+      <button class="del-btn" style="width:100%; padding:12px; font-size:14px;" onclick="resetAllData()">すべてのデータを初期化する</button>
+    </div>
+  </div>
+</div>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" onclick="switchTab('home', this)">
+    <span class="nav-icon">📊</span>
+    <span>ホーム</span>
+  </button>
+  <button class="nav-btn" onclick="switchTab('history', this)">
+    <span class="nav-icon">📝</span>
+    <span>履歴・出力</span>
+  </button>
+  <button class="nav-btn" onclick="switchTab('jobs', this)">
+    <span class="nav-icon">⚙️</span>
+    <span>バイト先設定</span>
+  </button>
+</nav>
+
+<script>
+  const STORAGE_KEY = 'kabenavi_v2_data';
+
+  let appData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+    selectedYear: '2026',
+    jobs: [
+      { id: 1, name: 'カフェ（メイン）', wage: 1150, transport: 400 },
+      { id: 2, name: '単発・イベント', wage: 1300, transport: 0 }
+    ],
+    years: {
+      '2026': { limit: 1030000, initialEarned: 0, shifts: [] },
+      '2027': { limit: 1030000, initialEarned: 0, shifts: [] }
+    }
+  };
+
+  document.getElementById('shiftDate').valueAsDate = new Date();
+  document.getElementById('yearSelect').value = appData.selectedYear;
+
+  function saveData() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+    updateUI();
+  }
+
+  function getYearData() {
+    const y = appData.selectedYear;
+    if (!appData.years[y]) {
+      appData.years[y] = { limit: 1030000, initialEarned: 0, shifts: [] };
+    }
+    return appData.years[y];
+  }
+
+  function changeYear() {
+    appData.selectedYear = document.getElementById('yearSelect').value;
+    saveData();
+  }
+
+  function switchTab(tabName, btnEl) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + tabName).classList.add('active');
+    btnEl.classList.add('active');
+    updateUI();
+  }
+
+  document.querySelectorAll('#wallButtons .wall-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const val = btn.dataset.val;
+      const customBox = document.getElementById('customWallBox');
+      if (val === 'custom') {
+        document.querySelectorAll('#wallButtons .wall-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        customBox.classList.add('show');
+      } else {
+        customBox.classList.remove('show');
+        getYearData().limit = Number(val);
+        saveData();
+      }
+    });
+  });
+
+  function applyCustomWall() {
+    const val = Number(document.getElementById('customWallInput').value);
+    if (val > 0) {
+      getYearData().limit = val;
+      saveData();
+    }
+  }
+
+  function saveInitialEarned() {
+    const val = Number(document.getElementById('initialEarnedInput').value);
+    if (val >= 0) {
+      getYearData().initialEarned = val;
+      saveData();
+      alert('初期累計額を保存しました');
+    }
+  }
+
+  function addJob() {
+    const name = document.getElementById('newJobName').value.trim();
+    const wage = Number(document.getElementById('newJobWage').value);
+    const transport = Number(document.getElementById('newJobTransport').value) || 0;
+    if (!name || wage <= 0) return alert('バイト先名と時給を正しく入力してください');
+
+    appData.jobs.push({ id: Date.now(), name, wage, transport });
+    document.getElementById('newJobName').value = '';
+    document.getElementById('newJobWage').value = '';
+    document.getElementById('newJobTransport').value = '';
+    saveData();
+  }
+
+  function deleteJob(id) {
+    if (appData.jobs.length <= 1) return alert('最低1つのバイト先が必要です');
+    appData.jobs = appData.jobs.filter(j => j.id !== id);
+    saveData();
+  }
+
+  function addShift() {
+    const date = document.getElementById('shiftDate').value;
+    const jobId = Number(document.getElementById('jobSelect').value);
+    const hours = Number(document.getElementById('shiftHours').value);
+    const isNight = document.getElementById('isNight').checked;
+
+    if (!date || hours <= 0) return alert('日付と勤務時間を入力してください');
+
+    const job = appData.jobs.find(j => j.id === jobId);
+    const rate = isNight ? 1.25 : 1.0;
+    const amount = Math.round(job.wage * hours * rate);
+    const shiftYear = date.slice(0, 4);
+
+    if (!appData.years[shiftYear]) {
+      appData.years[shiftYear] = { limit: 1030000, initialEarned: 0, shifts: [] };
+    }
+
+    appData.years[shiftYear].shifts.push({
+      id: Date.now(),
+      date,
+      jobName: job.name,
+      hours,
+      isNight,
+      amount
+    });
+
+    appData.years[shiftYear].shifts.sort((a, b) => b.date.localeCompare(a.date));
+
+    document.getElementById('shiftHours').value = '';
+    document.getElementById('isNight').checked = false;
+    appData.selectedYear = shiftYear;
+    document.getElementById('yearSelect').value = shiftYear;
+    saveData();
+  }
+
+  function deleteShift(id) {
+    const yData = getYearData();
+    yData.shifts = yData.shifts.filter(s => s.id !== id);
+    saveData();
+  }
+
+  function resetAllData() {
+    if (confirm('保存されているすべてのデータを削除して初期化しますか？')) {
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    }
+  }
+
+  function escapeCSV(val) {
+    const str = String(val ?? '');
+    if (str.includes(',') || str.includes('"') || str.includes('\n')) {
+      return `"${str.replace(/"/g, '""')}"`;
+    }
+    return str;
+  }
+
+  function exportCSV() {
+    const year = appData.selectedYear;
+    const yData = getYearData();
+    const shiftsTotal = yData.shifts.reduce((sum, s) => sum + s.amount, 0);
+    const totalEarned = yData.initialEarned + shiftsTotal;
+    const remaining = Math.max(0, yData.limit - totalEarned);
+
+    const monthlyTotals = Array(12).fill(0);
+    const monthlyHours = Array(12).fill(0);
+    yData.shifts.forEach(s => {
+      const mIdx = Number(s.date.slice(5, 7)) - 1;
+      if (mIdx >= 0 && mIdx < 12) {
+        monthlyTotals[mIdx] += s.amount;
+        monthlyHours[mIdx] += s.hours;
+      }
+    });
+
+    const rows = [];
+    rows.push(['【年間収入サマリー】']);
+    rows.push(['対象年', '扶養上限額(円)', 'アプリ導入前累計(円)', 'シフト登録分合計(円)', '年間総合計(円)', '残り枠(円)']);
+    rows.push([`${year}年`, yData.limit, yData.initialEarned, shiftsTotal, totalEarned, remaining]);
+    rows.push([]);
+
+    rows.push(['【月別収入合計（シフト登録分）】']);
+    rows.push(['月', '合計勤務時間(h)', '収入合計(円)']);
+    for (let i = 0; i < 12; i++) {
+      rows.push([`${i + 1}月`, monthlyHours[i], monthlyTotals[i]]);
+    }
+    rows.push([]);
+
+    rows.push(['【シフト履歴明細】']);
+    rows.push(['日付', 'バイト先', '勤務時間(h)', '深夜割増(1.25倍)', '支給額(円)']);
+    const sortedShifts = [...yData.shifts].sort((a, b) => a.date.localeCompare(b.date));
+    if (sortedShifts.length === 0) {
+      rows.push(['記録なし', '', '', '', '']);
+    } else {
+      sortedShifts.forEach(s => {
+        rows.push([
+          s.date,
+          s.jobName,
+          s.hours,
+          s.isNight ? 'あり' : 'なし',
+          s.amount
+        ]);
+      });
+    }
+
+    const csvContent = '\uFEFF' + rows.map(r => r.map(escapeCSV).join(',')).join('\r\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `kabenavi_${year}_income.csv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function updateUI() {
+    const yData = getYearData();
+    document.getElementById('exportYearLabel').textContent = appData.selectedYear;
+
+    const presetVals = ['1030000', '1060000', '1300000'];
+    const isPreset = presetVals.includes(String(yData.limit));
+    document.querySelectorAll('#wallButtons .wall-btn').forEach(btn => {
+      if (isPreset) {
+        btn.classList.toggle('active', btn.dataset.val === String(yData.limit));
+      } else {
+        btn.classList.toggle('active', btn.dataset.val === 'custom');
+      }
+    });
+    if (!isPreset) {
+      document.getElementById('customWallBox').classList.add('show');
+      document.getElementById('customWallInput').value = yData.limit;
+    }
+
+    const select = document.getElementById('jobSelect');
+    const prevVal = select.value;
+    select.innerHTML = appData.jobs.map(j => `<option value="${j.id}">${j.name} (¥${j.wage})</option>`).join('');
+    if (appData.jobs.some(j => String(j.id) === prevVal)) select.value = prevVal;
+
+    const activeJob = appData.jobs.find(j => String(j.id) === select.value) || appData.jobs[0];
+
+    const shiftsTotal = yData.shifts.reduce((sum, s) => sum + s.amount, 0);
+    const totalEarned = yData.initialEarned + shiftsTotal;
+    const remaining = Math.max(0, yData.limit - totalEarned);
+    const remHours = remaining / activeJob.wage;
+    const ratio = Math.min(100, (totalEarned / yData.limit) * 100);
+
+    const bar = document.getElementById('progressBar');
+    const hoursEl = document.getElementById('remainingHours');
+    const moneyEl = document.getElementById('remainingMoney');
+
+    document.getElementById('baseJobBadge').textContent = `計算基準：${activeJob.name}（時給¥${activeJob.wage}）`;
+    document.getElementById('totalEarnedText').textContent = `累計・予定：¥${totalEarned.toLocaleString()}`;
+    document.getElementById('targetText').textContent = `上限：¥${yData.limit.toLocaleString()}`;
+    bar.style.width = ratio + '%';
+
+    if (totalEarned > yData.limit) {
+      bar.style.background = 'var(--danger)';
+      hoursEl.style.color = 'var(--danger)';
+      hoursEl.textContent = '⚠️ 扶養オーバー';
+      moneyEl.textContent = `+¥${(totalEarned - yData.limit).toLocaleString()} 超過しています`;
+    } else {
+      const color = ratio >= 85 ? 'var(--warning)' : 'var(--primary)';
+      bar.style.background = color;
+      hoursEl.style.color = color;
+      hoursEl.textContent = `約 ${remHours.toFixed(1)} 時間`;
+      moneyEl.textContent = `残り枠：¥${remaining.toLocaleString()}`;
+    }
+
+    const monthlyTotals = Array(12).fill(0);
+    yData.shifts.forEach(s => {
+      const monthIdx = Number(s.date.slice(5, 7)) - 1;
+      if (monthIdx >= 0 && monthIdx < 12) monthlyTotals[monthIdx] += s.amount;
+    });
+    const maxMonth = Math.max(...monthlyTotals, 10000);
+    document.getElementById('monthChart').innerHTML = monthlyTotals.map((val, idx) => {
+      const heightPct = Math.round((val / maxMonth) * 100);
+      return `
+        <div class="chart-col">
+          <div class="chart-bar" style="height: ${Math.max(4, heightPct)}%;" title="${idx + 1}月: ¥${val.toLocaleString()}"></div>
+          <div class="chart-label">${idx + 1}月</div>
+        </div>
+      `;
+    }).join('');
+
+    document.getElementById('initialEarnedInput').value = yData.initialEarned || '';
+
+    document.getElementById('shiftList').innerHTML = yData.shifts.length === 0
+      ? '<div style="text-align:center; color:var(--sub); font-size:13px; padding:16px 0;">まだシフト記録がありません</div>'
+      : yData.shifts.map(s => `
+        <div class="list-item">
+          <div>
+            <div><strong>${s.date}</strong> ・ ${s.jobName} ${s.isNight ? '🌙' : ''}</div>
+            <div style="font-size:12px; color:var(--sub); margin-top:2px;">${s.hours}時間 → <strong>¥${s.amount.toLocaleString()}</strong></div>
+          </div>
+          <button class="del-btn" onclick="deleteShift(${s.id})">削除</button>
+        </div>
+      `).join('');
+
+    document.getElementById('jobList').innerHTML = appData.jobs.map(j => `
+      <div class="list-item">
+        <div onclick="selectBaseJob(${j.id})" style="cursor:pointer; flex:1;">
+          <div><strong>${j.name}</strong></div>
+          <div style="font-size:12px; color:var(--sub);">時給 ¥${j.wage.toLocaleString()} ／ 交通費 ¥${j.transport}/日</div>
+        </div>
+        <button class="del-btn" onclick="deleteJob(${j.id})">削除</button>
+      </div>
+    `).join('');
+  }
+
+  function selectBaseJob(id) {
+    document.getElementById('jobSelect').value = id;
+    updateUI();
+    alert('ホーム画面の計算基準バイト先を切り替えました');
+  }
+
+  updateUI();
+</script>
+</body>
+</html>
