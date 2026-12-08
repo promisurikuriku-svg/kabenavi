@@ -75,7 +75,6 @@
     .card { background: var(--card); border-radius: 16px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
     .label { font-size: 12px; color: var(--sub); font-weight: 700; margin-bottom: 8px; display: block; }
 
-    /* W扶養ステータスカード */
     .status-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .status-box { border-radius: 12px; padding: 12px; border: 1px solid var(--border); background: #f8fafc; }
     .status-box.ok { background: var(--success-bg); border-color: #a7f3d0; }
@@ -89,7 +88,6 @@
     .status-detail { font-size: 11px; color: var(--text); line-height: 1.4; }
     .sub-tax-bar { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); display: flex; justify-content: space-between; font-size: 11px; color: var(--sub); }
 
-    /* 損失シミュレーター＆アドバイスカード */
     .loss-summary { background: #f8fafc; border-radius: 12px; padding: 12px; border: 1px solid var(--border); margin-bottom: 10px; }
     .loss-summary.danger { background: var(--danger-bg); border-color: #fecaca; }
     .loss-summary.safe { background: var(--primary-light); border-color: #bfdbfe; }
@@ -101,12 +99,10 @@
     .advice-title { font-weight: 800; margin-bottom: 4px; display: flex; align-items: center; gap: 4px; font-size: 12px; }
     .recovery-pill { margin-top: 8px; background: #ffffff; border: 1px solid rgba(0,0,0,0.08); border-radius: 8px; padding: 8px 10px; font-size: 11px; color: var(--text); font-weight: 700; }
 
-    /* 基準切り替えセグメント */
     .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--bg); padding: 4px; border-radius: 10px; margin-bottom: 12px; }
     .mode-btn { padding: 7px 6px; border: none; border-radius: 8px; font-size: 12px; font-weight: 700; background: transparent; color: var(--sub); cursor: pointer; }
     .mode-btn.active { background: var(--card); color: var(--primary); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
 
-    /* メインゲージ */
     .gauge-box { text-align: center; padding: 4px 0; }
     .badge { display: inline-block; padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; background: var(--primary-light); color: var(--primary); margin-bottom: 6px; }
     .remaining-hours { font-size: 36px; font-weight: 800; color: var(--primary); line-height: 1.2; margin: 4px 0; letter-spacing: -0.5px; }
@@ -115,14 +111,12 @@
     .bar-fill { height: 100%; background: var(--primary); transition: width 0.35s ease, background 0.35s ease; }
     .summary-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--sub); font-weight: 600; }
 
-    /* 月別ミニグラフ */
     .chart-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; align-items: end; height: 90px; padding-top: 14px; }
     .chart-col { display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; position: relative; }
     .chart-bar { width: 100%; background: var(--primary); border-radius: 4px 4px 0 0; min-height: 3px; transition: height 0.3s; opacity: 0.85; }
     .chart-bar.over-month { background: var(--danger); opacity: 1; }
     .chart-label { font-size: 10px; color: var(--sub); margin-top: 4px; }
 
-    /* フォーム要素 */
     input, select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px; background: #fff; color: var(--text); }
     input:focus, select:focus { outline: none; border-color: var(--primary); }
     .row { display: flex; gap: 8px; margin-bottom: 10px; }
@@ -136,7 +130,6 @@
     .wall-btn { padding: 8px 4px; border: 1px solid var(--border); background: #fff; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; color: var(--text); }
     .wall-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    /* Googleログインボタン */
     .btn-google { width: 100%; padding: 12px; background: #ffffff; color: #1f2937; border: 1px solid #d1d5db; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; }
     .user-profile { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .user-info { display: flex; align-items: center; gap: 10px; overflow: hidden; }
@@ -145,12 +138,10 @@
     .user-email { font-size: 11px; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .btn-logout { padding: 6px 12px; background: #f1f5f9; color: var(--text); border: none; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
 
-    /* リスト表示 */
     .list-item { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
     .list-item:last-child { border-bottom: none; padding-bottom: 0; }
     .del-btn { background: #fee2e2; color: var(--danger); border: none; padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
 
-    /* 下部ナビゲーションバー */
     .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 0 env(safe-area-inset-bottom, 10px); z-index: 30; }
     .nav-btn { background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 700; color: var(--sub); cursor: pointer; width: 33.3%; }
     .nav-btn.active { color: var(--primary); }
@@ -175,7 +166,6 @@
   <!-- ==================== タブ1：ホーム ==================== -->
   <div id="tab-home" class="tab-content active">
 
-    <!-- 1. W扶養ステータス判定パネル -->
     <div class="card">
       <span class="label">現在の扶養判定ステータス（リアルタイム）</span>
       <div class="status-grid">
@@ -204,7 +194,6 @@
       </div>
     </div>
 
-    <!-- 2. 損失額シミュレーター＆アドバイス -->
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
         <span class="label" style="margin:0;">💸 扶養超過時の損得＆アドバイス</span>
@@ -233,7 +222,6 @@
       </div>
     </div>
 
-    <!-- 3. メインゲージ -->
     <div class="card gauge-box">
       <div class="mode-switch">
         <button class="mode-btn active" id="modeSiBtn" onclick="setGaugeMode('si')">🏥 社会保険の壁で逆算</button>
@@ -250,7 +238,6 @@
       </div>
     </div>
 
-    <!-- 4. クイックシフト登録 -->
     <div class="card">
       <span class="label">シフト・見込み収入を追加</span>
       <div class="row">
@@ -271,7 +258,6 @@
       <button class="btn-primary" onclick="addShift()">＋ シフトを記録する</button>
     </div>
 
-    <!-- 5. 月別推移グラフ -->
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
         <span class="label" style="margin:0;">月別収入バランス（1月〜12月）</span>
@@ -313,7 +299,6 @@
   <!-- ==================== タブ3：扶養ルール・設定・同期 ==================== -->
   <div id="tab-jobs" class="tab-content">
 
-    <!-- 1. 親の会社（社会保険）＆税金・損失試算ルール設定 -->
     <div class="card" id="rulesCard">
       <span class="label">🏥 社会保険の扶養ルール（親の会社・健保組合ごと）</span>
       <div class="wall-group" id="siWallButtons">
@@ -369,7 +354,6 @@
       <div style="font-size:11px; color:var(--sub);">※親の会社から「扶養手当・家族手当（月1万〜2万円など）」が出ている場合、扶養を外れると年12万〜24万円の損失になります。</div>
     </div>
 
-    <!-- 2. バイト先管理 -->
     <div class="card">
       <span class="label">バイト先の登録（時給・1日あたりの交通費）</span>
       <div class="row">
@@ -383,7 +367,6 @@
       <div id="jobList" style="margin-top:12px;"></div>
     </div>
 
-    <!-- 3. Googleアカウント連携カード -->
     <div class="card">
       <span class="label">クラウド同期（機種変更・iPad共有）</span>
       <div id="authArea">
@@ -394,7 +377,6 @@
       </div>
     </div>
 
-    <!-- 4. データ初期化 -->
     <div class="card">
       <span class="label">データ管理</span>
       <button class="del-btn" style="width:100%; padding:12px; font-size:14px;" onclick="resetAllData()">すべてのデータを初期化する</button>
@@ -422,16 +404,16 @@
 
   function createDefaultYearData() {
     return {
-      siLimit: 1500000,            // 社会保険の壁（大学生年代デフォルト150万）
-      siIncludeTransport: true,    // 社会保険は交通費を含めるか
-      siMonthlyCheck: false,       // 月額上限ルール（親の健保組合ごと）
-      siMonthlyLimit: 125000,      // 月額上限
-      taxLimit: 1590000,           // 税金の扶養壁（2026年：特定親族特別控除満額159万）
-      parentTaxRate: 0.30,         // 親の限界税率（所得税＋住民税10%）
-      parentMonthlyAllowance: 0,   // 親の会社の家族手当（月額）
-      gaugeMode: 'si',             // メインゲージの基準（'si' or 'tax'）
-      initialWage: 0,              // 導入前累計（給与のみ）
-      initialTransport: 0,         // 導入前累計（交通費）
+      siLimit: 1500000,
+      siIncludeTransport: true,
+      siMonthlyCheck: false,
+      siMonthlyLimit: 125000,
+      taxLimit: 1590000,
+      parentTaxRate: 0.30,
+      parentMonthlyAllowance: 0,
+      gaugeMode: 'si',
+      initialWage: 0,
+      initialTransport: 0,
       shifts: []
     };
   }
@@ -648,7 +630,6 @@
     }
   }
 
-  // ==================== 扶養判定＆損得・アドバイス計算エンジン ====================
   function evaluateStatus(yd) {
     const shiftsWage = yd.shifts.reduce((sum, s) => sum + s.amount, 0);
     const shiftsTransport = yd.shifts.reduce((sum, s) => sum + (s.transportAmount || 0), 0);
@@ -683,26 +664,20 @@
     const taxRemaining = Math.max(0, yd.taxLimit - totalTaxIncome);
     const isTaxOver = totalTaxIncome > yd.taxLimit;
 
-    // --- 損失シミュレーション計算 ---
-    // 1. 本人の負担増（年間）
     let selfSocialInsurance = 0;
     if (isSiOverAnnual || isSiOverMonthly) {
-      // 国民健康保険（所得割+均等割目安）＋国民年金（年約20.4万円）の合算目安（収入の約14.5%＋固定費、最低約23万円）
       selfSocialInsurance = Math.round(Math.max(230000, totalTaxIncome * 0.145));
     }
     const selfResidentTax = totalTaxIncome > 1190000 ? Math.round((totalTaxIncome - 1190000) * 0.10 + 5000) : 0;
     const selfIncomeTax = totalTaxIncome > 1780000 ? Math.round((totalTaxIncome - 1780000) * 0.05105) : 0;
     const selfTotalBurden = selfSocialInsurance + selfResidentTax + selfIncomeTax;
 
-    // 2. 親（家族）の負担増（年間）
-    // 特定親族特別控除（159万超〜197万まで段階的に63万が0円へ減少）
     let lostDeduction = 0;
     if (totalTaxIncome > 1590000) {
       const reductionRatio = Math.min(1, (totalTaxIncome - 1590000) / (1970000 - 1590000));
       lostDeduction = Math.round(630000 * reductionRatio);
     }
     const parentTaxIncrease = Math.round(lostDeduction * yd.parentTaxRate);
-    // 親の会社の家族手当（社会保険または税金の扶養を外れた場合に喪失）
     const isAnyDependentLost = isSiOverAnnual || isSiOverMonthly || (totalTaxIncome > 1970000);
     const parentAllowanceLoss = isAnyDependentLost ? (yd.parentMonthlyAllowance * 12) : 0;
     const parentTotalBurden = parentTaxIncrease + parentAllowanceLoss;
@@ -710,7 +685,6 @@
     const totalHouseholdBurden = selfTotalBurden + parentTotalBurden;
     const householdNetGain = totalTaxIncome - totalHouseholdBurden;
 
-    // 壁ギリギリで抑えた場合の世帯手取りベースラインとの比較（働き損判定）
     const safeWallBase = Math.min(yd.siLimit - 1, yd.taxLimit);
     const baseResidentTax = safeWallBase > 1190000 ? Math.round((safeWallBase - 1190000) * 0.10 + 5000) : 0;
     const maxSafeHouseholdNet = safeWallBase - baseResidentTax;
@@ -718,7 +692,6 @@
     const isWorkingLossZone = (isSiOverAnnual || isSiOverMonthly || isTaxOver) && (householdNetGain < maxSafeHouseholdNet);
     const netLossVsWall = isWorkingLossZone ? (maxSafeHouseholdNet - householdNetGain) : 0;
 
-    // 働き損を取り返すために必要な目標年収（損益分岐点の概算）
     const recoveryTargetIncome = isWorkingLossZone
       ? Math.round((maxSafeHouseholdNet + parentTotalBurden - 119000) / 0.755)
       : 0;
@@ -752,7 +725,6 @@
     };
   }
 
-  // ==================== CSVエクスポート機能 ====================
   function escapeCSV(val) {
     const str = String(val ?? '');
     if (str.includes(',') || str.includes('"') || str.includes('\n')) {
@@ -812,7 +784,6 @@
     URL.revokeObjectURL(url);
   }
 
-  // ==================== 画面全体の描画更新 ====================
   function updateUI() {
     const yd = getYearData();
     const st = evaluateStatus(yd);
@@ -820,7 +791,6 @@
     document.getElementById('yearSelect').value = appData.selectedYear;
     document.getElementById('exportYearLabel').textContent = appData.selectedYear;
 
-    // 1. W扶養ステータスカードの更新
     const siBox = document.getElementById('siStatusBox');
     const siBadge = document.getElementById('siStatusBadge');
     const siDetail = document.getElementById('siStatusDetail');
@@ -876,7 +846,6 @@
       ? '住民税(119万目安)：✅ 非課税'
       : '住民税(119万目安)：ℹ️ 課税目安超';
 
-    // 2. バイト先取得（ゲージ＆損得リカバリー時間計算用）
     const select = document.getElementById('jobSelect');
     const prevVal = select.value;
     select.innerHTML = appData.jobs.map(j => `<option value="${j.id}">${j.name} (¥${j.wage})</option>`).join('');
@@ -885,7 +854,6 @@
     const activeJob = appData.jobs.find(j => String(j.id) === select.value) || appData.jobs[0];
     document.getElementById('jobTransportPreview').textContent = `¥${(activeJob.transport || 0).toLocaleString()}`;
 
-    // 3. 損失シミュレーター＆アドバイス更新
     const lossBox = document.getElementById('lossSummaryBox');
     const selfBurdenEl = document.getElementById('selfBurdenText');
     const parentBurdenEl = document.getElementById('parentBurdenText');
@@ -930,7 +898,6 @@
       recoveryEl.style.display = 'none';
     }
 
-    // アドバイス生成ロジック
     adviceBox.className = 'advice-box';
     const siRatio = st.totalSiIncome / yd.siLimit;
     const taxRatio = st.totalTaxIncome / yd.taxLimit;
@@ -957,7 +924,6 @@
       adviceBody.innerHTML = `現在は社会保険・税金ともに扶養内で安全なペースです。夏休みや春休み、12月の繁忙期にシフトを増やす余力を残しつつ、この調子で記録を続けましょう。`;
     }
 
-    // 4. メインゲージ（モード切替）
     document.getElementById('modeSiBtn').classList.toggle('active', yd.gaugeMode === 'si');
     document.getElementById('modeTaxBtn').classList.toggle('active', yd.gaugeMode === 'tax');
 
@@ -990,7 +956,6 @@
       moneyEl.textContent = `残り枠：¥${remMoney.toLocaleString()}`;
     }
 
-    // 5. 月別グラフ
     const chartData = isSiMode ? st.monthlySi : st.monthlyTax;
     const maxMonth = Math.max(...chartData, yd.siMonthlyCheck ? yd.siMonthlyLimit : 10000);
     document.getElementById('monthlyCapHint').textContent = (isSiMode && yd.siMonthlyCheck)
@@ -1008,7 +973,6 @@
       `;
     }).join('');
 
-    // 6. 履歴タブの初期入力同期
     document.getElementById('initialWageInput').value = yd.initialWage || '';
     document.getElementById('initialTransportInput').value = yd.initialTransport || '';
 
@@ -1026,7 +990,6 @@
         </div>
       `).join('');
 
-    // 7. 設定タブの同期
     const siPresets = ['1500000', '1300000'];
     const isSiPreset = siPresets.includes(String(yd.siLimit));
     document.querySelectorAll('#siWallButtons .wall-btn').forEach(btn => {
@@ -1077,54 +1040,52 @@
   import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
   import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-  // ★ここにFirebaseコンソールで取得したご自身の firebaseConfig を貼り付けてください★
   const firebaseConfig = {
-    apiKey: "YOUR_API_KEY",
-    authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-    projectId: "YOUR_PROJECT_ID",
-    storageBucket: "YOUR_PROJECT_ID.appspot.com",
-    messagingSenderId: "YOUR_SENDER_ID",
-    appId: "YOUR_APP_ID"
+    apiKey: "AIzaSyB6Zp0EXmdQOjoV0HEsXwuGWWW1rL3tva0",
+    authDomain: "kabenabi-36cfd.firebaseapp.com",
+    projectId: "kabenabi-36cfd",
+    storageBucket: "kabenabi-36cfd.firebasestorage.app",
+    messagingSenderId: "779271801929",
+    appId: "1:779271801929:web:309d41d412609327cc4398",
+    measurementId: "G-ZMJ2GSZ2MH"
   };
 
-  let auth, db, currentUser = null, unsubscribeSnapshot = null;
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
 
-  if (firebaseConfig.apiKey !== "YOUR_API_KEY") {
-    const app = initializeApp(firebaseConfig);
-    auth = getAuth(app);
-    db = getFirestore(app);
+  let currentUser = null, unsubscribeSnapshot = null;
 
-    onAuthStateChanged(auth, (user) => {
-      currentUser = user;
-      updateAuthUI(user);
+  onAuthStateChanged(auth, (user) => {
+    currentUser = user;
+    updateAuthUI(user);
 
-      if (unsubscribeSnapshot) {
-        unsubscribeSnapshot();
-        unsubscribeSnapshot = null;
-      }
+    if (unsubscribeSnapshot) {
+      unsubscribeSnapshot();
+      unsubscribeSnapshot = null;
+    }
 
-      if (user) {
-        const userDocRef = doc(db, "users", user.uid);
-        let isFirstLoad = true;
+    if (user) {
+      const userDocRef = doc(db, "users", user.uid);
+      let isFirstLoad = true;
 
-        unsubscribeSnapshot = onSnapshot(userDocRef, (docSnap) => {
-          if (docSnap.exists()) {
-            const cloudData = docSnap.data().appData;
-            if (cloudData) {
-              appData = cloudData;
-              saveData(true);
-            }
-          } else if (isFirstLoad) {
-            window.syncToFirestore(appData);
+      unsubscribeSnapshot = onSnapshot(userDocRef, (docSnap) => {
+        if (docSnap.exists()) {
+          const cloudData = docSnap.data().appData;
+          if (cloudData) {
+            appData = cloudData;
+            saveData(true);
           }
-          isFirstLoad = false;
-        }, (error) => {
-          console.error("Firestore sync error:", error);
-          document.getElementById('syncStatus').textContent = "同期エラー";
-        });
-      }
-    });
-  }
+        } else if (isFirstLoad) {
+          window.syncToFirestore(appData);
+        }
+        isFirstLoad = false;
+      }, (error) => {
+        console.error("Firestore sync error:", error);
+        document.getElementById('syncStatus').textContent = "同期エラー";
+      });
+    }
+  });
 
   window.syncToFirestore = async function(dataToSave) {
     if (!currentUser || !db) return;
@@ -1145,9 +1106,6 @@
   };
 
   window.loginWithGoogle = async function() {
-    if (!auth) {
-      return alert("Firebaseの初期設定（firebaseConfigの貼り付け）がまだ完了していません。");
-    }
     const provider = new GoogleAuthProvider();
     try {
       await signInWithPopup(auth, provider);
@@ -1157,7 +1115,6 @@
   };
 
   window.logoutGoogle = async function() {
-    if (!auth) return;
     if (confirm("ログアウトしますか？（ログアウト後もデータはクラウドに残ります）")) {
       await signOut(auth);
     }
