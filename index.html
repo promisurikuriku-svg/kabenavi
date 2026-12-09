@@ -6,9 +6,18 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="壁ナビ" />
+
+  <!-- SEO & SNSシェア用 OGPメタタグ -->
+  <title>壁ナビ｜学生・パートのためのW扶養＆働き損シミュレーター</title>
+  <meta name="description" content="150万・130万の社会保険の壁と159万・136万の税金の壁をリアルタイムで同時判定。親の年収や家族手当を含めた世帯トータルの働き損ラインと残り勤務時間を自動計算する無料Webアプリ。" />
+  <meta property="og:title" content="壁ナビ｜W扶養＆働き損シミュレーター" />
+  <meta property="og:description" content="あと何時間働ける？壁を超えたら世帯でいくら損する？大学生・パートの扶養管理をこれ1つで完結。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="壁ナビ" />
+  <meta name="twitter:card" content="summary_large_image" />
+
   <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="" />
   <link id="favicon" rel="icon" type="image/png" href="" />
-  <title>壁ナビ - W扶養・損得シミュレーター</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -82,10 +91,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    .num {
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.02em;
-    }
+    .num { font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
 
     header {
       background: rgba(243, 244, 246, 0.85);
@@ -144,10 +150,7 @@
     .section-head .label { margin-bottom: 0; }
     .link-action { font-size: 11px; color: var(--accent); font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 2px; }
 
-    /* プロフィール概要ピルバー */
-    .profile-strip {
-      display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px;
-    }
+    .profile-strip { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
     .prof-tag {
       font-size: 10px; font-weight: 700; padding: 4px 8px; border-radius: 6px;
       background: #F1F5F9; color: #334155; border: 1px solid #E2E8F0;
@@ -211,6 +214,35 @@
     .scholarship-alert {
       margin-top: 10px; background: #FFFBEB; border: 1px solid #FCD34D; border-radius: 10px;
       padding: 10px 12px; font-size: 11px; color: #78350F; line-height: 1.5; display: none;
+    }
+
+    /* 収益化：おすすめ特典＆広告枠（Fintech調の自然なカード） */
+    .partner-card {
+      background: linear-gradient(135deg, #F8FAFC 0%, #EFF6FF 100%);
+      border: 1px solid #DBEAFE;
+      border-radius: var(--radius-lg);
+      padding: 16px;
+    }
+    .partner-head {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;
+    }
+    .pr-badge {
+      font-size: 9px; font-weight: 700; color: #64748B; background: #E2E8F0;
+      padding: 2px 6px; border-radius: 4px; letter-spacing: 0.04em;
+    }
+    .partner-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px;
+      padding: 11px 12px; text-decoration: none; color: var(--text); margin-bottom: 8px;
+      transition: transform 0.1s;
+    }
+    .partner-item:last-child { margin-bottom: 0; }
+    .partner-item:active { transform: scale(0.99); }
+    .partner-title { font-size: 12px; font-weight: 800; color: var(--primary); margin-bottom: 2px; }
+    .partner-desc { font-size: 11px; color: var(--sub); line-height: 1.35; }
+    .partner-cta {
+      font-size: 11px; font-weight: 700; color: var(--accent); background: var(--accent-soft);
+      padding: 6px 10px; border-radius: 8px; white-space: nowrap; flex-shrink: 0;
     }
 
     /* フォーム要素 */
@@ -304,6 +336,38 @@
     .list-item:last-child { border-bottom: none; padding-bottom: 0; }
     .del-btn { background: #FEE2E2; color: #DC2626; border: none; padding: 6px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
 
+    /* フッター＆規約モーダル（AdSense・OAuth公開審査対応） */
+    .app-footer {
+      text-align: center; padding: 8px 16px 20px; font-size: 11px; color: var(--sub);
+    }
+    .footer-links {
+      display: flex; justify-content: center; gap: 14px; margin-bottom: 6px;
+    }
+    .footer-links span {
+      cursor: pointer; text-decoration: underline;
+    }
+
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      z-index: 2000; align-items: flex-end; justify-content: center;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-sheet {
+      background: #FFFFFF; width: 100%; max-width: 480px; max-height: 82vh;
+      border-radius: 24px 24px 0 0; padding: 20px; overflow-y: auto;
+    }
+    .modal-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .modal-title { font-size: 15px; font-weight: 800; color: var(--primary); }
+    .modal-close {
+      background: #F3F4F6; border: none; border-radius: 99px; width: 28px; height: 28px;
+      font-weight: 800; cursor: pointer; color: var(--text);
+    }
+    .legal-body { font-size: 12px; line-height: 1.65; color: #374151; }
+    .legal-body h4 { margin: 12px 0 4px; font-size: 13px; color: var(--primary); }
+
     /* ボトムナビ */
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0;
@@ -395,7 +459,6 @@
         <span class="link-action" onclick="jumpToProfile()">条件設定 ›</span>
       </div>
 
-      <!-- 現在の適用プロフィールタグ -->
       <div class="profile-strip" id="activeProfileStrip"></div>
 
       <div class="status-grid">
@@ -449,6 +512,29 @@
       <div class="scholarship-alert" id="scholarshipAlertBox"></div>
     </div>
 
+    <!-- 収益化枠：学生・パート向けおすすめ特典（ASPリンク差し替え用） -->
+    <div class="partner-card" id="monetizePartnerSection">
+      <div class="partner-head">
+        <span class="label" style="margin:0;">扶養枠の調整・バイト代管理に役立つ特典</span>
+        <span class="pr-badge">PR</span>
+      </div>
+      <!-- TODO: A8.net / もしもアフィリエイト等で取得したリンクURLに href を差し替えてください -->
+      <a class="partner-item" href="#affiliate-spot-job" onclick="handlePartnerClick(event, 'スキマバイト連携枠')">
+        <div>
+          <div class="partner-title">残り枠ぴったりで稼げる単発バイト</div>
+          <div class="partner-desc">面接なし・1日単位でシフト調整できる人気スキマバイト特集</div>
+        </div>
+        <span class="partner-cta">詳細を見る</span>
+      </a>
+      <a class="partner-item" href="#affiliate-student-card" onclick="handlePartnerClick(event, '学生向けカード枠')">
+        <div>
+          <div class="partner-title">学生人気No.1の年会費無料カード</div>
+          <div class="partner-desc">コンビニ・飲食店で最大7%還元。バイト代のキャッシュレス管理に</div>
+        </div>
+        <span class="partner-cta">詳細を見る</span>
+      </a>
+    </div>
+
     <!-- 月別バランスチャート -->
     <div class="card">
       <div class="section-head">
@@ -457,6 +543,15 @@
       </div>
       <div class="chart-grid" id="monthChart"></div>
     </div>
+
+    <!-- フッター（利用規約・免責事項・プライバシーポリシー） -->
+    <footer class="app-footer">
+      <div class="footer-links">
+        <span onclick="openLegalModal('terms')">利用規約・免責事項</span>
+        <span onclick="openLegalModal('privacy')">プライバシーポリシー</span>
+      </div>
+      <div>© 2026 壁ナビ All Rights Reserved.</div>
+    </footer>
   </div>
 
   <!-- ==================== タブ2：履歴・カレンダー・一括取込 ==================== -->
@@ -565,12 +660,15 @@
       </div>
     </div>
 
+    <!-- レポート＆LINE共有・カレンダー書き出し -->
     <div class="card">
-      <span class="label">データ出力（CSVレポート / カレンダー書き出し）</span>
+      <span class="label">家族への共有・レポート出力</span>
+      <button class="btn-primary" onclick="copyParentShareText()" style="margin-bottom:8px;">LINEで親に現在の扶養状況をコピーして送る</button>
       <button class="btn-export" onclick="exportCSV()"><span id="exportYearLabel">2026</span>年の収入・損得判定をCSV保存</button>
       <button class="btn-secondary" onclick="exportICS()"><span id="exportIcsYearLabel">2026</span>年のシフトをカレンダー(.ics)で書き出す</button>
     </div>
 
+    <!-- アプリ導入前の累計入力 -->
     <div class="card">
       <span class="label">アプリ導入前の累計収入（1月〜現在までの分）</span>
       <div class="row">
@@ -590,7 +688,7 @@
   <!-- ==================== タブ3：設定・プロフィール・パターン ==================== -->
   <div id="tab-jobs" class="tab-content">
 
-    <!-- 本人・家族プロフィール設定（自動判定の核） -->
+    <!-- 本人・家族プロフィール設定 -->
     <div class="card" id="profileCard">
       <span class="label">本人・家族プロフィール（扶養ライン・税率を自動判定）</span>
 
@@ -741,6 +839,25 @@
       <span class="label">データ管理</span>
       <button class="del-btn" style="width:100%; padding:12px; font-size:13px;" onclick="resetAllData()">すべてのデータを初期化する</button>
     </div>
+
+    <footer class="app-footer">
+      <div class="footer-links">
+        <span onclick="openLegalModal('terms')">利用規約・免責事項</span>
+        <span onclick="openLegalModal('privacy')">プライバシーポリシー</span>
+      </div>
+      <div>© 2026 壁ナビ All Rights Reserved.</div>
+    </footer>
+  </div>
+</div>
+
+<!-- 利用規約・プライバシーポリシーモーダル -->
+<div class="modal-overlay" id="legalModal" onclick="if(event.target===this) closeLegalModal()">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <div class="modal-title" id="legalModalTitle">利用規約・免責事項</div>
+      <button class="modal-close" onclick="closeLegalModal()">✕</button>
+    </div>
+    <div class="legal-body" id="legalModalBody"></div>
   </div>
 </div>
 
@@ -765,11 +882,11 @@
 
   function createDefaultYearData() {
     return {
-      ageGroup: '19_22',        // '19_22' | '16_18' | '23_plus'
-      studentType: 'daytime',   // 'daytime' | 'night_corresp' | 'non_student'
-      work20h: false,           // true | false
-      parentInsurance: 'shakai',// 'shakai' | 'kokuho'
-      useScholarship: false,    // true | false
+      ageGroup: '19_22',
+      studentType: 'daytime',
+      work20h: false,
+      parentInsurance: 'shakai',
+      useScholarship: false,
       siLimit: 1500000,
       siIncludeTransport: true,
       siMonthlyCheck: false,
@@ -800,9 +917,7 @@
     }
   };
 
-  if (!Array.isArray(appData.patterns)) {
-    appData.patterns = [];
-  }
+  if (!Array.isArray(appData.patterns)) appData.patterns = [];
 
   const now = new Date();
   const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
@@ -815,6 +930,71 @@
   document.getElementById('shiftDate').value = todayStr;
   document.getElementById('yearSelect').value = appData.selectedYear;
 
+  // ==================== 法的表記モーダル＆アフィリエイト導線 ====================
+  function openLegalModal(type) {
+    const titleEl = document.getElementById('legalModalTitle');
+    const bodyEl = document.getElementById('legalModalBody');
+    if (type === 'terms') {
+      titleEl.textContent = '利用規約・免責事項';
+      bodyEl.innerHTML = `
+        <h4>1. シミュレーション結果に関する免責</h4>
+        <p>当アプリ「壁ナビ」が算出する社会保険料・所得税・住民税および扶養判定結果は、令和8年（2026年）時点の一般的な税制・社会保険制度に基づく概算シミュレーションです。</p>
+        <p>実際の扶養認定基準（交通費の算入有無、月収基準、見込み年収の計算方法等）は親御様が加入する健康保険組合や勤務先の規定によって異なります。最終的な判断については、必ず加入先の健康保険組合・勤務先・税務署等へご確認ください。当アプリの利用により生じた損害について運営者は一切の責任を負いません。</p>
+        <h4>2. 広告・アフィリエイトプログラムについて</h4>
+        <p>当アプリは運営維持のため、第三者配信の広告サービスおよびアフィリエイトプログラム（PR表記のあるリンク）を利用しています。リンク先のサービス利用・契約は各提供元の規約に従うものとします。</p>
+      `;
+    } else {
+      titleEl.textContent = 'プライバシーポリシー';
+      bodyEl.innerHTML = `
+        <h4>1. 取得する情報と利用目的</h4>
+        <p>当アプリは、クラウド同期機能（Googleログイン）を利用された場合に限り、Firebase Authenticationを通じてGoogleアカウントの識別子（UID）・表示名・メールアドレス・プロフィール画像を取得します。これらの情報はユーザーデータの端末間同期のみに使用し、第三者への提供・販売は行いません。</p>
+        <h4>2. データの保存場所</h4>
+        <p>ログインしていない場合、入力されたシフトや設定データはすべてお使いのブラウザ内（LocalStorage）にのみ保存されます。ログインした場合はGoogle Cloud（Firestore）上の本人専用領域に暗号化通信で保存されます。</p>
+        <h4>3. アクセス解析および広告配信</h4>
+        <p>当アプリではサービス改善および広告配信のため、Cookieや類似技術を使用する場合があります。ブラウザの設定によりCookieを無効にすることが可能です。</p>
+      `;
+    }
+    document.getElementById('legalModal').classList.add('open');
+  }
+
+  function closeLegalModal() {
+    document.getElementById('legalModal').classList.remove('open');
+  }
+
+  function handlePartnerClick(e, label) {
+    const href = e.currentTarget.getAttribute('href');
+    if (href && href.startsWith('#affiliate-')) {
+      e.preventDefault();
+      alert(`【運営者向け設定ガイド】\nここは「${label}」のアフィリエイト広告枠です。\nA8.net や もしもアフィリエイト等で取得した広告URLに index.html の href を差し替えると収益化リンクとして動作します。`);
+    }
+  }
+
+  // ==================== 親へのLINE共有用定型文コピー ====================
+  function copyParentShareText() {
+    const year = appData.selectedYear;
+    const yd = getYearData();
+    const st = evaluateStatus(yd);
+    const siState = st.isParentKokuho ? '対象外（国保）' : st.isSiLost ? '扶養超過' : `扶養内（残り枠 ¥${st.siRemaining.toLocaleString()}）`;
+    const taxState = st.isTaxOver ? '159万/136万ライン超過' : `控除満額内（残り枠 ¥${st.taxRemaining.toLocaleString()}）`;
+
+    const msg = [
+      `【${year}年 バイト収入・扶養状況の共有】`,
+      `・給与累計（税金基準）：¥${st.totalTaxIncome.toLocaleString()}`,
+      `・交通費込累計（社保基準）：¥${st.totalSiIncome.toLocaleString()}`,
+      `・社会保険の扶養：${siState}`,
+      `・税金の扶養（親）：${taxState}`,
+      `※壁ナビで試算`
+    ].join('\n');
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(msg).then(() => {
+        alert('親御さんへの共有メッセージをコピーしました！そのままLINE等に貼り付けて送信できます。');
+      });
+    } else {
+      prompt('以下のテキストをコピーして送信してください：', msg);
+    }
+  }
+
   function saveData(skipCloud = false) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
     updateUI();
@@ -824,9 +1004,7 @@
   }
 
   function getYearData(targetYear = appData.selectedYear) {
-    if (!appData.years[targetYear]) {
-      appData.years[targetYear] = createDefaultYearData();
-    }
+    if (!appData.years[targetYear]) appData.years[targetYear] = createDefaultYearData();
     const yd = appData.years[targetYear];
     if (yd.ageGroup === undefined) yd.ageGroup = '19_22';
     if (yd.studentType === undefined) yd.studentType = 'daytime';
@@ -884,7 +1062,6 @@
     clearIcsPreview();
   }
 
-  // ==================== プロフィール変更時の自動ルール反映 ====================
   function updateProfile() {
     const yd = getYearData();
     yd.ageGroup = document.getElementById('profAgeSelect').value;
@@ -895,22 +1072,19 @@
     yd.parentMonthlyAllowance = Math.max(0, Number(document.getElementById('parentAllowanceInput').value) || 0);
     yd.useScholarship = document.getElementById('profScholarshipCheck').checked;
 
-    // 年齢区分に応じた2026年基準の上限値を自動セット
     if (yd.ageGroup === '19_22') {
       yd.siLimit = 1500000;
       yd.siMonthlyLimit = 125000;
-      yd.taxLimit = 1590000; // 136万までは扶養控除63万、159万までは特定親族特別控除で63万満額維持
+      yd.taxLimit = 1590000;
     } else {
       yd.siLimit = 1300000;
       yd.siMonthlyLimit = 108333;
-      yd.taxLimit = 1360000; // 16〜18歳・23歳以上は136万超で控除38万が一括消滅
+      yd.taxLimit = 1360000;
     }
 
-    // 親が国保なら逆算ゲージの初期値を税金モードに切替
     if (yd.parentInsurance === 'kokuho' && yd.gaugeMode === 'si') {
       yd.gaugeMode = 'tax';
     }
-
     saveData();
   }
 
@@ -1245,7 +1419,7 @@
       }
 
       lines.push('BEGIN:VEVENT');
-      lines.push(`UID:kabenavi-${s.id}@promisurikuriku-svg.github.io`);
+      lines.push(`UID:kabenavi-${s.id}@kabenavi.app`);
       lines.push(`DTSTAMP:${dCompact}T000000Z`);
       lines.push(`DTSTART;TZID=Asia/Tokyo:${dCompact}T${String(startHour).padStart(2, '0')}0000`);
       lines.push(`DTEND;TZID=Asia/Tokyo:${endDateCompact}T${String(endH).padStart(2, '0')}${String(endM).padStart(2, '0')}00`);
@@ -1525,7 +1699,6 @@
     }
   }
 
-  // ==================== 属性・家族条件をすべて反映したコア計算エンジン ====================
   function evaluateStatus(yd) {
     const shiftsWage = yd.shifts.reduce((sum, s) => sum + s.amount, 0);
     const shiftsTransport = yd.shifts.reduce((sum, s) => sum + (s.transportAmount || 0), 0);
@@ -1564,17 +1737,13 @@
     const taxRemaining = Math.max(0, yd.taxLimit - totalTaxIncome);
     const isTaxOver = totalTaxIncome > yd.taxLimit;
 
-    // 1. 本人の社会保険・税金負担
     let selfSocialInsurance = 0;
     if (isWorkplaceSiForced) {
-      // 勤務先社保（労使折半 約14.5%）
       selfSocialInsurance = Math.round(totalTaxIncome * 0.145);
     } else if (isSiOverAnnual || isSiOverMonthly) {
-      // 親の扶養外れによる国民年金（約21.5万）＋国民健康保険
       selfSocialInsurance = Math.round(Math.max(245000, totalTaxIncome * 0.15));
     }
 
-    // 勤労学生控除（学生なら給与163万以下で住民税所得割の非課税ライン拡大）
     const isStudent = yd.studentType !== 'non_student';
     const residentTaxThreshold = (isStudent && totalTaxIncome <= 1630000) ? 1340000 : 1190000;
     const selfResidentTax = totalTaxIncome > residentTaxThreshold
@@ -1585,24 +1754,20 @@
       : 0;
     const selfTotalBurden = selfSocialInsurance + selfResidentTax + selfIncomeTax;
 
-    // 2. 親の増税・家族手当喪失（年齢区分別：19〜22歳 vs 16〜18歳・23歳以上）
     let lostDeduction = 0;
     const isCollegeAge = yd.ageGroup === '19_22';
     if (isCollegeAge) {
-      // 19〜22歳：159万まで63万満額、159万超〜197万まで段階減額、197万超で0円
       if (totalTaxIncome > 1590000) {
         const reductionRatio = Math.min(1, (totalTaxIncome - 1590000) / (1970000 - 1590000));
         lostDeduction = Math.round(630000 * reductionRatio);
       }
     } else {
-      // 16〜18歳・23歳以上：136万まで38万満額、136万超で一括0円（段階減額なし）
       if (totalTaxIncome > 1360000) {
         lostDeduction = 380000;
       }
     }
     const parentTaxIncrease = Math.round(lostDeduction * yd.parentTaxRate);
 
-    // 親の会社の家族手当喪失（社保扶養外れ、または税法上の扶養外れで喪失）
     const taxFullOutLine = isCollegeAge ? 1970000 : 1360000;
     const isAnyDependentLost = isSiLost || (totalTaxIncome > taxFullOutLine);
     const parentAllowanceLoss = isAnyDependentLost ? (yd.parentMonthlyAllowance * 12) : 0;
@@ -1611,10 +1776,7 @@
     const totalHouseholdBurden = selfTotalBurden + parentTotalBurden;
     const householdNetGain = totalTaxIncome - totalHouseholdBurden;
 
-    // 壁ギリギリで抑えた場合の最大世帯手取り
-    const safeWallBase = isParentKokuho
-      ? yd.taxLimit
-      : Math.min(yd.siLimit - 1, yd.taxLimit);
+    const safeWallBase = isParentKokuho ? yd.taxLimit : Math.min(yd.siLimit - 1, yd.taxLimit);
     const baseResidentTax = safeWallBase > residentTaxThreshold
       ? Math.round((safeWallBase - residentTaxThreshold) * 0.10 + 5000)
       : 0;
@@ -1623,7 +1785,6 @@
     const isWorkingLossZone = (isSiLost || isTaxOver) && (householdNetGain < maxSafeHouseholdNet);
     const netLossVsWall = isWorkingLossZone ? (maxSafeHouseholdNet - householdNetGain) : 0;
 
-    // 働き損を取り返す損益分岐年収
     const recoveryTargetIncome = isWorkingLossZone
       ? Math.round((maxSafeHouseholdNet + parentTotalBurden - (residentTaxThreshold * 0.10) - 85000) / 0.75)
       : 0;
@@ -1705,7 +1866,6 @@
     document.getElementById('exportYearLabel').textContent = appData.selectedYear;
     document.getElementById('exportIcsYearLabel').textContent = appData.selectedYear;
 
-    // 適用プロフィールタグの表示
     const ageLabel = yd.ageGroup === '19_22' ? '19〜22歳' : yd.ageGroup === '16_18' ? '16〜18歳' : '23歳以上';
     const stuLabel = yd.studentType === 'daytime' ? '昼間学生' : yd.studentType === 'night_corresp' ? '夜間・通信・休学' : '非学生';
     const insLabel = yd.parentInsurance === 'shakai' ? '親:健保/共済' : '親:国民健康保険';
@@ -1720,7 +1880,6 @@
       ${yd.useScholarship ? `<span class="prof-tag">奨学金・減免対象</span>` : ''}
     `;
 
-    // 社会保険ステータス
     const siBox = document.getElementById('siStatusBox');
     const siBadge = document.getElementById('siStatusBadge');
     const siDetail = document.getElementById('siStatusDetail');
@@ -1753,7 +1912,6 @@
       siDetail.innerHTML = `あと ¥${st.siRemaining.toLocaleString()}<br>(${trLabel}で判定)`;
     }
 
-    // 税金ステータス
     const taxBox = document.getElementById('taxStatusBox');
     const taxBadge = document.getElementById('taxStatusBadge');
     const taxDetail = document.getElementById('taxStatusDetail');
@@ -1785,7 +1943,6 @@
       ? `住民税(${Math.round(st.residentTaxThreshold / 10000)}万目安${st.isStudent ? '・勤労学生' : ''})：非課税`
       : `住民税(${Math.round(st.residentTaxThreshold / 10000)}万目安)：課税超`;
 
-    // プルダウン更新
     const select = document.getElementById('jobSelect');
     const prevVal = select.value;
     let presetHtml = '';
@@ -1823,7 +1980,6 @@
     const activeJob = getSelectedJobFromPreset();
     document.getElementById('jobTransportPreview').textContent = `¥${(activeJob.transport || 0).toLocaleString()}`;
 
-    // 損得試算
     const lossBox = document.getElementById('lossSummaryBox');
     const selfBurdenEl = document.getElementById('selfBurdenText');
     const parentBurdenEl = document.getElementById('parentBurdenText');
@@ -1895,7 +2051,6 @@
       adviceBody.innerHTML = `現在は社会保険・税金ともに扶養内で安全なペースです。この調子で記録を続けましょう。`;
     }
 
-    // 奨学金・多子世帯減免アラート
     const schAlert = document.getElementById('scholarshipAlertBox');
     if (yd.useScholarship && st.totalTaxIncome > 1360000) {
       schAlert.style.display = 'block';
@@ -1904,7 +2059,6 @@
       schAlert.style.display = 'none';
     }
 
-    // ヒーローカード更新
     document.getElementById('modeSiBtn').classList.toggle('active', yd.gaugeMode === 'si');
     document.getElementById('modeTaxBtn').classList.toggle('active', yd.gaugeMode === 'tax');
 
@@ -1984,7 +2138,6 @@
         </div>
       `).join('');
 
-    // プロフィールUI同期
     document.getElementById('profAgeSelect').value = yd.ageGroup;
     document.getElementById('profStudentSelect').value = yd.studentType;
     document.getElementById('profWork20hSelect').value = String(yd.work20h);
