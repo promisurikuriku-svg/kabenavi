@@ -10,7 +10,6 @@
   <link id="favicon" rel="icon" type="image/png" href="" />
   <title>壁ナビ - 社会保険＆税金のW扶養・損得シミュレーター</title>
 
-  <!-- 専用アプリアイコンの自動生成（SVG -> PNG変換） -->
   <script>
     (function generateAppIcon() {
       const svgString = `
@@ -60,14 +59,15 @@
       --border: #e2e8f0;
     }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 84px; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 92px; }
     
-    header { background: var(--card); padding: 12px 16px; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    header { background: var(--card); padding: 12px 14px; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
     .app-title { font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
-    .header-right { display: flex; align-items: center; gap: 8px; }
+    .header-right { display: flex; align-items: center; gap: 6px; }
     .year-select { padding: 6px 8px; border-radius: 8px; border: 1px solid var(--border); font-weight: 700; font-size: 13px; background: var(--bg); color: var(--text); }
-    .sync-badge { font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 99px; background: #f1f5f9; color: var(--sub); }
+    .sync-badge { font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 99px; background: #f1f5f9; color: var(--sub); white-space: nowrap; }
     .sync-badge.online { background: #dcfce7; color: #166534; }
+    .header-gear-btn { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 5px 8px; font-size: 15px; cursor: pointer; line-height: 1; }
 
     .container { max-width: 480px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
     .tab-content { display: none; flex-direction: column; gap: 14px; }
@@ -117,17 +117,15 @@
     .chart-bar.over-month { background: var(--danger); opacity: 1; }
     .chart-label { font-size: 10px; color: var(--sub); margin-top: 4px; }
 
-    /* カレンダー専用スタイル */
     .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .cal-nav-btn { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 6px 12px; font-size: 13px; font-weight: 800; color: var(--text); cursor: pointer; }
-    .cal-nav-btn:active { background: #e2e8f0; }
     .cal-month-title { font-size: 15px; font-weight: 800; color: var(--text); }
     .cal-month-summary { background: var(--primary-light); border-radius: 10px; padding: 8px 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--primary); font-weight: 700; }
     .cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 11px; font-weight: 700; color: var(--sub); margin-bottom: 6px; }
     .cal-weekdays span:first-child { color: var(--danger); }
     .cal-weekdays span:last-child { color: var(--primary); }
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
-    .cal-cell { min-height: 54px; border: 1px solid var(--border); border-radius: 8px; padding: 4px 2px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; background: #fff; cursor: pointer; position: relative; transition: 0.12s; }
+    .cal-cell { min-height: 54px; border: 1px solid var(--border); border-radius: 8px; padding: 4px 2px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; background: #fff; cursor: pointer; }
     .cal-cell.empty { background: transparent; border-color: transparent; cursor: default; }
     .cal-cell.has-shift { background: #eff6ff; border-color: #bfdbfe; }
     .cal-cell.selected { border: 2px solid var(--primary); background: #dbeafe; }
@@ -142,21 +140,16 @@
     .cal-detail-header { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 800; color: var(--text); margin-bottom: 6px; }
     .btn-mini-add { background: var(--primary-light); color: var(--primary); border: none; border-radius: 6px; padding: 4px 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
 
-    /* 一括取り込み専用スタイル */
     .file-drop-btn { width: 100%; padding: 12px; background: var(--primary-light); color: var(--primary); border: 1.5px dashed #93c5fd; border-radius: 12px; font-size: 14px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
-    .file-drop-btn:active { background: #dbeafe; }
-    .paste-area { width: 100%; min-height: 110px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 13px; line-height: 1.5; resize: vertical; background: #f8fafc; color: var(--text); margin-bottom: 8px; }
-    .paste-area:focus { outline: none; border-color: var(--primary); background: #fff; }
+    .paste-area { width: 100%; min-height: 100px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 13px; line-height: 1.5; resize: vertical; background: #f8fafc; color: var(--text); margin-bottom: 8px; }
     .ics-preview-box { margin-top: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: none; }
     .ics-preview-list { max-height: 180px; overflow-y: auto; margin: 8px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
     .ics-preview-item { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px dashed var(--border); font-size: 11px; }
-    .ics-preview-item:last-child { border-bottom: none; }
 
     input, select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px; background: #fff; color: var(--text); }
     input:focus, select:focus { outline: none; border-color: var(--primary); }
     .row { display: flex; gap: 8px; margin-bottom: 10px; }
     .btn-primary { width: 100%; padding: 13px; background: var(--primary); color: #fff; border: none; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; }
-    .btn-primary:active, .btn-export:active, .btn-secondary:active { opacity: 0.85; }
     .btn-export { width: 100%; padding: 13px; background: var(--success); color: #fff; border: none; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
     .btn-secondary { width: 100%; padding: 11px; background: var(--primary-light); color: var(--primary); border: 1px solid #bfdbfe; border-radius: 12px; font-size: 13px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 8px; }
     .checkbox-row { display: flex; align-items: center; gap: 8px; font-size: 13px; margin-bottom: 10px; cursor: pointer; }
@@ -178,7 +171,7 @@
     .list-item:last-child { border-bottom: none; padding-bottom: 0; }
     .del-btn { background: #fee2e2; color: var(--danger); border: none; padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
 
-    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 0 env(safe-area-inset-bottom, 10px); z-index: 30; }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 0 env(safe-area-inset-bottom, 12px); z-index: 999; box-shadow: 0 -2px 8px rgba(0,0,0,0.04); }
     .nav-btn { background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 700; color: var(--sub); cursor: pointer; width: 33.3%; }
     .nav-btn.active { color: var(--primary); }
     .nav-icon { font-size: 20px; }
@@ -194,6 +187,7 @@
       <option value="2026">2026年</option>
       <option value="2027">2027年</option>
     </select>
+    <button class="header-gear-btn" onclick="switchTab('jobs', document.getElementById('nav-jobs'))" title="設定・パターン登録">⚙️</button>
   </div>
 </header>
 
@@ -275,10 +269,13 @@
     </div>
 
     <div class="card">
-      <span class="label">シフト・見込み収入を追加</span>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <span class="label" style="margin:0;">シフト・見込み収入を追加</span>
+        <span style="font-size:11px; color:var(--primary); font-weight:700; cursor:pointer;" onclick="jumpToPatterns()">＋ パターン登録 ›</span>
+      </div>
       <div class="row">
         <input type="date" id="shiftDate" />
-        <select id="jobSelect" onchange="updateUI()"></select>
+        <select id="jobSelect" onchange="onSelectShiftPreset()"></select>
       </div>
       <div class="row">
         <input type="number" id="shiftHours" step="0.5" min="0.5" placeholder="勤務時間（例: 5.5）" />
@@ -306,7 +303,6 @@
   <!-- ==================== タブ2：履歴・カレンダー・一括取込・CSV出力 ==================== -->
   <div id="tab-history" class="tab-content">
 
-    <!-- シフト一括取り込みカード（コピペ貼付 / .icsファイル 切替） -->
     <div class="card">
       <span class="label">📥 シフト一括取り込み（二重入力の手間ゼロ）</span>
 
@@ -315,7 +311,6 @@
         <button class="mode-btn" id="impTabIcsBtn" onclick="setImportTab('ics')">📂 カレンダー(.ics)</button>
       </div>
 
-      <!-- 共通設定：バイト先＆休憩差し引き -->
       <div class="row">
         <div style="flex:1;">
           <div style="font-size:11px; color:var(--sub); margin-bottom:4px;">登録先のバイト先</div>
@@ -336,13 +331,11 @@
         <span>すでに同じ日付・バイト先で登録済みの日はスキップする</span>
       </label>
 
-      <!-- パターンA：テキスト・LINEコピペ貼り付け -->
       <div id="importTextSection">
         <textarea id="shiftPasteInput" class="paste-area" placeholder="LINEやシフト表をそのまま貼り付け（複数行OK）&#10;例：&#10;12/10(木) 17:00-22:00&#10;12/13 9:00〜15:30&#10;12月18日 5.5h"></textarea>
         <button class="btn-primary" onclick="parsePastedShifts()">🔍 貼り付けたテキストを解析する</button>
       </div>
 
-      <!-- パターンB：.ics カレンダーファイル読み込み -->
       <div id="importIcsSection" style="display:none;">
         <div class="row">
           <div style="flex:1.2;">
@@ -364,7 +357,6 @@
         </button>
       </div>
 
-      <!-- 抽出プレビュー＆一括登録確定エリア（共通） -->
       <div class="ics-preview-box" id="icsPreviewBox">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <strong style="font-size:13px; color:var(--primary);" id="icsPreviewSummary">抽出結果：0件</strong>
@@ -375,7 +367,6 @@
       </div>
     </div>
 
-    <!-- シフト確認（カレンダー / 一覧リスト切替） -->
     <div class="card">
       <div class="mode-switch" style="margin-bottom:14px;">
         <button class="mode-btn active" id="viewCalBtn" onclick="setHistoryView('calendar')">📅 カレンダー表示</button>
@@ -414,15 +405,12 @@
       </div>
     </div>
 
-    <!-- レポート＆カレンダー書き出し -->
     <div class="card">
       <span class="label">データ出力（親への共有・TimeTree/iPhoneカレンダー反映）</span>
       <button class="btn-export" onclick="exportCSV()">📥 <span id="exportYearLabel">2026</span>年の収入・損得判定をCSV保存</button>
       <button class="btn-secondary" onclick="exportICS()">📅 <span id="exportIcsYearLabel">2026</span>年のシフトをカレンダー(.ics)で書き出す</button>
-      <div style="font-size:11px; color:var(--sub); margin-top:8px;">※.icsファイルを開くと、iPhone標準カレンダーやTimeTreeに壁ナビのシフトを一括反映できます。</div>
     </div>
 
-    <!-- アプリ導入前の累計入力 -->
     <div class="card">
       <span class="label">アプリ導入前の累計収入（1月〜現在までの分）</span>
       <div class="row">
@@ -441,6 +429,37 @@
 
   <!-- ==================== タブ3：扶養ルール・設定・同期 ==================== -->
   <div id="tab-jobs" class="tab-content">
+
+    <!-- シフトパターンの登録カード -->
+    <div class="card" id="patternCard">
+      <span class="label">⚡ よく使うシフトパターンの登録（ホーム画面ですぐ選択）</span>
+      <div class="row">
+        <input type="text" id="newPatName" placeholder="パターン名（例: 早番 / 遅番）" />
+        <select id="newPatJob"></select>
+      </div>
+      <div class="row">
+        <input type="number" id="newPatHours" step="0.5" min="0.5" placeholder="勤務時間（例: 5.5）" />
+      </div>
+      <label class="checkbox-row">
+        <input type="checkbox" id="newPatNight" />
+        <span>深夜割増あり（1.25倍）</span>
+      </label>
+      <button class="btn-primary" onclick="addPattern()">シフトパターンを追加する</button>
+      <div id="patternList" style="margin-top:12px;"></div>
+    </div>
+
+    <div class="card">
+      <span class="label">🏢 バイト先の登録（時給・1日あたりの交通費）</span>
+      <div class="row">
+        <input type="text" id="newJobName" placeholder="バイト先名（例: カフェ）" />
+        <input type="number" id="newJobWage" placeholder="時給（円）" style="width:110px;" />
+      </div>
+      <div class="row">
+        <input type="number" id="newJobTransport" placeholder="1日の往復交通費（円）" />
+      </div>
+      <button class="btn-primary" onclick="addJob()">バイト先を追加する</button>
+      <div id="jobList" style="margin-top:12px;"></div>
+    </div>
 
     <div class="card" id="rulesCard">
       <span class="label">🏥 社会保険の扶養ルール（親の会社・健保組合ごと）</span>
@@ -494,4 +513,1417 @@
           <input type="number" id="parentAllowanceInput" placeholder="例: 10000（なければ0）" onchange="updateRules()" />
         </div>
       </div>
-      <div style="font-size:11px; color:var(--sub);">※親の
+    </div>
+
+    <div class="card">
+      <span class="label">クラウド同期（機種変更・iPad共有）</span>
+      <div id="authArea">
+        <button class="btn-google" onclick="loginWithGoogle()">
+          <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+          <span>Googleでログインして自動同期</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="label">データ管理</span>
+      <button class="del-btn" style="width:100%; padding:12px; font-size:14px;" onclick="resetAllData()">すべてのデータを初期化する</button>
+    </div>
+  </div>
+</div>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" id="nav-home" onclick="switchTab('home', this)">
+    <span class="nav-icon">📊</span>
+    <span>ホーム</span>
+  </button>
+  <button class="nav-btn" id="nav-history" onclick="switchTab('history', this)">
+    <span class="nav-icon">📅</span>
+    <span>履歴・カレンダー</span>
+  </button>
+  <button class="nav-btn" id="nav-jobs" onclick="switchTab('jobs', this)">
+    <span class="nav-icon">⚙️</span>
+    <span>扶養ルール・設定</span>
+  </button>
+</nav>
+
+<script>
+  const STORAGE_KEY = 'kabenavi_v4_data';
+
+  function createDefaultYearData() {
+    return {
+      siLimit: 1500000,
+      siIncludeTransport: true,
+      siMonthlyCheck: false,
+      siMonthlyLimit: 125000,
+      taxLimit: 1590000,
+      parentTaxRate: 0.30,
+      parentMonthlyAllowance: 0,
+      gaugeMode: 'si',
+      initialWage: 0,
+      initialTransport: 0,
+      shifts: []
+    };
+  }
+
+  let appData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+    selectedYear: '2026',
+    jobs: [
+      { id: 1, name: 'メインバイト', wage: 1150, transport: 400 },
+      { id: 2, name: '単発・イベント', wage: 1300, transport: 0 }
+    ],
+    patterns: [
+      { id: 101, name: '早番（5h）', jobId: 1, hours: 5, isNight: false },
+      { id: 102, name: 'フル勤務（8h）', jobId: 1, hours: 8, isNight: false }
+    ],
+    years: {
+      '2026': createDefaultYearData(),
+      '2027': createDefaultYearData()
+    }
+  };
+
+  if (!Array.isArray(appData.patterns)) {
+    appData.patterns = [];
+  }
+
+  const now = new Date();
+  const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  let historyViewMode = 'calendar';
+  let calYear = Number(appData.selectedYear) || now.getFullYear();
+  let calMonth = now.getMonth() + 1;
+  let selectedCalDate = todayStr;
+  let pendingIcsShifts = [];
+
+  document.getElementById('shiftDate').value = todayStr;
+  document.getElementById('yearSelect').value = appData.selectedYear;
+
+  function saveData(skipCloud = false) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+    updateUI();
+    if (!skipCloud && window.syncToFirestore) {
+      window.syncToFirestore(appData);
+    }
+  }
+
+  function getYearData(targetYear = appData.selectedYear) {
+    if (!appData.years[targetYear]) {
+      appData.years[targetYear] = createDefaultYearData();
+    }
+    const yd = appData.years[targetYear];
+    if (yd.siLimit === undefined) yd.siLimit = 1500000;
+    if (yd.siIncludeTransport === undefined) yd.siIncludeTransport = true;
+    if (yd.siMonthlyCheck === undefined) yd.siMonthlyCheck = false;
+    if (yd.siMonthlyLimit === undefined) yd.siMonthlyLimit = Math.floor(yd.siLimit / 12);
+    if (yd.taxLimit === undefined) yd.taxLimit = yd.limit || 1590000;
+    if (yd.parentTaxRate === undefined) yd.parentTaxRate = 0.30;
+    if (yd.parentMonthlyAllowance === undefined) yd.parentMonthlyAllowance = 0;
+    if (yd.gaugeMode === undefined) yd.gaugeMode = 'si';
+    if (yd.initialWage === undefined) yd.initialWage = yd.initialEarned || 0;
+    if (yd.initialTransport === undefined) yd.initialTransport = 0;
+    return yd;
+  }
+
+  function changeYear() {
+    appData.selectedYear = document.getElementById('yearSelect').value;
+    calYear = Number(appData.selectedYear);
+    selectedCalDate = `${calYear}-${String(calMonth).padStart(2, '0')}-01`;
+    saveData();
+  }
+
+  function switchTab(tabName, btnEl) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + tabName).classList.add('active');
+    if (btnEl) btnEl.classList.add('active');
+    updateUI();
+  }
+
+  function jumpToRules() {
+    switchTab('jobs', document.getElementById('nav-jobs'));
+    document.getElementById('rulesCard').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function jumpToPatterns() {
+    switchTab('jobs', document.getElementById('nav-jobs'));
+    document.getElementById('patternCard').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function setGaugeMode(mode) {
+    getYearData().gaugeMode = mode;
+    saveData();
+  }
+
+  function setImportTab(mode) {
+    document.getElementById('impTabTextBtn').classList.toggle('active', mode === 'text');
+    document.getElementById('impTabIcsBtn').classList.toggle('active', mode === 'ics');
+    document.getElementById('importTextSection').style.display = mode === 'text' ? 'block' : 'none';
+    document.getElementById('importIcsSection').style.display = mode === 'ics' ? 'block' : 'none';
+    clearIcsPreview();
+  }
+
+  // ==================== 赤い丸のプルダウン（パターン＆バイト先統合） ====================
+  function getSelectedJobFromPreset() {
+    const val = document.getElementById('jobSelect').value;
+    if (val.startsWith('pat:')) {
+      const patId = Number(val.slice(4));
+      const pat = appData.patterns.find(p => p.id === patId);
+      if (pat) {
+        return appData.jobs.find(j => j.id === pat.jobId) || appData.jobs[0];
+      }
+    } else if (val.startsWith('job:')) {
+      const jobId = Number(val.slice(4));
+      return appData.jobs.find(j => j.id === jobId) || appData.jobs[0];
+    }
+    return appData.jobs[0];
+  }
+
+  function onSelectShiftPreset() {
+    const val = document.getElementById('jobSelect').value;
+    if (val.startsWith('pat:')) {
+      const patId = Number(val.slice(4));
+      const pat = appData.patterns.find(p => p.id === patId);
+      if (pat) {
+        document.getElementById('shiftHours').value = pat.hours;
+        document.getElementById('isNight').checked = Boolean(pat.isNight);
+      }
+    }
+    updateUI();
+  }
+
+  function addPattern() {
+    const name = document.getElementById('newPatName').value.trim();
+    const jobId = Number(document.getElementById('newPatJob').value);
+    const hours = Number(document.getElementById('newPatHours').value);
+    const isNight = document.getElementById('newPatNight').checked;
+
+    if (!name || hours <= 0) return alert('パターン名と勤務時間を正しく入力してください');
+
+    appData.patterns.push({
+      id: Date.now(),
+      name,
+      jobId,
+      hours,
+      isNight
+    });
+
+    document.getElementById('newPatName').value = '';
+    document.getElementById('newPatHours').value = '';
+    document.getElementById('newPatNight').checked = false;
+    saveData();
+    alert(`パターン「${name}」を登録しました！ホーム画面のプルダウンからすぐ選べます。`);
+  }
+
+  function deletePattern(id) {
+    appData.patterns = appData.patterns.filter(p => p.id !== id);
+    saveData();
+  }
+
+  // ==================== 共通計算：深夜時間帯カウント ====================
+  function calcNightHoursBetween(startDate, endDate) {
+    let nightMinutes = 0;
+    const stepMs = 15 * 60 * 1000;
+    for (let t = startDate.getTime(); t < endDate.getTime(); t += stepMs) {
+      const dt = new Date(t);
+      const h = dt.getHours();
+      if (h >= 22 || h < 5) {
+        nightMinutes += 15;
+      }
+    }
+    return nightMinutes / 60;
+  }
+
+  // ==================== テキスト・LINEコピペ一括解析 ====================
+  function parsePastedShifts() {
+    const rawText = document.getElementById('shiftPasteInput').value.trim();
+    if (!rawText) return alert('シフトのテキストを貼り付けてください');
+
+    const normalized = rawText
+      .replace(/[０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
+      .replace(/[：]/g, ':')
+      .replace(/[〜～\-−–—]/g, '-')
+      .replace(/[／]/g, '/');
+
+    const lines = normalized.split(/\r\n|\n|\r/);
+    const jobId = Number(document.getElementById('icsJobSelect').value);
+    const job = appData.jobs.find(j => j.id === jobId) || appData.jobs[0];
+    const breakMinutes = Number(document.getElementById('icsBreakRule').value) || 0;
+    const skipDuplicates = document.getElementById('icsSkipDuplicates').checked;
+    const defaultYear = Number(appData.selectedYear);
+
+    const extracted = [];
+
+    for (const line of lines) {
+      const trimmed = line.trim();
+      if (!trimmed) continue;
+
+      const dateMatch = trimmed.match(/(?:(\d{4})[\/\-年])?\s*(\d{1,2})[\/\-月]\s*(\d{1,2})日?/);
+      if (!dateMatch) continue;
+
+      const yyyy = dateMatch[1] ? Number(dateMatch[1]) : defaultYear;
+      const mm = Number(dateMatch[2]);
+      const dd = Number(dateMatch[3]);
+      if (mm < 1 || mm > 12 || dd < 1 || dd > 31) continue;
+
+      const dateStr = `${yyyy}-${String(mm).padStart(2, '0')}-${String(dd).padStart(2, '0')}`;
+      const yearStr = String(yyyy);
+      const afterDate = trimmed.slice(dateMatch.index + dateMatch[0].length);
+
+      const timeRangeMatch = afterDate.match(/(\d{1,2})(?::(\d{2})|時(\d{1,2})?分?)\s*-\s*(\d{1,2})(?::(\d{2})|時(\d{1,2})?分?)/);
+      const durationMatch = afterDate.match(/(\d+(?:\.\d+)?)\s*(?:h|時間)/i);
+
+      let totalHours = 0;
+      let nightHours = 0;
+      let labelText = '';
+
+      if (timeRangeMatch) {
+        const sh = Number(timeRangeMatch[1]);
+        const sm = Number(timeRangeMatch[2] || timeRangeMatch[3] || 0);
+        const eh = Number(timeRangeMatch[4]);
+        const em = Number(timeRangeMatch[5] || timeRangeMatch[6] || 0);
+
+        const startObj = new Date(yyyy, mm - 1, dd, sh, sm, 0);
+        let endObj = new Date(yyyy, mm - 1, dd, eh, em, 0);
+        if (endObj <= startObj) {
+          endObj = new Date(endObj.getTime() + 24 * 3600 * 1000);
+        }
+
+        let rawHours = (endObj.getTime() - startObj.getTime()) / (3600 * 1000);
+        nightHours = calcNightHoursBetween(startObj, endObj);
+
+        if (breakMinutes > 0 && rawHours >= 6.0) {
+          const breakH = breakMinutes / 60;
+          rawHours = Math.max(0.5, rawHours - breakH);
+          nightHours = Math.min(nightHours, rawHours);
+        }
+        totalHours = Math.round(rawHours * 100) / 100;
+        labelText = `${String(sh).padStart(2, '0')}:${String(sm).padStart(2, '0')}〜${String(eh).padStart(2, '0')}:${String(em).padStart(2, '0')}`;
+      } else if (durationMatch) {
+        totalHours = Number(durationMatch[1]);
+        labelText = `${totalHours}時間指定`;
+      } else {
+        continue;
+      }
+
+      if (totalHours <= 0) continue;
+
+      if (skipDuplicates && appData.years[yearStr]) {
+        const exists = appData.years[yearStr].shifts.some(
+          s => s.date === dateStr && s.jobName === job.name
+        );
+        if (exists) continue;
+      }
+
+      const normalHours = Math.max(0, totalHours - nightHours);
+      const amount = Math.round((normalHours * job.wage) + (nightHours * job.wage * 1.25));
+
+      extracted.push({
+        date: dateStr,
+        yearStr,
+        title: labelText,
+        jobName: job.name,
+        hours: totalHours,
+        isNight: nightHours > 0,
+        amount,
+        transportAmount: job.transport || 0
+      });
+    }
+
+    extracted.sort((a, b) => a.date.localeCompare(b.date));
+    pendingIcsShifts = extracted;
+    renderIcsPreview();
+  }
+
+  // ==================== .ics カレンダーファイル解析 ====================
+  function parseIcsDateTime(rawVal) {
+    if (!rawVal) return null;
+    const match = rawVal.trim().match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})(Z)?$/);
+    if (!match) return null;
+    const [, y, m, d, hh, mm, ss, isUtc] = match;
+    if (isUtc === 'Z') {
+      const utcMs = Date.UTC(Number(y), Number(m) - 1, Number(d), Number(hh), Number(mm), Number(ss));
+      return new Date(utcMs + 9 * 3600 * 1000);
+    }
+    return new Date(Number(y), Number(m) - 1, Number(d), Number(hh), Number(mm), Number(ss));
+  }
+
+  function handleIcsFile(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const rawText = e.target.result || '';
+      const unfolded = rawText.replace(/\r\n[ \t]/g, '').replace(/\n[ \t]/g, '');
+      const lines = unfolded.split(/\r\n|\n|\r/);
+
+      const kwRaw = document.getElementById('icsKeywords').value.trim();
+      const keywords = kwRaw
+        ? kwRaw.split(/[,、\s]+/).map(k => k.trim().toLowerCase()).filter(Boolean)
+        : [];
+
+      const jobId = Number(document.getElementById('icsJobSelect').value);
+      const job = appData.jobs.find(j => j.id === jobId) || appData.jobs[0];
+      const breakMinutes = Number(document.getElementById('icsBreakRule').value) || 0;
+      const yearFilter = document.getElementById('icsYearFilter').value;
+      const skipDuplicates = document.getElementById('icsSkipDuplicates').checked;
+
+      const events = [];
+      let inEvent = false;
+      let cur = {};
+
+      for (const line of lines) {
+        if (line === 'BEGIN:VEVENT') {
+          inEvent = true;
+          cur = {};
+        } else if (line === 'END:VEVENT') {
+          inEvent = false;
+          if (cur.dtstart && cur.dtend) {
+            events.push(cur);
+          }
+        } else if (inEvent) {
+          const colonIdx = line.indexOf(':');
+          if (colonIdx > 0) {
+            const keyPart = line.slice(0, colonIdx);
+            const valPart = line.slice(colonIdx + 1);
+            const baseKey = keyPart.split(';')[0];
+            if (baseKey === 'SUMMARY') cur.summary = valPart.replace(/\\,/g, ',').replace(/\\n/g, ' ');
+            if (baseKey === 'DTSTART') cur.dtstart = valPart;
+            if (baseKey === 'DTEND') cur.dtend = valPart;
+          }
+        }
+      }
+
+      const extracted = [];
+      for (const ev of events) {
+        const title = (ev.summary || '(タイトルなし)').trim();
+        if (keywords.length > 0) {
+          const matched = keywords.some(kw => title.toLowerCase().includes(kw));
+          if (!matched) continue;
+        }
+
+        const startObj = parseIcsDateTime(ev.dtstart);
+        const endObj = parseIcsDateTime(ev.dtend);
+        if (!startObj || !endObj || endObj <= startObj) continue;
+
+        const yyyy = startObj.getFullYear();
+        const mm = String(startObj.getMonth() + 1).padStart(2, '0');
+        const dd = String(startObj.getDate()).padStart(2, '0');
+        const dateStr = `${yyyy}-${mm}-${dd}`;
+        const yearStr = String(yyyy);
+
+        if (yearFilter !== 'all' && yearStr !== yearFilter) continue;
+
+        if (skipDuplicates && appData.years[yearStr]) {
+          const exists = appData.years[yearStr].shifts.some(
+            s => s.date === dateStr && s.jobName === job.name
+          );
+          if (exists) continue;
+        }
+
+        let rawHours = (endObj.getTime() - startObj.getTime()) / (3600 * 1000);
+        let nightHours = calcNightHoursBetween(startObj, endObj);
+
+        if (breakMinutes > 0 && rawHours >= 6.0) {
+          const breakH = breakMinutes / 60;
+          rawHours = Math.max(0.5, rawHours - breakH);
+          nightHours = Math.min(nightHours, rawHours);
+        }
+
+        const totalHours = Math.round(rawHours * 100) / 100;
+        const normalHours = Math.max(0, totalHours - nightHours);
+        const amount = Math.round((normalHours * job.wage) + (nightHours * job.wage * 1.25));
+
+        extracted.push({
+          date: dateStr,
+          yearStr,
+          title,
+          jobName: job.name,
+          hours: totalHours,
+          isNight: nightHours > 0,
+          amount,
+          transportAmount: job.transport || 0
+        });
+      }
+
+      extracted.sort((a, b) => a.date.localeCompare(b.date));
+      pendingIcsShifts = extracted;
+      renderIcsPreview();
+      event.target.value = '';
+    };
+    reader.readAsText(file, 'UTF-8');
+  }
+
+  function renderIcsPreview() {
+    const box = document.getElementById('icsPreviewBox');
+    const summaryEl = document.getElementById('icsPreviewSummary');
+    const listEl = document.getElementById('icsPreviewList');
+
+    box.style.display = 'block';
+    if (pendingIcsShifts.length === 0) {
+      summaryEl.textContent = '該当する新しいシフト予定は見つかりませんでした';
+      listEl.innerHTML = '<div style="font-size:11px; color:var(--sub); padding:8px 0;">※日付と時間の形式、または重複スキップ設定を見直して再度お試しください。</div>';
+      return;
+    }
+
+    const totalWage = pendingIcsShifts.reduce((s, x) => s + x.amount, 0);
+    const totalH = pendingIcsShifts.reduce((s, x) => s + x.hours, 0);
+    summaryEl.textContent = `抽出結果：${pendingIcsShifts.length}件（計 ${totalH.toFixed(1)}h ／ ¥${totalWage.toLocaleString()}）`;
+
+    listEl.innerHTML = pendingIcsShifts.map(item => `
+      <div class="ics-preview-item">
+        <div>
+          <strong>${item.date}</strong> [${item.title}] ${item.isNight ? '🌙' : ''}<br>
+          <span style="color:var(--sub);">${item.jobName} ・ ${item.hours}時間</span>
+        </div>
+        <strong style="color:var(--primary);">¥${item.amount.toLocaleString()}</strong>
+      </div>
+    `).join('');
+  }
+
+  function clearIcsPreview() {
+    pendingIcsShifts = [];
+    document.getElementById('icsPreviewBox').style.display = 'none';
+  }
+
+  function commitIcsShifts() {
+    if (pendingIcsShifts.length === 0) return;
+
+    let baseId = Date.now();
+    pendingIcsShifts.forEach((item, idx) => {
+      const yd = getYearData(item.yearStr);
+      yd.shifts.push({
+        id: baseId + idx,
+        date: item.date,
+        jobName: item.jobName,
+        hours: item.hours,
+        isNight: item.isNight,
+        amount: item.amount,
+        transportAmount: item.transportAmount
+      });
+    });
+
+    Object.keys(appData.years).forEach(y => {
+      appData.years[y].shifts.sort((a, b) => b.date.localeCompare(a.date));
+    });
+
+    const count = pendingIcsShifts.length;
+    const firstDate = pendingIcsShifts[0].date;
+    calYear = Number(firstDate.slice(0, 4));
+    calMonth = Number(firstDate.slice(5, 7));
+    selectedCalDate = firstDate;
+
+    document.getElementById('shiftPasteInput').value = '';
+    clearIcsPreview();
+    saveData();
+    alert(`${count}件のシフトを一括登録しました！`);
+  }
+
+  function exportICS() {
+    const year = appData.selectedYear;
+    const yd = getYearData();
+    if (yd.shifts.length === 0) {
+      return alert('書き出すシフトがまだ登録されていません');
+    }
+
+    const lines = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Kabenavi//Shift Calendar//JP',
+      'CALSCALE:GREGORIAN'
+    ];
+
+    const sorted = [...yd.shifts].sort((a, b) => a.date.localeCompare(b.date));
+    sorted.forEach(s => {
+      const dCompact = s.date.replace(/-/g, '');
+      const startHour = s.isNight ? 17 : 10;
+      const totalMins = Math.round(s.hours * 60);
+      const endTotalMins = startHour * 60 + totalMins;
+      const endH = Math.floor(endTotalMins / 60) % 24;
+      const endM = endTotalMins % 60;
+
+      let endDateCompact = dCompact;
+      if (startHour * 60 + totalMins >= 24 * 60) {
+        const [yy, mm, dd] = s.date.split('-').map(Number);
+        const nextD = new Date(yy, mm - 1, dd + 1);
+        endDateCompact = `${nextD.getFullYear()}${String(nextD.getMonth() + 1).padStart(2, '0')}${String(nextD.getDate()).padStart(2, '0')}`;
+      }
+
+      const dtStart = `${dCompact}T${String(startHour).padStart(2, '0')}0000`;
+      const dtEnd = `${endDateCompact}T${String(endH).padStart(2, '0')}${String(endM).padStart(2, '0')}00`;
+
+      lines.push('BEGIN:VEVENT');
+      lines.push(`UID:kabenavi-${s.id}@promisurikuriku-svg.github.io`);
+      lines.push(`DTSTAMP:${dCompact}T000000Z`);
+      lines.push(`DTSTART;TZID=Asia/Tokyo:${dtStart}`);
+      lines.push(`DTEND;TZID=Asia/Tokyo:${dtEnd}`);
+      lines.push(`SUMMARY:バイト（${s.jobName}）`);
+      lines.push(`DESCRIPTION:勤務時間: ${s.hours}h / 見込給与: ¥${s.amount.toLocaleString()}`);
+      lines.push('END:VEVENT');
+    });
+
+    lines.push('END:VCALENDAR');
+    const icsContent = lines.join('\r\n');
+    const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `kabenavi_${year}_shifts.ics`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function setHistoryView(mode) {
+    historyViewMode = mode;
+    document.getElementById('viewCalBtn').classList.toggle('active', mode === 'calendar');
+    document.getElementById('viewListBtn').classList.toggle('active', mode === 'list');
+    document.getElementById('calendarViewSection').style.display = mode === 'calendar' ? 'block' : 'none';
+    document.getElementById('listViewSection').style.display = mode === 'list' ? 'block' : 'none';
+    updateUI();
+  }
+
+  function changeCalMonth(delta) {
+    calMonth += delta;
+    if (calMonth > 12) {
+      calMonth = 1;
+      calYear += 1;
+    } else if (calMonth < 1) {
+      calMonth = 12;
+      calYear -= 1;
+    }
+    const yearStr = String(calYear);
+    if (appData.years[yearStr] || yearStr === '2026' || yearStr === '2027') {
+      appData.selectedYear = yearStr;
+      document.getElementById('yearSelect').value = yearStr;
+    }
+    selectedCalDate = `${calYear}-${String(calMonth).padStart(2, '0')}-01`;
+    updateUI();
+  }
+
+  function selectCalDate(dateStr) {
+    selectedCalDate = dateStr;
+    renderCalendar();
+  }
+
+  function quickAddForSelectedDate() {
+    document.getElementById('shiftDate').value = selectedCalDate;
+    switchTab('home', document.getElementById('nav-home'));
+    document.getElementById('shiftHours').focus();
+  }
+
+  function renderCalendar() {
+    const yearStr = String(calYear);
+    const yd = getYearData(yearStr);
+    const monthPrefix = `${calYear}-${String(calMonth).padStart(2, '0')}`;
+
+    document.getElementById('calMonthTitle').textContent = `${calYear}年 ${calMonth}月`;
+
+    const monthShifts = yd.shifts.filter(s => s.date.startsWith(monthPrefix));
+    const dailyMap = {};
+    let mTotalHours = 0;
+    let mTotalWage = 0;
+    let mTotalTransport = 0;
+
+    monthShifts.forEach(s => {
+      if (!dailyMap[s.date]) {
+        dailyMap[s.date] = { wage: 0, hours: 0, count: 0, shifts: [] };
+      }
+      dailyMap[s.date].wage += s.amount;
+      dailyMap[s.date].hours += s.hours;
+      dailyMap[s.date].count += 1;
+      dailyMap[s.date].shifts.push(s);
+
+      mTotalHours += s.hours;
+      mTotalWage += s.amount;
+      mTotalTransport += (s.transportAmount || 0);
+    });
+
+    document.getElementById('calMonthSummary').innerHTML = `
+      <span>今月の勤務：${mTotalHours.toFixed(1)}h</span>
+      <span>給与 ¥${mTotalWage.toLocaleString()}（交通費 ¥${mTotalTransport.toLocaleString()}）</span>
+    `;
+
+    const firstDayOfWeek = new Date(calYear, calMonth - 1, 1).getDay();
+    const daysInMonth = new Date(calYear, calMonth, 0).getDate();
+
+    let cellsHtml = '';
+    for (let i = 0; i < firstDayOfWeek; i++) {
+      cellsHtml += `<div class="cal-cell empty"></div>`;
+    }
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const dateStr = `${monthPrefix}-${String(d).padStart(2, '0')}`;
+      const dayOfWeek = (firstDayOfWeek + d - 1) % 7;
+      const dayData = dailyMap[dateStr];
+
+      const classes = ['cal-cell'];
+      if (dayOfWeek === 0) classes.push('sun');
+      if (dayOfWeek === 6) classes.push('sat');
+      if (dateStr === todayStr) classes.push('today');
+      if (dayData) classes.push('has-shift');
+      if (dateStr === selectedCalDate) classes.push('selected');
+
+      const amountBadge = dayData
+        ? `<div class="cal-amount">¥${dayData.wage.toLocaleString()}</div><div class="cal-hours">${dayData.hours}h</div>`
+        : `<div style="height:22px;"></div>`;
+
+      cellsHtml += `
+        <div class="${classes.join(' ')}" onclick="selectCalDate('${dateStr}')">
+          <div class="cal-day-num">${d}</div>
+          ${amountBadge}
+        </div>
+      `;
+    }
+    document.getElementById('calendarGrid').innerHTML = cellsHtml;
+
+    const selParts = selectedCalDate.split('-');
+    document.getElementById('selectedDateLabel').textContent =
+      `${Number(selParts[0])}年${Number(selParts[1])}月${Number(selParts[2])}日のシフト`;
+
+    const selData = dailyMap[selectedCalDate];
+    document.getElementById('selectedDateShifts').innerHTML = !selData
+      ? '<div style="text-align:center; color:var(--sub); font-size:12px; padding:12px 0;">この日のシフト記録はありません</div>'
+      : selData.shifts.map(s => `
+        <div class="list-item">
+          <div>
+            <div><strong>${s.jobName}</strong> ${s.isNight ? '🌙' : ''}</div>
+            <div style="font-size:11px; color:var(--sub); margin-top:2px;">
+              ${s.hours}時間 → 給与 <strong>¥${s.amount.toLocaleString()}</strong> ＋ 交通費 ¥${(s.transportAmount || 0).toLocaleString()}
+            </div>
+          </div>
+          <button class="del-btn" onclick="deleteShift(${s.id})">削除</button>
+        </div>
+      `).join('');
+  }
+
+  document.querySelectorAll('#siWallButtons .wall-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const val = btn.dataset.val;
+      const customRow = document.getElementById('siCustomRow');
+      if (val === 'custom') {
+        document.querySelectorAll('#siWallButtons .wall-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        customRow.style.display = 'flex';
+      } else {
+        customRow.style.display = 'none';
+        const yd = getYearData();
+        yd.siLimit = Number(val);
+        yd.siMonthlyLimit = Math.floor(yd.siLimit / 12);
+        saveData();
+      }
+    });
+  });
+
+  function applySiCustom() {
+    const val = Number(document.getElementById('siCustomInput').value);
+    if (val > 0) {
+      const yd = getYearData();
+      yd.siLimit = val;
+      yd.siMonthlyLimit = Math.floor(val / 12);
+      saveData();
+    }
+  }
+
+  document.querySelectorAll('#taxWallButtons .wall-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const val = btn.dataset.val;
+      const customRow = document.getElementById('taxCustomRow');
+      if (val === 'custom') {
+        document.querySelectorAll('#taxWallButtons .wall-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        customRow.style.display = 'flex';
+      } else {
+        customRow.style.display = 'none';
+        getYearData().taxLimit = Number(val);
+        saveData();
+      }
+    });
+  });
+
+  function applyTaxCustom() {
+    const val = Number(document.getElementById('taxCustomInput').value);
+    if (val > 0) {
+      getYearData().taxLimit = val;
+      saveData();
+    }
+  }
+
+  function updateRules() {
+    const yd = getYearData();
+    yd.siIncludeTransport = document.getElementById('siIncludeTransportCheck').checked;
+    yd.siMonthlyCheck = document.getElementById('siMonthlyCheck').checked;
+    const mLimit = Number(document.getElementById('siMonthlyLimitInput').value);
+    if (mLimit > 0) yd.siMonthlyLimit = mLimit;
+    yd.parentTaxRate = Number(document.getElementById('parentTaxRateSelect').value) || 0.30;
+    yd.parentMonthlyAllowance = Math.max(0, Number(document.getElementById('parentAllowanceInput').value) || 0);
+    saveData();
+  }
+
+  function saveInitialEarned() {
+    const yd = getYearData();
+    yd.initialWage = Math.max(0, Number(document.getElementById('initialWageInput').value) || 0);
+    yd.initialTransport = Math.max(0, Number(document.getElementById('initialTransportInput').value) || 0);
+    saveData();
+    alert('導入前の累計額を保存しました');
+  }
+
+  function addJob() {
+    const name = document.getElementById('newJobName').value.trim();
+    const wage = Number(document.getElementById('newJobWage').value);
+    const transport = Number(document.getElementById('newJobTransport').value) || 0;
+    if (!name || wage <= 0) return alert('バイト先名と時給を正しく入力してください');
+
+    appData.jobs.push({ id: Date.now(), name, wage, transport });
+    document.getElementById('newJobName').value = '';
+    document.getElementById('newJobWage').value = '';
+    document.getElementById('newJobTransport').value = '';
+    saveData();
+  }
+
+  function deleteJob(id) {
+    if (appData.jobs.length <= 1) return alert('最低1つのバイト先が必要です');
+    appData.jobs = appData.jobs.filter(j => j.id !== id);
+    appData.patterns = appData.patterns.filter(p => p.jobId !== id);
+    saveData();
+  }
+
+  function addShift() {
+    const date = document.getElementById('shiftDate').value;
+    const hours = Number(document.getElementById('shiftHours').value);
+    const isNight = document.getElementById('isNight').checked;
+    const withTransport = document.getElementById('includeTransport').checked;
+
+    if (!date || hours <= 0) return alert('日付と勤務時間を入力してください');
+
+    const job = getSelectedJobFromPreset();
+    const rate = isNight ? 1.25 : 1.0;
+    const amount = Math.round(job.wage * hours * rate);
+    const transportAmount = withTransport ? (job.transport || 0) : 0;
+    const shiftYear = date.slice(0, 4);
+
+    const yd = getYearData(shiftYear);
+    yd.shifts.push({
+      id: Date.now(),
+      date,
+      jobName: job.name,
+      hours,
+      isNight,
+      amount,
+      transportAmount
+    });
+
+    yd.shifts.sort((a, b) => b.date.localeCompare(a.date));
+
+    const currentVal = document.getElementById('jobSelect').value;
+    if (!currentVal.startsWith('pat:')) {
+      document.getElementById('shiftHours').value = '';
+      document.getElementById('isNight').checked = false;
+    }
+
+    appData.selectedYear = shiftYear;
+    document.getElementById('yearSelect').value = shiftYear;
+
+    calYear = Number(shiftYear);
+    calMonth = Number(date.slice(5, 7));
+    selectedCalDate = date;
+
+    saveData();
+  }
+
+  function deleteShift(id) {
+    const yd = getYearData();
+    yd.shifts = yd.shifts.filter(s => s.id !== id);
+    saveData();
+  }
+
+  function resetAllData() {
+    if (confirm('保存されているすべてのデータを削除して初期化しますか？')) {
+      localStorage.removeItem(STORAGE_KEY);
+      appData = {
+        selectedYear: '2026',
+        jobs: [{ id: 1, name: 'メインバイト', wage: 1150, transport: 400 }],
+        patterns: [{ id: 101, name: '早番（5h）', jobId: 1, hours: 5, isNight: false }],
+        years: { '2026': createDefaultYearData(), '2027': createDefaultYearData() }
+      };
+      saveData();
+      alert('初期化しました');
+    }
+  }
+
+  function evaluateStatus(yd) {
+    const shiftsWage = yd.shifts.reduce((sum, s) => sum + s.amount, 0);
+    const shiftsTransport = yd.shifts.reduce((sum, s) => sum + (s.transportAmount || 0), 0);
+
+    const totalTaxIncome = yd.initialWage + shiftsWage;
+    const totalSiIncome = totalTaxIncome + (yd.siIncludeTransport ? (yd.initialTransport + shiftsTransport) : 0);
+
+    const monthlySi = Array(12).fill(0);
+    const monthlyTax = Array(12).fill(0);
+    const monthlyHours = Array(12).fill(0);
+
+    yd.shifts.forEach(s => {
+      const mIdx = Number(s.date.slice(5, 7)) - 1;
+      if (mIdx >= 0 && mIdx < 12) {
+        monthlyTax[mIdx] += s.amount;
+        monthlySi[mIdx] += s.amount + (yd.siIncludeTransport ? (s.transportAmount || 0) : 0);
+        monthlyHours[mIdx] += s.hours;
+      }
+    });
+
+    const overMonths = [];
+    if (yd.siMonthlyCheck) {
+      monthlySi.forEach((val, idx) => {
+        if (val >= yd.siMonthlyLimit) overMonths.push(`${idx + 1}月`);
+      });
+    }
+
+    const siRemaining = Math.max(0, yd.siLimit - totalSiIncome);
+    const isSiOverAnnual = totalSiIncome >= yd.siLimit;
+    const isSiOverMonthly = overMonths.length > 0;
+
+    const taxRemaining = Math.max(0, yd.taxLimit - totalTaxIncome);
+    const isTaxOver = totalTaxIncome > yd.taxLimit;
+
+    let selfSocialInsurance = 0;
+    if (isSiOverAnnual || isSiOverMonthly) {
+      selfSocialInsurance = Math.round(Math.max(230000, totalTaxIncome * 0.145));
+    }
+    const selfResidentTax = totalTaxIncome > 1190000 ? Math.round((totalTaxIncome - 1190000) * 0.10 + 5000) : 0;
+    const selfIncomeTax = totalTaxIncome > 1780000 ? Math.round((totalTaxIncome - 1780000) * 0.05105) : 0;
+    const selfTotalBurden = selfSocialInsurance + selfResidentTax + selfIncomeTax;
+
+    let lostDeduction = 0;
+    if (totalTaxIncome > 1590000) {
+      const reductionRatio = Math.min(1, (totalTaxIncome - 1590000) / (1970000 - 1590000));
+      lostDeduction = Math.round(630000 * reductionRatio);
+    }
+    const parentTaxIncrease = Math.round(lostDeduction * yd.parentTaxRate);
+    const isAnyDependentLost = isSiOverAnnual || isSiOverMonthly || (totalTaxIncome > 1970000);
+    const parentAllowanceLoss = isAnyDependentLost ? (yd.parentMonthlyAllowance * 12) : 0;
+    const parentTotalBurden = parentTaxIncrease + parentAllowanceLoss;
+
+    const totalHouseholdBurden = selfTotalBurden + parentTotalBurden;
+    const householdNetGain = totalTaxIncome - totalHouseholdBurden;
+
+    const safeWallBase = Math.min(yd.siLimit - 1, yd.taxLimit);
+    const baseResidentTax = safeWallBase > 1190000 ? Math.round((safeWallBase - 1190000) * 0.10 + 5000) : 0;
+    const maxSafeHouseholdNet = safeWallBase - baseResidentTax;
+
+    const isWorkingLossZone = (isSiOverAnnual || isSiOverMonthly || isTaxOver) && (householdNetGain < maxSafeHouseholdNet);
+    const netLossVsWall = isWorkingLossZone ? (maxSafeHouseholdNet - householdNetGain) : 0;
+
+    const recoveryTargetIncome = isWorkingLossZone
+      ? Math.round((maxSafeHouseholdNet + parentTotalBurden - 119000) / 0.755)
+      : 0;
+
+    return {
+      shiftsWage,
+      shiftsTransport,
+      totalTaxIncome,
+      totalSiIncome,
+      siRemaining,
+      isSiOverAnnual,
+      isSiOverMonthly,
+      overMonths,
+      taxRemaining,
+      isTaxOver,
+      monthlySi,
+      monthlyTax,
+      monthlyHours,
+      selfSocialInsurance,
+      selfResidentTax,
+      selfIncomeTax,
+      selfTotalBurden,
+      parentTaxIncrease,
+      parentAllowanceLoss,
+      parentTotalBurden,
+      totalHouseholdBurden,
+      householdNetGain,
+      isWorkingLossZone,
+      netLossVsWall,
+      recoveryTargetIncome
+    };
+  }
+
+  function escapeCSV(val) {
+    const str = String(val ?? '');
+    if (str.includes(',') || str.includes('"') || str.includes('\n')) {
+      return `"${str.replace(/"/g, '""')}"`;
+    }
+    return str;
+  }
+
+  function exportCSV() {
+    const year = appData.selectedYear;
+    const yd = getYearData();
+    const st = evaluateStatus(yd);
+
+    const siJudgeText = st.isSiOverAnnual ? '扶養外（年収上限超過）'
+      : st.isSiOverMonthly ? `要注意（月額上限超過: ${st.overMonths.join('・')}）`
+      : '扶養内';
+
+    const taxJudgeText = !st.isTaxOver ? '扶養内（親の控除満額）'
+      : st.totalTaxIncome <= 1970000 ? '段階減額ゾーン（特定親族特別控除）'
+      : '扶養外';
+
+    const rows = [];
+    rows.push(['【年間収入・W扶養＆損得サマリー】']);
+    rows.push(['対象年', '社会保険対象収入(円)', '社会保険判定', '税金対象給与(円)', '税金扶養判定', '本人の社保・税金負担(円)', '親の増税・手当喪失(円)', '世帯実質手取り(円)']);
+    rows.push([`${year}年`, st.totalSiIncome, siJudgeText, st.totalTaxIncome, taxJudgeText, st.selfTotalBurden, st.parentTotalBurden, st.householdNetGain]);
+    rows.push([]);
+
+    rows.push(['【月別収入合計（シフト登録分）】']);
+    rows.push(['月', '勤務時間(h)', '給与のみ/税金用(円)', '社会保険判定用(円)']);
+    for (let i = 0; i < 12; i++) {
+      rows.push([`${i + 1}月`, st.monthlyHours[i], st.monthlyTax[i], st.monthlySi[i]]);
+    }
+    rows.push([]);
+
+    rows.push(['【シフト履歴明細】']);
+    rows.push(['日付', 'バイト先', '勤務時間(h)', '深夜割増', '給与額(円)', '交通費(円)', '総支給額(円)']);
+    const sortedShifts = [...yd.shifts].sort((a, b) => a.date.localeCompare(b.date));
+    if (sortedShifts.length === 0) {
+      rows.push(['記録なし', '', '', '', '', '', '']);
+    } else {
+      sortedShifts.forEach(s => {
+        const tr = s.transportAmount || 0;
+        rows.push([s.date, s.jobName, s.hours, s.isNight ? 'あり' : 'なし', s.amount, tr, s.amount + tr]);
+      });
+    }
+
+    const csvContent = '\uFEFF' + rows.map(r => r.map(escapeCSV).join(',')).join('\r\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `kabenavi_${year}_report.csv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function updateUI() {
+    const yd = getYearData();
+    const st = evaluateStatus(yd);
+
+    document.getElementById('yearSelect').value = appData.selectedYear;
+    document.getElementById('exportYearLabel').textContent = appData.selectedYear;
+    document.getElementById('exportIcsYearLabel').textContent = appData.selectedYear;
+
+    const siBox = document.getElementById('siStatusBox');
+    const siBadge = document.getElementById('siStatusBadge');
+    const siDetail = document.getElementById('siStatusDetail');
+    const trLabel = yd.siIncludeTransport ? '交通費込' : '交通費除';
+
+    siBox.className = 'status-box';
+    if (st.isSiOverAnnual) {
+      siBox.classList.add('ng');
+      siBadge.textContent = '🚨 扶養オーバー';
+      siDetail.innerHTML = `+¥${(st.totalSiIncome - yd.siLimit + 1).toLocaleString()} 超過<br>(上限 ¥${yd.siLimit.toLocaleString()})`;
+    } else if (st.isSiOverMonthly) {
+      siBox.classList.add('warn');
+      siBadge.textContent = '⚠️ 月収上限超え';
+      siDetail.innerHTML = `${st.overMonths.join('・')}が月¥${yd.siMonthlyLimit.toLocaleString()}以上<br>年枠残 ¥${st.siRemaining.toLocaleString()}`;
+    } else if (st.totalSiIncome / yd.siLimit >= 0.85) {
+      siBox.classList.add('warn');
+      siBadge.textContent = '⚠️ 残りわずか';
+      siDetail.innerHTML = `あと ¥${st.siRemaining.toLocaleString()}<br>(${trLabel}で判定)`;
+    } else {
+      siBox.classList.add('ok');
+      siBadge.textContent = '✅ 扶養内';
+      siDetail.innerHTML = `あと ¥${st.siRemaining.toLocaleString()}<br>(${trLabel}で判定)`;
+    }
+
+    const taxBox = document.getElementById('taxStatusBox');
+    const taxBadge = document.getElementById('taxStatusBadge');
+    const taxDetail = document.getElementById('taxStatusDetail');
+
+    taxBox.className = 'status-box';
+    if (!st.isTaxOver) {
+      if (st.totalTaxIncome / yd.taxLimit >= 0.85) {
+        taxBox.classList.add('warn');
+        taxBadge.textContent = '⚠️ 満額ライン目前';
+      } else {
+        taxBox.classList.add('ok');
+        taxBadge.textContent = '✅ 控除満額内';
+      }
+      taxDetail.innerHTML = `あと ¥${st.taxRemaining.toLocaleString()}<br>(給与のみ・交通費除)`;
+    } else if (st.totalTaxIncome <= 1970000) {
+      taxBox.classList.add('warn');
+      taxBadge.textContent = 'ℹ️ 控除段階減額';
+      taxDetail.innerHTML = `159万超〜197万ゾーン<br>(親の税金が少しずつ増加)`;
+    } else {
+      taxBox.classList.add('ng');
+      taxBadge.textContent = '🚨 税金の扶養外';
+      taxDetail.innerHTML = `197万円を超過<br>(親の扶養控除なし)`;
+    }
+
+    document.getElementById('selfIncomeTaxStatus').textContent = st.totalTaxIncome <= 1780000
+      ? '本人の所得税(178万)：✅ 非課税'
+      : '本人の所得税(178万)：⚠️ 課税対象';
+    document.getElementById('selfResidentTaxStatus').textContent = st.totalTaxIncome <= 1190000
+      ? '住民税(119万目安)：✅ 非課税'
+      : '住民税(119万目安)：ℹ️ 課税目安超';
+
+    // 赤い丸のプルダウン（登録済みシフトパターン ＋ バイト先直接選択）
+    const select = document.getElementById('jobSelect');
+    const prevVal = select.value;
+    let presetHtml = '';
+
+    if (appData.patterns.length > 0) {
+      presetHtml += `<optgroup label="⚡ 登録シフトパターン（自動入力）">`;
+      appData.patterns.forEach(p => {
+        const j = appData.jobs.find(x => x.id === p.jobId) || appData.jobs[0];
+        presetHtml += `<option value="pat:${p.id}">${p.name}（${j.name}/${p.hours}h${p.isNight ? '🌙' : ''}）</option>`;
+      });
+      presetHtml += `</optgroup>`;
+    }
+
+    presetHtml += `<optgroup label="🏢 バイト先（時間を手入力）">`;
+    appData.jobs.forEach(j => {
+      presetHtml += `<option value="job:${j.id}">${j.name}（¥${j.wage}）</option>`;
+    });
+    presetHtml += `</optgroup>`;
+
+    select.innerHTML = presetHtml;
+    if ([...select.options].some(opt => opt.value === prevVal)) {
+      select.value = prevVal;
+    } else {
+      select.value = `job:${appData.jobs[0].id}`;
+    }
+
+    // 設定画面・一括取込画面用のバイト先プルダウン
+    const plainJobHtml = appData.jobs.map(j => `<option value="${j.id}">${j.name} (¥${j.wage})</option>`).join('');
+    const icsSelect = document.getElementById('icsJobSelect');
+    const prevIcsVal = icsSelect.value;
+    icsSelect.innerHTML = plainJobHtml;
+    if (appData.jobs.some(j => String(j.id) === prevIcsVal)) icsSelect.value = prevIcsVal;
+
+    const patJobSelect = document.getElementById('newPatJob');
+    const prevPatJobVal = patJobSelect.value;
+    patJobSelect.innerHTML = plainJobHtml;
+    if (appData.jobs.some(j => String(j.id) === prevPatJobVal)) patJobSelect.value = prevPatJobVal;
+
+    const activeJob = getSelectedJobFromPreset();
+    document.getElementById('jobTransportPreview').textContent = `¥${(activeJob.transport || 0).toLocaleString()}`;
+
+    const lossBox = document.getElementById('lossSummaryBox');
+    const selfBurdenEl = document.getElementById('selfBurdenText');
+    const parentBurdenEl = document.getElementById('parentBurdenText');
+    const netLabelEl = document.getElementById('netImpactLabel');
+    const netValueEl = document.getElementById('netImpactValue');
+    const recoveryEl = document.getElementById('recoveryBox');
+    const adviceBox = document.getElementById('adviceBox');
+    const adviceTitle = document.getElementById('adviceTitle');
+    const adviceBody = document.getElementById('adviceBody');
+
+    const selfDetails = [];
+    if (st.selfSocialInsurance > 0) selfDetails.push(`社保約¥${st.selfSocialInsurance.toLocaleString()}`);
+    if (st.selfResidentTax > 0) selfDetails.push(`住民税約¥${st.selfResidentTax.toLocaleString()}`);
+    if (st.selfIncomeTax > 0) selfDetails.push(`所得税約¥${st.selfIncomeTax.toLocaleString()}`);
+    selfBurdenEl.textContent = st.selfTotalBurden > 0
+      ? `-¥${st.selfTotalBurden.toLocaleString()} (${selfDetails.join('+')})`
+      : '¥0 / 年';
+
+    const parentDetails = [];
+    if (st.parentTaxIncrease > 0) parentDetails.push(`増税約¥${st.parentTaxIncrease.toLocaleString()}`);
+    if (st.parentAllowanceLoss > 0) parentDetails.push(`手当喪失¥${st.parentAllowanceLoss.toLocaleString()}`);
+    parentBurdenEl.textContent = st.parentTotalBurden > 0
+      ? `-¥${st.parentTotalBurden.toLocaleString()} (${parentDetails.join('+')})`
+      : '¥0 / 年';
+
+    lossBox.className = 'loss-summary';
+    if (st.isWorkingLossZone) {
+      lossBox.classList.add('danger');
+      netLabelEl.textContent = '⚠️ 壁ギリギリ時と比べた世帯の純損失';
+      netValueEl.style.color = 'var(--danger)';
+      netValueEl.textContent = `-¥${st.netLossVsWall.toLocaleString()} の働き損`;
+
+      const neededExtra = Math.max(0, st.recoveryTargetIncome - st.totalTaxIncome);
+      const neededHours = (neededExtra / activeJob.wage).toFixed(1);
+      recoveryEl.style.display = 'block';
+      recoveryEl.innerHTML = `🔄 <strong>損を取り返すライン：年収 ¥${st.recoveryTargetIncome.toLocaleString()}</strong><br>（あと約 ¥${neededExtra.toLocaleString()} ／ ${activeJob.name}で約 ${neededHours}時間 働くと手取りが逆転します）`;
+    } else {
+      lossBox.className = 'loss-summary safe';
+      netLabelEl.textContent = '世帯トータルの実質手取り（税・社保引後）';
+      netValueEl.style.color = 'var(--primary)';
+      netValueEl.textContent = `¥${st.householdNetGain.toLocaleString()}`;
+      recoveryEl.style.display = 'none';
+    }
+
+    adviceBox.className = 'advice-box';
+    const siRatio = st.totalSiIncome / yd.siLimit;
+    const taxRatio = st.totalTaxIncome / yd.taxLimit;
+
+    if (st.isWorkingLossZone) {
+      adviceBox.classList.add('alert');
+      adviceTitle.textContent = '🚨 アドバイス：「働き損ゾーン」脱出作戦';
+      adviceBody.innerHTML = `現在、扶養の壁を超えたことで保険料・税金の負担が収入増を上回っています。<br>
+      <strong>① 予定シフトの場合：</strong> まだ確定していないシフトなら、合計を <strong>¥${(yd.siLimit - 1).toLocaleString()}以下</strong> に削るのが最も手取りが多くなります。<br>
+      <strong>② すでに確定している場合：</strong> 中途半端にセーブせず、損益分岐点（<strong>年収¥${st.recoveryTargetIncome.toLocaleString()}</strong>）まで一気に稼ぎ切る方が世帯全体で得をします。`;
+    } else if (st.isSiOverAnnual || st.isSiOverMonthly || st.isTaxOver) {
+      adviceBox.classList.add('info');
+      adviceTitle.textContent = '✅ アドバイス：扶養外でも手取りプラス達成！';
+      adviceBody.innerHTML = `扶養の壁を超えていますが、それ以上にしっかり稼げているため<strong>「働き損ゾーン」を突破して世帯の手取りはプラス</strong>になっています。`;
+    } else if (siRatio >= 0.85 || taxRatio >= 0.85) {
+      adviceBox.classList.add('warn');
+      adviceTitle.textContent = '⚠️ アドバイス：壁ギリギリ！調整テクニック';
+      adviceBody.innerHTML = `上限の85%を超えています。12月勤務で翌年1月払いの場合は翌年分としてカウントされます。`;
+    } else {
+      adviceBox.classList.add('info');
+      adviceTitle.textContent = '💡 アドバイス：順調なペースです';
+      adviceBody.innerHTML = `現在は社会保険・税金ともに扶養内で安全なペースです。この調子で記録を続けましょう。`;
+    }
+
+    document.getElementById('modeSiBtn').classList.toggle('active', yd.gaugeMode === 'si');
+    document.getElementById('modeTaxBtn').classList.toggle('active', yd.gaugeMode === 'tax');
+
+    const isSiMode = yd.gaugeMode === 'si';
+    const currentVal = isSiMode ? st.totalSiIncome : st.totalTaxIncome;
+    const limitVal = isSiMode ? yd.siLimit : yd.taxLimit;
+    const remMoney = Math.max(0, limitVal - currentVal);
+    const remHours = remMoney / activeJob.wage;
+    const ratio = Math.min(100, (currentVal / limitVal) * 100);
+
+    const bar = document.getElementById('progressBar');
+    const hoursEl = document.getElementById('remainingHours');
+    const moneyEl = document.getElementById('remainingMoney');
+
+    document.getElementById('baseJobBadge').textContent = `計算基準：${activeJob.name}（時給¥${activeJob.wage}）`;
+    document.getElementById('totalEarnedText').textContent = `${isSiMode ? '社保対象' : '税金対象'}：¥${currentVal.toLocaleString()}`;
+    document.getElementById('targetText').textContent = `上限：¥${limitVal.toLocaleString()}`;
+    bar.style.width = ratio + '%';
+
+    if ((isSiMode && currentVal >= limitVal) || (!isSiMode && currentVal > limitVal)) {
+      bar.style.background = 'var(--danger)';
+      hoursEl.style.color = 'var(--danger)';
+      hoursEl.textContent = '⚠️ 上限オーバー';
+      moneyEl.textContent = `上限を ¥${(currentVal - limitVal).toLocaleString()} 超えています`;
+    } else {
+      const color = ratio >= 85 ? 'var(--warning)' : 'var(--primary)';
+      bar.style.background = color;
+      hoursEl.style.color = color;
+      hoursEl.textContent = `約 ${remHours.toFixed(1)} 時間`;
+      moneyEl.textContent = `残り枠：¥${remMoney.toLocaleString()}`;
+    }
+
+    const chartData = isSiMode ? st.monthlySi : st.monthlyTax;
+    const maxMonth = Math.max(...chartData, yd.siMonthlyCheck ? yd.siMonthlyLimit : 10000);
+    document.getElementById('monthlyCapHint').textContent = (isSiMode && yd.siMonthlyCheck)
+      ? `※赤バーは月収上限(¥${yd.siMonthlyLimit.toLocaleString()})超え`
+      : '';
+
+    document.getElementById('monthChart').innerHTML = chartData.map((val, idx) => {
+      const heightPct = Math.round((val / maxMonth) * 100);
+      const isOverMonth = isSiMode && yd.siMonthlyCheck && val >= yd.siMonthlyLimit;
+      return `
+        <div class="chart-col">
+          <div class="chart-bar ${isOverMonth ? 'over-month' : ''}" style="height: ${Math.max(4, heightPct)}%;" title="${idx + 1}月: ¥${val.toLocaleString()}"></div>
+          <div class="chart-label">${idx + 1}月</div>
+        </div>
+      `;
+    }).join('');
+
+    renderCalendar();
+
+    document.getElementById('initialWageInput').value = yd.initialWage || '';
+    document.getElementById('initialTransportInput').value = yd.initialTransport || '';
+
+    document.getElementById('shiftList').innerHTML = yd.shifts.length === 0
+      ? '<div style="text-align:center; color:var(--sub); font-size:13px; padding:16px 0;">まだシフト記録がありません</div>'
+      : yd.shifts.map(s => `
+        <div class="list-item">
+          <div>
+            <div><strong>${s.date}</strong> ・ ${s.jobName} ${s.isNight ? '🌙' : ''}</div>
+            <div style="font-size:11px; color:var(--sub); margin-top:2px;">
+              ${s.hours}h → 給与 <strong>¥${s.amount.toLocaleString()}</strong> ＋ 交通費 ¥${(s.transportAmount || 0).toLocaleString()}
+            </div>
+          </div>
+          <button class="del-btn" onclick="deleteShift(${s.id})">削除</button>
+        </div>
+      `).join('');
+
+    const siPresets = ['1500000', '1300000'];
+    const isSiPreset = siPresets.includes(String(yd.siLimit));
+    document.querySelectorAll('#siWallButtons .wall-btn').forEach(btn => {
+      btn.classList.toggle('active', isSiPreset ? btn.dataset.val === String(yd.siLimit) : btn.dataset.val === 'custom');
+    });
+    document.getElementById('siCustomRow').style.display = isSiPreset ? 'none' : 'flex';
+    if (!isSiPreset) document.getElementById('siCustomInput').value = yd.siLimit;
+
+    document.getElementById('siIncludeTransportCheck').checked = yd.siIncludeTransport;
+    document.getElementById('siMonthlyCheck').checked = yd.siMonthlyCheck;
+    document.getElementById('siMonthlyLimitRow').style.display = yd.siMonthlyCheck ? 'flex' : 'none';
+    document.getElementById('siMonthlyLimitInput').value = yd.siMonthlyLimit;
+
+    const taxPresets = ['1590000', '1360000'];
+    const isTaxPreset = taxPresets.includes(String(yd.taxLimit));
+    document.querySelectorAll('#taxWallButtons .wall-btn').forEach(btn => {
+      btn.classList.toggle('active', isTaxPreset ? btn.dataset.val === String(yd.taxLimit) : btn.dataset.val === 'custom');
+    });
+    document.getElementById('taxCustomRow').style.display = isTaxPreset ? 'none' : 'flex';
+    if (!isTaxPreset) document.getElementById('taxCustomInput').value = yd.taxLimit;
+
+    document.getElementById('parentTaxRateSelect').value = String(yd.parentTaxRate);
+    document.getElementById('parentAllowanceInput').value = yd.parentMonthlyAllowance || '';
+
+    // 登録済みパターン一覧
+    document.getElementById('patternList').innerHTML = appData.patterns.length === 0
+      ? '<div style="font-size:12px; color:var(--sub);">まだパターンが登録されていません</div>'
+      : appData.patterns.map(p => {
+        const j = appData.jobs.find(x => x.id === p.jobId) || appData.jobs[0];
+        return `
+          <div class="list-item">
+            <div>
+              <div><strong>⚡ ${p.name}</strong> ${p.isNight ? '🌙' : ''}</div>
+              <div style="font-size:12px; color:var(--sub);">${j.name} ／ ${p.hours}時間</div>
+            </div>
+            <button class="del-btn" onclick="deletePattern(${p.id})">削除</button>
+          </div>
+        `;
+      }).join('');
+
+    document.getElementById('jobList').innerHTML = appData.jobs.map(j => `
+      <div class="list-item">
+        <div onclick="selectBaseJob(${j.id})" style="cursor:pointer; flex:1;">
+          <div><strong>${j.name}</strong></div>
+          <div style="font-size:12px; color:var(--sub);">時給 ¥${j.wage.toLocaleString()} ／ 交通費 ¥${(j.transport || 0).toLocaleString()}/日</div>
+        </div>
+        <button class="del-btn" onclick="deleteJob(${j.id})">削除</button>
+      </div>
+    `).join('');
+  }
+
+  function selectBaseJob(id) {
+    document.getElementById('jobSelect').value = `job:${id}`;
+    updateUI();
+    alert('ホーム画面の計算基準バイト先を切り替えました');
+  }
+
+  updateUI();
+</script>
+
+<!-- Firebase Authentication & Firestore 自動同期モジュール -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyB6Zp0EXmdQOjoV0HEsXwuGWWW1rL3tva0",
+    authDomain: "kabenabi-36cfd.firebaseapp.com",
+    projectId: "kabenabi-36cfd",
+    storageBucket: "kabenabi-36cfd.firebasestorage.app",
+    messagingSenderId: "779271801929",
+    appId: "1:779271801929:web:309d41d412609327cc4398",
+    measurementId: "G-ZMJ2GSZ2MH"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  let currentUser = null, unsubscribeSnapshot = null;
+
+  onAuthStateChanged(auth, (user) => {
+    currentUser = user;
+    updateAuthUI(user);
+
+    if (unsubscribeSnapshot) {
+      unsubscribeSnapshot();
+      unsubscribeSnapshot = null;
+    }
+
+    if (user) {
+      const userDocRef = doc(db, "users", user.uid);
+      let isFirstLoad = true;
+
+      unsubscribeSnapshot = onSnapshot(userDocRef, (docSnap) => {
+        if (docSnap.exists()) {
+          const cloudData = docSnap.data().appData;
+          if (cloudData) {
+            appData = cloudData;
+            if (!Array.isArray(appData.patterns)) appData.patterns = [];
+            saveData(true);
+          }
+        } else if (isFirstLoad) {
+          window.syncToFirestore(appData);
+        }
+        isFirstLoad = false;
+      }, (error) => {
+        console.error("Firestore sync error:", error);
+        document.getElementById('syncStatus').textContent = "同期エラー";
+      });
+    }
+  });
+
+  window.syncToFirestore = async function(dataToSave) {
+    if (!currentUser || !db) return;
+    const badge = document.getElementById('syncStatus');
+    badge.textContent = "同期中...";
+    try {
+      await setDoc(doc(db, "users", currentUser.uid), {
+        appData: dataToSave,
+        updatedAt: new Date().toISOString()
+      });
+      badge.textContent = "☁️ 同期済";
+      badge.classList.add('online');
+    } catch (e) {
+      console.error("Save error:", e);
+      badge.textContent = "保存失敗";
+      badge.classList.remove('online');
+    }
+  };
+
+  window.loginWithGoogle = async function() {
+    const provider = new GoogleAuthProvider();
+    try {
+      await signInWithPopup(auth, provider);
+    } catch (error) {
+      alert("ログインエラー: " + error.message);
+    }
+  };
+
+  window.logoutGoogle = async function() {
+    if (confirm("ログアウトしますか？（ログアウト後もデータはクラウドに残ります）")) {
+      await signOut(auth);
+    }
+  };
+
+  function updateAuthUI(user) {
+    const authArea = document.getElementById('authArea');
+    const badge = document.getElementById('syncStatus');
+
+    if (user) {
+      badge.textContent = "☁️ 同期済";
+      badge.classList.add('online');
+      authArea.innerHTML = `
+        <div class="user-profile">
+          <div class="user-info">
+            <img class="user-avatar" src="${user.photoURL || ''}" alt="avatar" />
+            <div style="overflow:hidden;">
+              <div class="user-name">${user.displayName || 'Googleユーザー'}</div>
+              <div class="user-email">${user.email || ''}</div>
+            </div>
+          </div>
+          <button class="btn-logout" onclick="logoutGoogle()">ログアウト</button>
+        </div>
+      `;
+    } else {
+      badge.textContent = "端末保存";
+      badge.classList.remove('online');
+      authArea.innerHTML = `
+        <button class="btn-google" onclick="loginWithGoogle()">
+          <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+          <span>Googleでログインして自動同期</span>
+        </button>
+      `;
+    }
+  }
+</script>
+</body>
+</html>
