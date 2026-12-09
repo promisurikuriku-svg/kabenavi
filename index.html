@@ -87,7 +87,6 @@
       letter-spacing: -0.02em;
     }
 
-    /* ヘッダー */
     header {
       background: rgba(243, 244, 246, 0.85);
       backdrop-filter: blur(14px);
@@ -102,877 +101,219 @@
       border-bottom: 1px solid rgba(229, 231, 235, 0.7);
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
+    .brand { display: flex; align-items: center; gap: 8px; }
     .brand-mark {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: var(--primary);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 14px;
+      width: 28px; height: 28px; border-radius: 8px;
+      background: var(--primary); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 14px;
     }
-
-    .app-title {
-      font-size: 17px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      color: var(--primary);
-    }
-
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .app-title { font-size: 17px; font-weight: 800; letter-spacing: -0.03em; color: var(--primary); }
+    .header-right { display: flex; align-items: center; gap: 6px; }
 
     .sync-badge {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 99px;
-      background: #E5E7EB;
-      color: #4B5563;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
+      font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 99px;
+      background: #E5E7EB; color: #4B5563; display: inline-flex; align-items: center; gap: 5px;
     }
-    .sync-badge::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #9CA3AF;
-    }
-    .sync-badge.online {
-      background: #DCFCE7;
-      color: #166534;
-    }
-    .sync-badge.online::before {
-      background: #16A34A;
-    }
+    .sync-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #9CA3AF; }
+    .sync-badge.online { background: #DCFCE7; color: #166534; }
+    .sync-badge.online::before { background: #16A34A; }
 
     .year-select {
-      padding: 5px 10px;
-      border-radius: 99px;
-      border: 1px solid var(--border);
-      font-weight: 700;
-      font-size: 12px;
-      background: #FFFFFF;
-      color: var(--text);
-      width: auto;
+      padding: 5px 10px; border-radius: 99px; border: 1px solid var(--border);
+      font-weight: 700; font-size: 12px; background: #FFFFFF; color: var(--text); width: auto;
     }
 
     .header-gear-btn {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 99px;
-      width: 30px;
-      height: 30px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text);
-      cursor: pointer;
+      background: #FFFFFF; border: 1px solid var(--border); border-radius: 99px;
+      width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center;
+      color: var(--text); cursor: pointer;
     }
 
-    /* レイアウト */
-    .container {
-      max-width: 480px;
-      margin: 0 auto;
-      padding: 12px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .tab-content {
-      display: none;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .tab-content.active {
-      display: flex;
-    }
+    .container { max-width: 480px; margin: 0 auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 16px; }
+    .tab-content { display: none; flex-direction: column; gap: 16px; }
+    .tab-content.active { display: flex; }
 
     .card {
-      background: var(--card);
-      border-radius: var(--radius-lg);
-      padding: 18px;
-      border: 1px solid rgba(229, 231, 235, 0.8);
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+      background: var(--card); border-radius: var(--radius-lg); padding: 18px;
+      border: 1px solid rgba(229, 231, 235, 0.8); box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
     }
 
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
+    .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .label { font-size: 12px; color: var(--sub); font-weight: 700; letter-spacing: 0.02em; display: block; margin-bottom: 10px; }
+    .section-head .label { margin-bottom: 0; }
+    .link-action { font-size: 11px; color: var(--accent); font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 2px; }
+
+    /* プロフィール概要ピルバー */
+    .profile-strip {
+      display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px;
+    }
+    .prof-tag {
+      font-size: 10px; font-weight: 700; padding: 4px 8px; border-radius: 6px;
+      background: #F1F5F9; color: #334155; border: 1px solid #E2E8F0;
     }
 
-    .label {
-      font-size: 12px;
-      color: var(--sub);
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      display: block;
-      margin-bottom: 10px;
-    }
-    .section-head .label {
-      margin-bottom: 0;
-    }
-
-    .link-action {
-      font-size: 11px;
-      color: var(--accent);
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 2px;
-    }
-
-    /* ヒーローカード（ダークスレート・フィンテック調） */
+    /* ヒーローカード */
     .hero-card {
       background: linear-gradient(145deg, #0F172A 0%, #1E293B 100%);
-      color: #FFFFFF;
-      border-radius: 24px;
-      padding: 20px;
+      color: #FFFFFF; border-radius: 24px; padding: 20px;
       box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.25);
-      position: relative;
-      overflow: hidden;
     }
-
     .hero-mode-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4px;
-      background: rgba(255, 255, 255, 0.08);
-      padding: 4px;
-      border-radius: 12px;
-      margin-bottom: 18px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+      background: rgba(255, 255, 255, 0.08); padding: 4px; border-radius: 12px; margin-bottom: 18px;
     }
-
     .hero-mode-btn {
-      padding: 7px 8px;
-      border: none;
-      border-radius: 9px;
-      font-size: 12px;
-      font-weight: 700;
-      background: transparent;
-      color: #94A3B8;
-      cursor: pointer;
-      transition: 0.2s;
+      padding: 7px 8px; border: none; border-radius: 9px; font-size: 12px; font-weight: 700;
+      background: transparent; color: #94A3B8; cursor: pointer; transition: 0.2s;
     }
-    .hero-mode-btn.active {
-      background: #FFFFFF;
-      color: #0F172A;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-    }
+    .hero-mode-btn.active { background: #FFFFFF; color: #0F172A; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15); }
+    .hero-top-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .hero-job-pill { font-size: 11px; font-weight: 600; color: #CBD5E1; background: rgba(255, 255, 255, 0.1); padding: 4px 10px; border-radius: 99px; }
+    .hero-main-value { font-size: 36px; font-weight: 800; line-height: 1.15; margin: 6px 0 4px; letter-spacing: -0.03em; color: #FFFFFF; font-variant-numeric: tabular-nums; }
+    .hero-sub-money { font-size: 14px; font-weight: 600; color: #94A3B8; font-variant-numeric: tabular-nums; }
+    .hero-bar-bg { width: 100%; height: 8px; background: rgba(255, 255, 255, 0.14); border-radius: 99px; overflow: hidden; margin: 16px 0 8px; }
+    .hero-bar-fill { height: 100%; background: #38BDF8; border-radius: 99px; transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s; }
+    .hero-summary-row { display: flex; justify-content: space-between; font-size: 11px; color: #94A3B8; font-weight: 600; font-variant-numeric: tabular-nums; }
 
-    .hero-top-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-    }
-
-    .hero-job-pill {
-      font-size: 11px;
-      font-weight: 600;
-      color: #CBD5E1;
-      background: rgba(255, 255, 255, 0.1);
-      padding: 4px 10px;
-      border-radius: 99px;
-    }
-
-    .hero-main-value {
-      font-size: 38px;
-      font-weight: 800;
-      line-height: 1.15;
-      margin: 6px 0 4px;
-      letter-spacing: -0.03em;
-      color: #FFFFFF;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .hero-sub-money {
-      font-size: 14px;
-      font-weight: 600;
-      color: #94A3B8;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .hero-bar-bg {
-      width: 100%;
-      height: 8px;
-      background: rgba(255, 255, 255, 0.14);
-      border-radius: 99px;
-      overflow: hidden;
-      margin: 16px 0 8px;
-    }
-    .hero-bar-fill {
-      height: 100%;
-      background: #38BDF8;
-      border-radius: 99px;
-      transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s;
-    }
-
-    .hero-summary-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      color: #94A3B8;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* W扶養ステータス（2カラム・クリーンバッジ） */
-    .status-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .status-box {
-      border-radius: var(--radius-md);
-      padding: 13px;
-      border: 1px solid var(--border);
-      background: #F9FAFB;
-      transition: 0.2s;
-    }
+    /* W扶養ステータス */
+    .status-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .status-box { border-radius: var(--radius-md); padding: 13px; border: 1px solid var(--border); background: #F9FAFB; transition: 0.2s; }
     .status-box.ok { background: #F0FDF4; border-color: #BBF7D0; }
     .status-box.warn { background: #FFFBEB; border-color: #FDE68A; }
     .status-box.ng { background: #FEF2F2; border-color: #FECACA; }
-
-    .status-title {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--sub);
-      margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .status-badge {
-      font-size: 13px;
-      font-weight: 800;
-      margin-bottom: 4px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .status-badge::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
+    .status-title { font-size: 11px; font-weight: 700; color: var(--sub); margin-bottom: 6px; }
+    .status-badge { font-size: 13px; font-weight: 800; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+    .status-badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
     .status-box.ok .status-badge { color: #065F46; }
     .status-box.ok .status-badge::before { background: #10B981; }
     .status-box.warn .status-badge { color: #92400E; }
     .status-box.warn .status-badge::before { background: #F59E0B; }
     .status-box.ng .status-badge { color: #991B1B; }
     .status-box.ng .status-badge::before { background: #EF4444; }
-
-    .status-detail {
-      font-size: 11px;
-      color: #374151;
-      line-height: 1.45;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .sub-tax-bar {
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      color: var(--sub);
-      font-weight: 600;
-    }
+    .status-detail { font-size: 11px; color: #374151; line-height: 1.45; font-variant-numeric: tabular-nums; }
+    .sub-tax-bar { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; font-size: 11px; color: var(--sub); font-weight: 600; }
 
     /* 損得シミュレーター */
-    .loss-summary {
-      background: #F9FAFB;
-      border-radius: var(--radius-md);
-      padding: 14px;
-      border: 1px solid var(--border);
-      margin-bottom: 12px;
-    }
-    .loss-summary.danger {
-      background: #FEF2F2;
-      border-color: #FECACA;
-    }
-    .loss-summary.safe {
-      background: #F8FAFC;
-      border-color: #E2E8F0;
-    }
+    .loss-summary { background: #F9FAFB; border-radius: var(--radius-md); padding: 14px; border: 1px solid var(--border); margin-bottom: 12px; }
+    .loss-summary.danger { background: #FEF2F2; border-color: #FECACA; }
+    .loss-summary.safe { background: #F8FAFC; border-color: #E2E8F0; }
+    .loss-row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #4B5563; padding: 4px 0; font-variant-numeric: tabular-nums; }
+    .loss-row strong { color: var(--text); font-weight: 700; }
+    .loss-row.total { border-top: 1px solid var(--border); margin-top: 8px; padding-top: 10px; font-weight: 800; font-size: 13px; color: var(--text); }
+    .recovery-pill { margin-top: 10px; background: #FFFFFF; border: 1px solid #FECACA; border-radius: 10px; padding: 9px 11px; font-size: 11px; color: #7F1D1D; line-height: 1.5; }
 
-    .loss-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      color: #4B5563;
-      padding: 4px 0;
-      font-variant-numeric: tabular-nums;
-    }
-    .loss-row strong {
-      color: var(--text);
-      font-weight: 700;
-    }
-    .loss-row.total {
-      border-top: 1px solid var(--border);
-      margin-top: 8px;
-      padding-top: 10px;
-      font-weight: 800;
-      font-size: 13px;
-      color: var(--text);
-    }
+    .advice-box { background: #F8FAFC; border-radius: 12px; padding: 12px 14px; font-size: 12px; line-height: 1.6; color: #334155; border: 1px solid #E2E8F0; }
+    .advice-box.warn { background: #FFFBEB; border-color: #FDE68A; color: #78350F; }
+    .advice-box.alert { background: #FEF2F2; border-color: #FECACA; color: #7F1D1D; }
+    .advice-title { font-weight: 800; margin-bottom: 4px; font-size: 12px; }
 
-    .recovery-pill {
-      margin-top: 10px;
-      background: #FFFFFF;
-      border: 1px solid #FECACA;
-      border-radius: 10px;
-      padding: 9px 11px;
-      font-size: 11px;
-      color: #7F1D1D;
-      line-height: 1.5;
-    }
-
-    .advice-box {
-      background: #F8FAFC;
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 12px;
-      line-height: 1.6;
-      color: #334155;
-      border: 1px solid #E2E8F0;
-    }
-    .advice-box.warn {
-      background: #FFFBEB;
-      border-color: #FDE68A;
-      color: #78350F;
-    }
-    .advice-box.alert {
-      background: #FEF2F2;
-      border-color: #FECACA;
-      color: #7F1D1D;
-    }
-    .advice-title {
-      font-weight: 800;
-      margin-bottom: 4px;
-      font-size: 12px;
+    .scholarship-alert {
+      margin-top: 10px; background: #FFFBEB; border: 1px solid #FCD34D; border-radius: 10px;
+      padding: 10px 12px; font-size: 11px; color: #78350F; line-height: 1.5; display: none;
     }
 
     /* フォーム要素 */
     input, select {
-      width: 100%;
-      padding: 11px 12px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 500;
-      background: #F9FAFB;
-      color: var(--text);
-      transition: border-color 0.15s, background 0.15s;
+      width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 12px;
+      font-size: 14px; font-weight: 500; background: #F9FAFB; color: var(--text);
     }
-    input:focus, select:focus {
-      outline: none;
-      border-color: var(--primary);
-      background: #FFFFFF;
-    }
-
-    .row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
+    input:focus, select:focus { outline: none; border-color: var(--primary); background: #FFFFFF; }
+    .row { display: flex; gap: 8px; margin-bottom: 10px; }
+    .field-label { font-size: 11px; color: var(--sub); font-weight: 600; margin-bottom: 4px; }
 
     .btn-primary {
-      width: 100%;
-      padding: 13px;
-      background: var(--primary);
-      color: #FFFFFF;
-      border: none;
-      border-radius: 14px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.1s, opacity 0.15s;
+      width: 100%; padding: 13px; background: var(--primary); color: #FFFFFF; border: none;
+      border-radius: 14px; font-size: 14px; font-weight: 700; cursor: pointer;
     }
-    .btn-primary:active, .btn-export:active, .btn-secondary:active {
-      transform: scale(0.985);
-      opacity: 0.9;
-    }
-
+    .btn-primary:active, .btn-export:active, .btn-secondary:active { transform: scale(0.985); opacity: 0.9; }
     .btn-export {
-      width: 100%;
-      padding: 13px;
-      background: #059669;
-      color: #FFFFFF;
-      border: none;
-      border-radius: 14px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      width: 100%; padding: 13px; background: #059669; color: #FFFFFF; border: none;
+      border-radius: 14px; font-size: 14px; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
     }
-
     .btn-secondary {
-      width: 100%;
-      padding: 12px;
-      background: #F3F4F6;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      margin-top: 8px;
+      width: 100%; padding: 12px; background: #F3F4F6; color: var(--text); border: 1px solid var(--border);
+      border-radius: 14px; font-size: 13px; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 8px;
     }
+    .checkbox-row { display: flex; align-items: center; gap: 9px; font-size: 13px; color: #374151; margin-bottom: 10px; cursor: pointer; }
+    .checkbox-row input { width: 18px; height: 18px; margin: 0; flex-shrink: 0; accent-color: var(--primary); }
 
-    .checkbox-row {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      font-size: 13px;
-      color: #374151;
-      margin-bottom: 10px;
-      cursor: pointer;
-    }
-    .checkbox-row input {
-      width: 18px;
-      height: 18px;
-      margin: 0;
-      flex-shrink: 0;
-      accent-color: var(--primary);
-    }
+    .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: #F3F4F6; padding: 4px; border-radius: 12px; margin-bottom: 14px; }
+    .mode-btn { padding: 8px 6px; border: none; border-radius: 9px; font-size: 12px; font-weight: 700; background: transparent; color: var(--sub); cursor: pointer; }
+    .mode-btn.active { background: #FFFFFF; color: var(--primary); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
 
-    /* モード切替タブ */
-    .mode-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4px;
-      background: #F3F4F6;
-      padding: 4px;
-      border-radius: 12px;
-      margin-bottom: 14px;
-    }
-    .mode-btn {
-      padding: 8px 6px;
-      border: none;
-      border-radius: 9px;
-      font-size: 12px;
-      font-weight: 700;
-      background: transparent;
-      color: var(--sub);
-      cursor: pointer;
-      transition: 0.15s;
-    }
-    .mode-btn.active {
-      background: #FFFFFF;
-      color: var(--primary);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-    }
-
-    /* 月別棒グラフ */
-    .chart-grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 5px;
-      align-items: end;
-      height: 96px;
-      padding-top: 12px;
-    }
-    .chart-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      height: 100%;
-      justify-content: flex-end;
-    }
-    .chart-bar {
-      width: 100%;
-      background: #3B82F6;
-      border-radius: 5px 5px 2px 2px;
-      min-height: 4px;
-      transition: height 0.35s ease;
-    }
-    .chart-bar.over-month {
-      background: var(--rose);
-    }
-    .chart-label {
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--sub);
-      margin-top: 6px;
-    }
+    /* チャート */
+    .chart-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; align-items: end; height: 96px; padding-top: 12px; }
+    .chart-col { display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }
+    .chart-bar { width: 100%; background: #3B82F6; border-radius: 5px 5px 2px 2px; min-height: 4px; transition: height 0.35s ease; }
+    .chart-bar.over-month { background: var(--rose); }
+    .chart-label { font-size: 10px; font-weight: 600; color: var(--sub); margin-top: 6px; }
 
     /* カレンダー */
-    .cal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-    .cal-nav-btn {
-      background: #F3F4F6;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 6px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text);
-      cursor: pointer;
-    }
-    .cal-month-title {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--primary);
-      font-variant-numeric: tabular-nums;
-    }
+    .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .cal-nav-btn { background: #F3F4F6; border: 1px solid var(--border); border-radius: 10px; padding: 6px 12px; font-size: 12px; font-weight: 700; color: var(--text); cursor: pointer; }
+    .cal-month-title { font-size: 15px; font-weight: 800; color: var(--primary); font-variant-numeric: tabular-nums; }
     .cal-month-summary {
-      background: #F8FAFC;
-      border: 1px solid #E2E8F0;
-      border-radius: 12px;
-      padding: 9px 12px;
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      color: var(--primary);
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
+      background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 9px 12px; margin-bottom: 12px;
+      display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--primary); font-weight: 700; font-variant-numeric: tabular-nums;
     }
-    .cal-weekdays {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      text-align: center;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--sub);
-      margin-bottom: 6px;
-    }
+    .cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 11px; font-weight: 700; color: var(--sub); margin-bottom: 6px; }
     .cal-weekdays span:first-child { color: var(--rose); }
     .cal-weekdays span:last-child { color: var(--accent); }
-
-    .cal-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 4px;
-    }
-    .cal-cell {
-      min-height: 56px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 4px 2px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      background: #FFFFFF;
-      cursor: pointer;
-      transition: 0.12s;
-    }
-    .cal-cell.empty {
-      background: transparent;
-      border-color: transparent;
-      cursor: default;
-    }
-    .cal-cell.has-shift {
-      background: #EFF6FF;
-      border-color: #BFDBFE;
-    }
-    .cal-cell.selected {
-      border: 2px solid var(--primary);
-      background: #E0E7FF;
-    }
-    .cal-cell.today .cal-day-num {
-      background: var(--primary);
-      color: #FFFFFF;
-      border-radius: 99px;
-      width: 19px;
-      height: 19px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .cal-day-num {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 19px;
-    }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+    .cal-cell { min-height: 56px; border: 1px solid var(--border); border-radius: 10px; padding: 4px 2px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; background: #FFFFFF; cursor: pointer; }
+    .cal-cell.empty { background: transparent; border-color: transparent; cursor: default; }
+    .cal-cell.has-shift { background: #EFF6FF; border-color: #BFDBFE; }
+    .cal-cell.selected { border: 2px solid var(--primary); background: #E0E7FF; }
+    .cal-cell.today .cal-day-num { background: var(--primary); color: #FFFFFF; border-radius: 99px; width: 19px; height: 19px; display: inline-flex; align-items: center; justify-content: center; }
+    .cal-day-num { font-size: 11px; font-weight: 700; color: var(--text); line-height: 19px; }
     .cal-cell.sun .cal-day-num { color: var(--rose); }
     .cal-cell.sat .cal-day-num { color: var(--accent); }
     .cal-cell.today.sun .cal-day-num, .cal-cell.today.sat .cal-day-num { color: #FFFFFF; }
-
-    .cal-amount {
-      font-size: 9px;
-      font-weight: 800;
-      color: #1D4ED8;
-      background: #FFFFFF;
-      padding: 1px 4px;
-      border-radius: 4px;
-      max-width: 100%;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
-    }
-    .cal-hours {
-      font-size: 9px;
-      color: var(--sub);
-      font-weight: 600;
-    }
-
-    .cal-detail-box {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-    }
-    .cal-detail-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--text);
-      margin-bottom: 8px;
-    }
-    .btn-mini-add {
-      background: var(--primary);
-      color: #FFFFFF;
-      border: none;
-      border-radius: 8px;
-      padding: 5px 10px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .cal-amount { font-size: 9px; font-weight: 800; color: #1D4ED8; background: #FFFFFF; padding: 1px 4px; border-radius: 4px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .cal-hours { font-size: 9px; color: var(--sub); font-weight: 600; }
+    .cal-detail-box { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .cal-detail-header { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 800; color: var(--text); margin-bottom: 8px; }
+    .btn-mini-add { background: var(--primary); color: #FFFFFF; border: none; border-radius: 8px; padding: 5px 10px; font-size: 11px; font-weight: 700; cursor: pointer; }
 
     /* 一括取込 */
-    .file-drop-btn {
-      width: 100%;
-      padding: 13px;
-      background: #F8FAFC;
-      color: var(--primary);
-      border: 1.5px dashed #94A3B8;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-    .paste-area {
-      width: 100%;
-      min-height: 96px;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      font-size: 13px;
-      line-height: 1.5;
-      resize: vertical;
-      background: #F9FAFB;
-      color: var(--text);
-      margin-bottom: 8px;
-    }
-    .ics-preview-box {
-      margin-top: 12px;
-      background: #F9FAFB;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      display: none;
-    }
-    .ics-preview-list {
-      max-height: 180px;
-      overflow-y: auto;
-      margin: 8px 0;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-    .ics-preview-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 7px 0;
-      border-bottom: 1px dashed var(--border);
-      font-size: 11px;
-    }
+    .file-drop-btn { width: 100%; padding: 13px; background: #F8FAFC; color: var(--primary); border: 1.5px dashed #94A3B8; border-radius: 12px; font-size: 13px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .paste-area { width: 100%; min-height: 96px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; font-size: 13px; line-height: 1.5; resize: vertical; background: #F9FAFB; color: var(--text); margin-bottom: 8px; }
+    .ics-preview-box { margin-top: 12px; background: #F9FAFB; border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: none; }
+    .ics-preview-list { max-height: 180px; overflow-y: auto; margin: 8px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .ics-preview-item { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px dashed var(--border); font-size: 11px; }
 
     /* 設定ボタン群 */
-    .wall-group {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-    .wall-btn {
-      padding: 9px 4px;
-      border: 1px solid var(--border);
-      background: #F9FAFB;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      color: var(--text);
-      transition: 0.15s;
-    }
-    .wall-btn.active {
-      background: var(--primary);
-      color: #FFFFFF;
-      border-color: var(--primary);
-    }
+    .wall-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+    .wall-btn { padding: 9px 4px; border: 1px solid var(--border); background: #F9FAFB; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; color: var(--text); }
+    .wall-btn.active { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
 
     /* Googleログイン */
-    .btn-google {
-      width: 100%;
-      padding: 12px;
-      background: #FFFFFF;
-      color: #1F2937;
-      border: 1px solid #D1D5DB;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-    }
-    .user-profile {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .user-info {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      overflow: hidden;
-    }
-    .user-avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: #E5E7EB;
-      object-fit: cover;
-      flex-shrink: 0;
-    }
-    .user-name {
-      font-size: 14px;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .user-email {
-      font-size: 11px;
-      color: var(--sub);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .btn-logout {
-      padding: 6px 12px;
-      background: #F3F4F6;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
+    .btn-google { width: 100%; padding: 12px; background: #FFFFFF; color: #1F2937; border: 1px solid #D1D5DB; border-radius: 12px; font-size: 13px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; }
+    .user-profile { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .user-info { display: flex; align-items: center; gap: 10px; overflow: hidden; }
+    .user-avatar { width: 36px; height: 36px; border-radius: 50%; background: #E5E7EB; object-fit: cover; flex-shrink: 0; }
+    .user-name { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .user-email { font-size: 11px; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .btn-logout { padding: 6px 12px; background: #F3F4F6; color: var(--text); border: 1px solid var(--border); border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
 
-    /* リスト項目 */
-    .list-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 11px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 13px;
-    }
-    .list-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-    .del-btn {
-      background: #FEE2E2;
-      color: #DC2626;
-      border: none;
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    /* リスト */
+    .list-item { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+    .list-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .del-btn { background: #FEE2E2; color: #DC2626; border: none; padding: 6px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
 
-    /* フロストガラス調ボトムナビ */
+    /* ボトムナビ */
     .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
       border-top: 1px solid rgba(229, 231, 235, 0.9);
-      display: flex;
-      justify-content: space-around;
-      padding: 8px 0 env(safe-area-inset-bottom, 12px);
-      z-index: 999;
+      display: flex; justify-content: space-around; padding: 8px 0 env(safe-area-inset-bottom, 12px); z-index: 999;
     }
-    .nav-btn {
-      background: none;
-      border: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      font-size: 10px;
-      font-weight: 700;
-      color: #9CA3AF;
-      cursor: pointer;
-      width: 33.3%;
-      transition: color 0.15s;
-    }
-    .nav-btn.active {
-      color: var(--primary);
-    }
-    .nav-btn svg {
-      width: 21px;
-      height: 21px;
-      stroke-width: 2;
-    }
+    .nav-btn { background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10px; font-weight: 700; color: #9CA3AF; cursor: pointer; width: 33.3%; }
+    .nav-btn.active { color: var(--primary); }
+    .nav-btn svg { width: 21px; height: 21px; stroke-width: 2; }
   </style>
 </head>
 <body>
@@ -999,7 +340,7 @@
   <!-- ==================== タブ1：ホーム ==================== -->
   <div id="tab-home" class="tab-content active">
 
-    <!-- ダークヒーローカード（残り枠＆逆算メーター） -->
+    <!-- ダークヒーローカード -->
     <div class="hero-card">
       <div class="hero-mode-switch">
         <button class="hero-mode-btn active" id="modeSiBtn" onclick="setGaugeMode('si')">社会保険の壁で逆算</button>
@@ -1023,7 +364,7 @@
       </div>
     </div>
 
-    <!-- シフト追加カード（よく使う操作をすぐ上に配置） -->
+    <!-- シフト追加カード -->
     <div class="card">
       <div class="section-head">
         <span class="label">シフト・見込み収入を追加</span>
@@ -1051,21 +392,21 @@
     <div class="card">
       <div class="section-head">
         <span class="label">W扶養判定ステータス</span>
-        <span class="link-action" onclick="jumpToRules()">基準を変更 ›</span>
+        <span class="link-action" onclick="jumpToProfile()">条件設定 ›</span>
       </div>
+
+      <!-- 現在の適用プロフィールタグ -->
+      <div class="profile-strip" id="activeProfileStrip"></div>
+
       <div class="status-grid">
         <div class="status-box ok" id="siStatusBox">
-          <div class="status-title">
-            <span>社会保険の扶養</span>
-          </div>
+          <div class="status-title">社会保険の扶養</div>
           <div class="status-badge" id="siStatusBadge">扶養内</div>
           <div class="status-detail" id="siStatusDetail">あと ¥1,500,000<br>(交通費込で判定)</div>
         </div>
 
         <div class="status-box ok" id="taxStatusBox">
-          <div class="status-title">
-            <span>税金の扶養（親）</span>
-          </div>
+          <div class="status-title">税金の扶養（親）</div>
           <div class="status-badge" id="taxStatusBadge">控除満額内</div>
           <div class="status-detail" id="taxStatusDetail">あと ¥1,590,000<br>(交通費除で判定)</div>
         </div>
@@ -1073,7 +414,7 @@
 
       <div class="sub-tax-bar">
         <span id="selfIncomeTaxStatus">本人の所得税(178万)：非課税</span>
-        <span id="selfResidentTaxStatus">住民税(119万目安)：非課税</span>
+        <span id="selfResidentTaxStatus">住民税：非課税</span>
       </div>
     </div>
 
@@ -1081,16 +422,16 @@
     <div class="card">
       <div class="section-head">
         <span class="label">世帯トータル損得試算</span>
-        <span class="link-action" onclick="jumpToRules()">親の年収・手当 ›</span>
+        <span class="link-action" onclick="jumpToProfile()">親の年収・家族条件 ›</span>
       </div>
 
       <div class="loss-summary safe" id="lossSummaryBox">
         <div class="loss-row">
-          <span>① 自分の負担増（社保・税金）</span>
+          <span id="selfBurdenLabel">① 自分の負担増（社保・税金）</span>
           <strong id="selfBurdenText">¥0 / 年</strong>
         </div>
         <div class="loss-row">
-          <span>② 家族（親）の増税・手当喪失</span>
+          <span id="parentBurdenLabel">② 家族（親）の増税・手当喪失</span>
           <strong id="parentBurdenText">¥0 / 年</strong>
         </div>
         <div class="loss-row total">
@@ -1101,9 +442,11 @@
       </div>
 
       <div class="advice-box" id="adviceBox">
-        <div class="advice-title" id="adviceTitle">現在のアドバイス</div>
+        <div class="advice-title" id="adviceTitle">現在のペース判定</div>
         <div id="adviceBody">シフトを記録すると、扶養ラインまでのペース配分や損をしない働き方を自動提案します。</div>
       </div>
+
+      <div class="scholarship-alert" id="scholarshipAlertBox"></div>
     </div>
 
     <!-- 月別バランスチャート -->
@@ -1116,10 +459,9 @@
     </div>
   </div>
 
-  <!-- ==================== タブ2：履歴・カレンダー・一括取込・CSV出力 ==================== -->
+  <!-- ==================== タブ2：履歴・カレンダー・一括取込 ==================== -->
   <div id="tab-history" class="tab-content">
 
-    <!-- カレンダー / 一覧リスト表示 -->
     <div class="card">
       <div class="mode-switch">
         <button class="mode-btn active" id="viewCalBtn" onclick="setHistoryView('calendar')">カレンダー表示</button>
@@ -1169,11 +511,11 @@
 
       <div class="row">
         <div style="flex:1;">
-          <div style="font-size:11px; color:var(--sub); margin-bottom:4px;">登録先のバイト先</div>
+          <div class="field-label">登録先のバイト先</div>
           <select id="icsJobSelect"></select>
         </div>
         <div style="flex:1;">
-          <div style="font-size:11px; color:var(--sub); margin-bottom:4px;">休憩差し引き（6h以上）</div>
+          <div class="field-label">休憩差し引き（6h以上）</div>
           <select id="icsBreakRule">
             <option value="0">差し引かない</option>
             <option value="45" selected>6h以上で 45分 引く</option>
@@ -1195,11 +537,11 @@
       <div id="importIcsSection" style="display:none;">
         <div class="row">
           <div style="flex:1.2;">
-            <div style="font-size:11px; color:var(--sub); margin-bottom:4px;">抽出キーワード（空欄なら全件）</div>
+            <div class="field-label">抽出キーワード（空欄なら全件）</div>
             <input type="text" id="icsKeywords" value="バイト, シフト" placeholder="例: バイト, シフト, ノジマ" />
           </div>
           <div style="flex:1;">
-            <div style="font-size:11px; color:var(--sub); margin-bottom:4px;">対象年フィルタ</div>
+            <div class="field-label">対象年フィルタ</div>
             <select id="icsYearFilter">
               <option value="all">すべての年</option>
               <option value="2026" selected>2026年のみ</option>
@@ -1223,23 +565,21 @@
       </div>
     </div>
 
-    <!-- レポート＆カレンダー書き出し -->
     <div class="card">
       <span class="label">データ出力（CSVレポート / カレンダー書き出し）</span>
       <button class="btn-export" onclick="exportCSV()"><span id="exportYearLabel">2026</span>年の収入・損得判定をCSV保存</button>
       <button class="btn-secondary" onclick="exportICS()"><span id="exportIcsYearLabel">2026</span>年のシフトをカレンダー(.ics)で書き出す</button>
     </div>
 
-    <!-- アプリ導入前の累計入力 -->
     <div class="card">
       <span class="label">アプリ導入前の累計収入（1月〜現在までの分）</span>
       <div class="row">
         <div style="flex:1;">
-          <div style="font-size:11px; color:var(--sub); margin-bottom:4px;">給与のみの累計（税金用）</div>
+          <div class="field-label">給与のみの累計（税金用）</div>
           <input type="number" id="initialWageInput" placeholder="例: 450000" />
         </div>
         <div style="flex:1;">
-          <div style="font-size:11px; color:var(--sub); margin-bottom:4px;">交通費の累計（社保用）</div>
+          <div class="field-label">交通費の累計（社保用）</div>
           <input type="number" id="initialTransportInput" placeholder="例: 20000" />
         </div>
       </div>
@@ -1247,8 +587,73 @@
     </div>
   </div>
 
-  <!-- ==================== タブ3：扶養ルール・設定・同期 ==================== -->
+  <!-- ==================== タブ3：設定・プロフィール・パターン ==================== -->
   <div id="tab-jobs" class="tab-content">
+
+    <!-- 本人・家族プロフィール設定（自動判定の核） -->
+    <div class="card" id="profileCard">
+      <span class="label">本人・家族プロフィール（扶養ライン・税率を自動判定）</span>
+
+      <div class="row">
+        <div style="flex:1;">
+          <div class="field-label">自分の年齢（12/31時点）</div>
+          <select id="profAgeSelect" onchange="updateProfile()">
+            <option value="19_22" selected>19〜22歳（大学生年代）</option>
+            <option value="16_18">16〜18歳（高校生年代）</option>
+            <option value="23_plus">23歳以上（大学院・社会人等）</option>
+          </select>
+        </div>
+        <div style="flex:1;">
+          <div class="field-label">学生区分</div>
+          <select id="profStudentSelect" onchange="updateProfile()">
+            <option value="daytime" selected>昼間部の学生</option>
+            <option value="night_corresp">夜間・通信・休学中</option>
+            <option value="non_student">学生ではない</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div style="flex:1;">
+          <div class="field-label">週の所定労働時間</div>
+          <select id="profWork20hSelect" onchange="updateProfile()">
+            <option value="false" selected>週20時間未満</option>
+            <option value="true">週20時間以上（勤務先51人以上）</option>
+          </select>
+        </div>
+        <div style="flex:1;">
+          <div class="field-label">親の健康保険の種類</div>
+          <select id="profParentInsSelect" onchange="updateProfile()">
+            <option value="shakai" selected>会社の健保・共済組合</option>
+            <option value="kokuho">国民健康保険（自営業等）</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div style="flex:1.2;">
+          <div class="field-label">親の年収目安（限界税率＝所得税＋住民税10%）</div>
+          <select id="parentTaxRateSelect" onchange="updateProfile()">
+            <option value="0.15">〜330万円（税率 15%）</option>
+            <option value="0.20">330万〜500万円（税率 20%）</option>
+            <option value="0.30" selected>500万〜950万円（税率 30%）</option>
+            <option value="0.33">950万〜1,150万円（税率 33%）</option>
+            <option value="0.43">1,150万〜2,000万円（税率 43%）</option>
+            <option value="0.50">2,000万〜4,000万円（税率 50%）</option>
+            <option value="0.55">4,000万円超（税率 55%）</option>
+          </select>
+        </div>
+        <div style="flex:0.8;">
+          <div class="field-label">親の家族手当（月額）</div>
+          <input type="number" id="parentAllowanceInput" placeholder="例: 10000" onchange="updateProfile()" />
+        </div>
+      </div>
+
+      <label class="checkbox-row" style="margin-top:4px; margin-bottom:0;">
+        <input type="checkbox" id="profScholarshipCheck" onchange="updateProfile()" />
+        <span><strong>多子世帯の授業料減免・給付型奨学金</strong>を利用中（扶養人数判定あり）</span>
+      </label>
+    </div>
 
     <!-- シフトパターンの登録 -->
     <div class="card" id="patternCard">
@@ -1282,9 +687,9 @@
       <div id="jobList" style="margin-top:12px;"></div>
     </div>
 
-    <!-- 扶養ルール設定 -->
+    <!-- 扶養ルールの詳細微調整 -->
     <div class="card" id="rulesCard">
-      <span class="label">社会保険の扶養ルール（親の会社・健保組合ごと）</span>
+      <span class="label">社会保険・税金ルールの詳細微調整（健保組合の独自基準など）</span>
       <div class="wall-group" id="siWallButtons">
         <button class="wall-btn" data-val="1500000">150万(大学生)</button>
         <button class="wall-btn" data-val="1300000">130万(一般)</button>
@@ -1310,30 +715,13 @@
 
       <span class="label" style="border-top:1px solid var(--border); padding-top:14px; margin-top:6px;">税法上の扶養ライン（親の税金控除）</span>
       <div class="wall-group" id="taxWallButtons">
-        <button class="wall-btn" data-val="1590000">159万(満額控除)</button>
-        <button class="wall-btn" data-val="1360000">136万(特定扶養)</button>
+        <button class="wall-btn" data-val="1590000">159万(19-22歳)</button>
+        <button class="wall-btn" data-val="1360000">136万(一般扶養)</button>
         <button class="wall-btn" data-val="custom">カスタム</button>
       </div>
       <div class="row" id="taxCustomRow" style="display:none;">
         <input type="number" id="taxCustomInput" placeholder="税金の上限年収（円）" />
         <button class="btn-primary" style="width:80px; padding:10px;" onclick="applyTaxCustom()">設定</button>
-      </div>
-
-      <span class="label" style="border-top:1px solid var(--border); padding-top:14px; margin-top:6px;">損失シミュレーション用（親の税率・家族手当）</span>
-      <div class="row">
-        <div style="flex:1;">
-          <div style="font-size:11px; color:var(--sub); margin-bottom:4px;">親の年収目安（税率計算用）</div>
-          <select id="parentTaxRateSelect" onchange="updateRules()">
-            <option value="0.20">〜650万円（税率 約20%）</option>
-            <option value="0.30" selected>650万〜950万円（税率 約30%）</option>
-            <option value="0.33">950万〜1,200万円（税率 約33%）</option>
-            <option value="0.43">1,200万円〜（税率 約43%）</option>
-          </select>
-        </div>
-        <div style="flex:1;">
-          <div style="font-size:11px; color:var(--sub); margin-bottom:4px;">親の会社の家族手当（月額）</div>
-          <input type="number" id="parentAllowanceInput" placeholder="例: 10000（なければ0）" onchange="updateRules()" />
-        </div>
       </div>
     </div>
 
@@ -1356,7 +744,7 @@
   </div>
 </div>
 
-<!-- フロストガラス調ボトムナビ -->
+<!-- ボトムナビ -->
 <nav class="bottom-nav">
   <button class="nav-btn active" id="nav-home" onclick="switchTab('home', this)">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
@@ -1377,6 +765,11 @@
 
   function createDefaultYearData() {
     return {
+      ageGroup: '19_22',        // '19_22' | '16_18' | '23_plus'
+      studentType: 'daytime',   // 'daytime' | 'night_corresp' | 'non_student'
+      work20h: false,           // true | false
+      parentInsurance: 'shakai',// 'shakai' | 'kokuho'
+      useScholarship: false,    // true | false
       siLimit: 1500000,
       siIncludeTransport: true,
       siMonthlyCheck: false,
@@ -1435,6 +828,11 @@
       appData.years[targetYear] = createDefaultYearData();
     }
     const yd = appData.years[targetYear];
+    if (yd.ageGroup === undefined) yd.ageGroup = '19_22';
+    if (yd.studentType === undefined) yd.studentType = 'daytime';
+    if (yd.work20h === undefined) yd.work20h = false;
+    if (yd.parentInsurance === undefined) yd.parentInsurance = 'shakai';
+    if (yd.useScholarship === undefined) yd.useScholarship = false;
     if (yd.siLimit === undefined) yd.siLimit = 1500000;
     if (yd.siIncludeTransport === undefined) yd.siIncludeTransport = true;
     if (yd.siMonthlyCheck === undefined) yd.siMonthlyCheck = false;
@@ -1463,9 +861,9 @@
     updateUI();
   }
 
-  function jumpToRules() {
+  function jumpToProfile() {
     switchTab('jobs', document.getElementById('nav-jobs'));
-    document.getElementById('rulesCard').scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('profileCard').scrollIntoView({ behavior: 'smooth' });
   }
 
   function jumpToPatterns() {
@@ -1486,14 +884,42 @@
     clearIcsPreview();
   }
 
+  // ==================== プロフィール変更時の自動ルール反映 ====================
+  function updateProfile() {
+    const yd = getYearData();
+    yd.ageGroup = document.getElementById('profAgeSelect').value;
+    yd.studentType = document.getElementById('profStudentSelect').value;
+    yd.work20h = document.getElementById('profWork20hSelect').value === 'true';
+    yd.parentInsurance = document.getElementById('profParentInsSelect').value;
+    yd.parentTaxRate = Number(document.getElementById('parentTaxRateSelect').value) || 0.30;
+    yd.parentMonthlyAllowance = Math.max(0, Number(document.getElementById('parentAllowanceInput').value) || 0);
+    yd.useScholarship = document.getElementById('profScholarshipCheck').checked;
+
+    // 年齢区分に応じた2026年基準の上限値を自動セット
+    if (yd.ageGroup === '19_22') {
+      yd.siLimit = 1500000;
+      yd.siMonthlyLimit = 125000;
+      yd.taxLimit = 1590000; // 136万までは扶養控除63万、159万までは特定親族特別控除で63万満額維持
+    } else {
+      yd.siLimit = 1300000;
+      yd.siMonthlyLimit = 108333;
+      yd.taxLimit = 1360000; // 16〜18歳・23歳以上は136万超で控除38万が一括消滅
+    }
+
+    // 親が国保なら逆算ゲージの初期値を税金モードに切替
+    if (yd.parentInsurance === 'kokuho' && yd.gaugeMode === 'si') {
+      yd.gaugeMode = 'tax';
+    }
+
+    saveData();
+  }
+
   function getSelectedJobFromPreset() {
     const val = document.getElementById('jobSelect').value;
     if (val.startsWith('pat:')) {
       const patId = Number(val.slice(4));
       const pat = appData.patterns.find(p => p.id === patId);
-      if (pat) {
-        return appData.jobs.find(j => j.id === pat.jobId) || appData.jobs[0];
-      }
+      if (pat) return appData.jobs.find(j => j.id === pat.jobId) || appData.jobs[0];
     } else if (val.startsWith('job:')) {
       const jobId = Number(val.slice(4));
       return appData.jobs.find(j => j.id === jobId) || appData.jobs[0];
@@ -1522,14 +948,7 @@
 
     if (!name || hours <= 0) return alert('パターン名と勤務時間を正しく入力してください');
 
-    appData.patterns.push({
-      id: Date.now(),
-      name,
-      jobId,
-      hours,
-      isNight
-    });
-
+    appData.patterns.push({ id: Date.now(), name, jobId, hours, isNight });
     document.getElementById('newPatName').value = '';
     document.getElementById('newPatHours').value = '';
     document.getElementById('newPatNight').checked = false;
@@ -1548,9 +967,7 @@
     for (let t = startDate.getTime(); t < endDate.getTime(); t += stepMs) {
       const dt = new Date(t);
       const h = dt.getHours();
-      if (h >= 22 || h < 5) {
-        nightMinutes += 15;
-      }
+      if (h >= 22 || h < 5) nightMinutes += 15;
     }
     return nightMinutes / 60;
   }
@@ -1605,9 +1022,7 @@
 
         const startObj = new Date(yyyy, mm - 1, dd, sh, sm, 0);
         let endObj = new Date(yyyy, mm - 1, dd, eh, em, 0);
-        if (endObj <= startObj) {
-          endObj = new Date(endObj.getTime() + 24 * 3600 * 1000);
-        }
+        if (endObj <= startObj) endObj = new Date(endObj.getTime() + 24 * 3600 * 1000);
 
         let rawHours = (endObj.getTime() - startObj.getTime()) / (3600 * 1000);
         nightHours = calcNightHoursBetween(startObj, endObj);
@@ -1629,9 +1044,7 @@
       if (totalHours <= 0) continue;
 
       if (skipDuplicates && appData.years[yearStr]) {
-        const exists = appData.years[yearStr].shifts.some(
-          s => s.date === dateStr && s.jobName === job.name
-        );
+        const exists = appData.years[yearStr].shifts.some(s => s.date === dateStr && s.jobName === job.name);
         if (exists) continue;
       }
 
@@ -1639,14 +1052,8 @@
       const amount = Math.round((normalHours * job.wage) + (nightHours * job.wage * 1.25));
 
       extracted.push({
-        date: dateStr,
-        yearStr,
-        title: labelText,
-        jobName: job.name,
-        hours: totalHours,
-        isNight: nightHours > 0,
-        amount,
-        transportAmount: job.transport || 0
+        date: dateStr, yearStr, title: labelText, jobName: job.name,
+        hours: totalHours, isNight: nightHours > 0, amount, transportAmount: job.transport || 0
       });
     }
 
@@ -1678,9 +1085,7 @@
       const lines = unfolded.split(/\r\n|\n|\r/);
 
       const kwRaw = document.getElementById('icsKeywords').value.trim();
-      const keywords = kwRaw
-        ? kwRaw.split(/[,、\s]+/).map(k => k.trim().toLowerCase()).filter(Boolean)
-        : [];
+      const keywords = kwRaw ? kwRaw.split(/[,、\s]+/).map(k => k.trim().toLowerCase()).filter(Boolean) : [];
 
       const jobId = Number(document.getElementById('icsJobSelect').value);
       const job = appData.jobs.find(j => j.id === jobId) || appData.jobs[0];
@@ -1693,20 +1098,13 @@
       let cur = {};
 
       for (const line of lines) {
-        if (line === 'BEGIN:VEVENT') {
-          inEvent = true;
-          cur = {};
-        } else if (line === 'END:VEVENT') {
-          inEvent = false;
-          if (cur.dtstart && cur.dtend) {
-            events.push(cur);
-          }
-        } else if (inEvent) {
+        if (line === 'BEGIN:VEVENT') { inEvent = true; cur = {}; }
+        else if (line === 'END:VEVENT') { inEvent = false; if (cur.dtstart && cur.dtend) events.push(cur); }
+        else if (inEvent) {
           const colonIdx = line.indexOf(':');
           if (colonIdx > 0) {
-            const keyPart = line.slice(0, colonIdx);
+            const baseKey = line.slice(0, colonIdx).split(';')[0];
             const valPart = line.slice(colonIdx + 1);
-            const baseKey = keyPart.split(';')[0];
             if (baseKey === 'SUMMARY') cur.summary = valPart.replace(/\\,/g, ',').replace(/\\n/g, ' ');
             if (baseKey === 'DTSTART') cur.dtstart = valPart;
             if (baseKey === 'DTEND') cur.dtend = valPart;
@@ -1717,10 +1115,7 @@
       const extracted = [];
       for (const ev of events) {
         const title = (ev.summary || '(タイトルなし)').trim();
-        if (keywords.length > 0) {
-          const matched = keywords.some(kw => title.toLowerCase().includes(kw));
-          if (!matched) continue;
-        }
+        if (keywords.length > 0 && !keywords.some(kw => title.toLowerCase().includes(kw))) continue;
 
         const startObj = parseIcsDateTime(ev.dtstart);
         const endObj = parseIcsDateTime(ev.dtend);
@@ -1735,9 +1130,7 @@
         if (yearFilter !== 'all' && yearStr !== yearFilter) continue;
 
         if (skipDuplicates && appData.years[yearStr]) {
-          const exists = appData.years[yearStr].shifts.some(
-            s => s.date === dateStr && s.jobName === job.name
-          );
+          const exists = appData.years[yearStr].shifts.some(s => s.date === dateStr && s.jobName === job.name);
           if (exists) continue;
         }
 
@@ -1755,14 +1148,8 @@
         const amount = Math.round((normalHours * job.wage) + (nightHours * job.wage * 1.25));
 
         extracted.push({
-          date: dateStr,
-          yearStr,
-          title,
-          jobName: job.name,
-          hours: totalHours,
-          isNight: nightHours > 0,
-          amount,
-          transportAmount: job.transport || 0
+          date: dateStr, yearStr, title, jobName: job.name,
+          hours: totalHours, isNight: nightHours > 0, amount, transportAmount: job.transport || 0
         });
       }
 
@@ -1813,13 +1200,8 @@
     pendingIcsShifts.forEach((item, idx) => {
       const yd = getYearData(item.yearStr);
       yd.shifts.push({
-        id: baseId + idx,
-        date: item.date,
-        jobName: item.jobName,
-        hours: item.hours,
-        isNight: item.isNight,
-        amount: item.amount,
-        transportAmount: item.transportAmount
+        id: baseId + idx, date: item.date, jobName: item.jobName,
+        hours: item.hours, isNight: item.isNight, amount: item.amount, transportAmount: item.transportAmount
       });
     });
 
@@ -1842,18 +1224,11 @@
   function exportICS() {
     const year = appData.selectedYear;
     const yd = getYearData();
-    if (yd.shifts.length === 0) {
-      return alert('書き出すシフトがまだ登録されていません');
-    }
+    if (yd.shifts.length === 0) return alert('書き出すシフトがまだ登録されていません');
 
-    const lines = [
-      'BEGIN:VCALENDAR',
-      'VERSION:2.0',
-      'PRODID:-//Kabenavi//Shift Calendar//JP',
-      'CALSCALE:GREGORIAN'
-    ];
-
+    const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Kabenavi//Shift Calendar//JP', 'CALSCALE:GREGORIAN'];
     const sorted = [...yd.shifts].sort((a, b) => a.date.localeCompare(b.date));
+
     sorted.forEach(s => {
       const dCompact = s.date.replace(/-/g, '');
       const startHour = s.isNight ? 17 : 10;
@@ -1869,24 +1244,19 @@
         endDateCompact = `${nextD.getFullYear()}${String(nextD.getMonth() + 1).padStart(2, '0')}${String(nextD.getDate()).padStart(2, '0')}`;
       }
 
-      const dtStart = `${dCompact}T${String(startHour).padStart(2, '0')}0000`;
-      const dtEnd = `${endDateCompact}T${String(endH).padStart(2, '0')}${String(endM).padStart(2, '0')}00`;
-
       lines.push('BEGIN:VEVENT');
       lines.push(`UID:kabenavi-${s.id}@promisurikuriku-svg.github.io`);
       lines.push(`DTSTAMP:${dCompact}T000000Z`);
-      lines.push(`DTSTART;TZID=Asia/Tokyo:${dtStart}`);
-      lines.push(`DTEND;TZID=Asia/Tokyo:${dtEnd}`);
+      lines.push(`DTSTART;TZID=Asia/Tokyo:${dCompact}T${String(startHour).padStart(2, '0')}0000`);
+      lines.push(`DTEND;TZID=Asia/Tokyo:${endDateCompact}T${String(endH).padStart(2, '0')}${String(endM).padStart(2, '0')}00`);
       lines.push(`SUMMARY:バイト（${s.jobName}）`);
       lines.push(`DESCRIPTION:勤務時間: ${s.hours}h / 見込給与: ¥${s.amount.toLocaleString()}`);
       lines.push('END:VEVENT');
     });
 
     lines.push('END:VCALENDAR');
-    const icsContent = lines.join('\r\n');
-    const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8;' });
+    const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
-
     const a = document.createElement('a');
     a.href = url;
     a.download = `kabenavi_${year}_shifts.ics`;
@@ -1907,13 +1277,9 @@
 
   function changeCalMonth(delta) {
     calMonth += delta;
-    if (calMonth > 12) {
-      calMonth = 1;
-      calYear += 1;
-    } else if (calMonth < 1) {
-      calMonth = 12;
-      calYear -= 1;
-    }
+    if (calMonth > 12) { calMonth = 1; calYear += 1; }
+    else if (calMonth < 1) { calMonth = 12; calYear -= 1; }
+
     const yearStr = String(calYear);
     if (appData.years[yearStr] || yearStr === '2026' || yearStr === '2027') {
       appData.selectedYear = yearStr;
@@ -1943,14 +1309,10 @@
 
     const monthShifts = yd.shifts.filter(s => s.date.startsWith(monthPrefix));
     const dailyMap = {};
-    let mTotalHours = 0;
-    let mTotalWage = 0;
-    let mTotalTransport = 0;
+    let mTotalHours = 0, mTotalWage = 0, mTotalTransport = 0;
 
     monthShifts.forEach(s => {
-      if (!dailyMap[s.date]) {
-        dailyMap[s.date] = { wage: 0, hours: 0, count: 0, shifts: [] };
-      }
+      if (!dailyMap[s.date]) dailyMap[s.date] = { wage: 0, hours: 0, count: 0, shifts: [] };
       dailyMap[s.date].wage += s.amount;
       dailyMap[s.date].hours += s.hours;
       dailyMap[s.date].count += 1;
@@ -1970,9 +1332,7 @@
     const daysInMonth = new Date(calYear, calMonth, 0).getDate();
 
     let cellsHtml = '';
-    for (let i = 0; i < firstDayOfWeek; i++) {
-      cellsHtml += `<div class="cal-cell empty"></div>`;
-    }
+    for (let i = 0; i < firstDayOfWeek; i++) cellsHtml += `<div class="cal-cell empty"></div>`;
 
     for (let d = 1; d <= daysInMonth; d++) {
       const dateStr = `${monthPrefix}-${String(d).padStart(2, '0')}`;
@@ -2077,8 +1437,6 @@
     yd.siMonthlyCheck = document.getElementById('siMonthlyCheck').checked;
     const mLimit = Number(document.getElementById('siMonthlyLimitInput').value);
     if (mLimit > 0) yd.siMonthlyLimit = mLimit;
-    yd.parentTaxRate = Number(document.getElementById('parentTaxRateSelect').value) || 0.30;
-    yd.parentMonthlyAllowance = Math.max(0, Number(document.getElementById('parentAllowanceInput').value) || 0);
     saveData();
   }
 
@@ -2126,13 +1484,8 @@
 
     const yd = getYearData(shiftYear);
     yd.shifts.push({
-      id: Date.now(),
-      date,
-      jobName: job.name,
-      hours,
-      isNight,
-      amount,
-      transportAmount
+      id: Date.now(), date, jobName: job.name,
+      hours, isNight, amount, transportAmount
     });
 
     yd.shifts.sort((a, b) => b.date.localeCompare(a.date));
@@ -2145,7 +1498,6 @@
 
     appData.selectedYear = shiftYear;
     document.getElementById('yearSelect').value = shiftYear;
-
     calYear = Number(shiftYear);
     calMonth = Number(date.slice(5, 7));
     selectedCalDate = date;
@@ -2173,6 +1525,7 @@
     }
   }
 
+  // ==================== 属性・家族条件をすべて反映したコア計算エンジン ====================
   function evaluateStatus(yd) {
     const shiftsWage = yd.shifts.reduce((sum, s) => sum + s.amount, 0);
     const shiftsTransport = yd.shifts.reduce((sum, s) => sum + (s.transportAmount || 0), 0);
@@ -2200,79 +1553,95 @@
       });
     }
 
+    const isParentKokuho = yd.parentInsurance === 'kokuho';
+    const isWorkplaceSiForced = (yd.studentType !== 'daytime') && yd.work20h;
+
     const siRemaining = Math.max(0, yd.siLimit - totalSiIncome);
-    const isSiOverAnnual = totalSiIncome >= yd.siLimit;
-    const isSiOverMonthly = overMonths.length > 0;
+    const isSiOverAnnual = !isParentKokuho && (totalSiIncome >= yd.siLimit);
+    const isSiOverMonthly = !isParentKokuho && (overMonths.length > 0);
+    const isSiLost = isWorkplaceSiForced || isSiOverAnnual || isSiOverMonthly;
 
     const taxRemaining = Math.max(0, yd.taxLimit - totalTaxIncome);
     const isTaxOver = totalTaxIncome > yd.taxLimit;
 
+    // 1. 本人の社会保険・税金負担
     let selfSocialInsurance = 0;
-    if (isSiOverAnnual || isSiOverMonthly) {
-      selfSocialInsurance = Math.round(Math.max(230000, totalTaxIncome * 0.145));
+    if (isWorkplaceSiForced) {
+      // 勤務先社保（労使折半 約14.5%）
+      selfSocialInsurance = Math.round(totalTaxIncome * 0.145);
+    } else if (isSiOverAnnual || isSiOverMonthly) {
+      // 親の扶養外れによる国民年金（約21.5万）＋国民健康保険
+      selfSocialInsurance = Math.round(Math.max(245000, totalTaxIncome * 0.15));
     }
-    const selfResidentTax = totalTaxIncome > 1190000 ? Math.round((totalTaxIncome - 1190000) * 0.10 + 5000) : 0;
-    const selfIncomeTax = totalTaxIncome > 1780000 ? Math.round((totalTaxIncome - 1780000) * 0.05105) : 0;
+
+    // 勤労学生控除（学生なら給与163万以下で住民税所得割の非課税ライン拡大）
+    const isStudent = yd.studentType !== 'non_student';
+    const residentTaxThreshold = (isStudent && totalTaxIncome <= 1630000) ? 1340000 : 1190000;
+    const selfResidentTax = totalTaxIncome > residentTaxThreshold
+      ? Math.round((totalTaxIncome - residentTaxThreshold) * 0.10 + 5000)
+      : 0;
+    const selfIncomeTax = totalTaxIncome > 1780000
+      ? Math.round((totalTaxIncome - 1780000) * 0.05105)
+      : 0;
     const selfTotalBurden = selfSocialInsurance + selfResidentTax + selfIncomeTax;
 
+    // 2. 親の増税・家族手当喪失（年齢区分別：19〜22歳 vs 16〜18歳・23歳以上）
     let lostDeduction = 0;
-    if (totalTaxIncome > 1590000) {
-      const reductionRatio = Math.min(1, (totalTaxIncome - 1590000) / (1970000 - 1590000));
-      lostDeduction = Math.round(630000 * reductionRatio);
+    const isCollegeAge = yd.ageGroup === '19_22';
+    if (isCollegeAge) {
+      // 19〜22歳：159万まで63万満額、159万超〜197万まで段階減額、197万超で0円
+      if (totalTaxIncome > 1590000) {
+        const reductionRatio = Math.min(1, (totalTaxIncome - 1590000) / (1970000 - 1590000));
+        lostDeduction = Math.round(630000 * reductionRatio);
+      }
+    } else {
+      // 16〜18歳・23歳以上：136万まで38万満額、136万超で一括0円（段階減額なし）
+      if (totalTaxIncome > 1360000) {
+        lostDeduction = 380000;
+      }
     }
     const parentTaxIncrease = Math.round(lostDeduction * yd.parentTaxRate);
-    const isAnyDependentLost = isSiOverAnnual || isSiOverMonthly || (totalTaxIncome > 1970000);
+
+    // 親の会社の家族手当喪失（社保扶養外れ、または税法上の扶養外れで喪失）
+    const taxFullOutLine = isCollegeAge ? 1970000 : 1360000;
+    const isAnyDependentLost = isSiLost || (totalTaxIncome > taxFullOutLine);
     const parentAllowanceLoss = isAnyDependentLost ? (yd.parentMonthlyAllowance * 12) : 0;
     const parentTotalBurden = parentTaxIncrease + parentAllowanceLoss;
 
     const totalHouseholdBurden = selfTotalBurden + parentTotalBurden;
     const householdNetGain = totalTaxIncome - totalHouseholdBurden;
 
-    const safeWallBase = Math.min(yd.siLimit - 1, yd.taxLimit);
-    const baseResidentTax = safeWallBase > 1190000 ? Math.round((safeWallBase - 1190000) * 0.10 + 5000) : 0;
+    // 壁ギリギリで抑えた場合の最大世帯手取り
+    const safeWallBase = isParentKokuho
+      ? yd.taxLimit
+      : Math.min(yd.siLimit - 1, yd.taxLimit);
+    const baseResidentTax = safeWallBase > residentTaxThreshold
+      ? Math.round((safeWallBase - residentTaxThreshold) * 0.10 + 5000)
+      : 0;
     const maxSafeHouseholdNet = safeWallBase - baseResidentTax;
 
-    const isWorkingLossZone = (isSiOverAnnual || isSiOverMonthly || isTaxOver) && (householdNetGain < maxSafeHouseholdNet);
+    const isWorkingLossZone = (isSiLost || isTaxOver) && (householdNetGain < maxSafeHouseholdNet);
     const netLossVsWall = isWorkingLossZone ? (maxSafeHouseholdNet - householdNetGain) : 0;
 
+    // 働き損を取り返す損益分岐年収
     const recoveryTargetIncome = isWorkingLossZone
-      ? Math.round((maxSafeHouseholdNet + parentTotalBurden - 119000) / 0.755)
+      ? Math.round((maxSafeHouseholdNet + parentTotalBurden - (residentTaxThreshold * 0.10) - 85000) / 0.75)
       : 0;
 
     return {
-      shiftsWage,
-      shiftsTransport,
-      totalTaxIncome,
-      totalSiIncome,
-      siRemaining,
-      isSiOverAnnual,
-      isSiOverMonthly,
-      overMonths,
-      taxRemaining,
-      isTaxOver,
-      monthlySi,
-      monthlyTax,
-      monthlyHours,
-      selfSocialInsurance,
-      selfResidentTax,
-      selfIncomeTax,
-      selfTotalBurden,
-      parentTaxIncrease,
-      parentAllowanceLoss,
-      parentTotalBurden,
-      totalHouseholdBurden,
-      householdNetGain,
-      isWorkingLossZone,
-      netLossVsWall,
-      recoveryTargetIncome
+      shiftsWage, shiftsTransport, totalTaxIncome, totalSiIncome,
+      siRemaining, isParentKokuho, isWorkplaceSiForced, isSiOverAnnual, isSiOverMonthly, isSiLost, overMonths,
+      taxRemaining, isTaxOver, isCollegeAge, isStudent, residentTaxThreshold,
+      monthlySi, monthlyTax, monthlyHours,
+      selfSocialInsurance, selfResidentTax, selfIncomeTax, selfTotalBurden,
+      parentTaxIncrease, parentAllowanceLoss, parentTotalBurden,
+      totalHouseholdBurden, householdNetGain, isWorkingLossZone, netLossVsWall, recoveryTargetIncome
     };
   }
 
   function escapeCSV(val) {
     const str = String(val ?? '');
-    if (str.includes(',') || str.includes('"') || str.includes('\n')) {
-      return `"${str.replace(/"/g, '""')}"`;
-    }
+    if (str.includes(',') || str.includes('"') || str.includes('\n')) return `"${str.replace(/"/g, '""')}"`;
     return str;
   }
 
@@ -2281,13 +1650,15 @@
     const yd = getYearData();
     const st = evaluateStatus(yd);
 
-    const siJudgeText = st.isSiOverAnnual ? '扶養外（年収上限超過）'
+    const siJudgeText = st.isWorkplaceSiForced ? '勤務先社保に加入（非昼間部・週20h以上）'
+      : st.isParentKokuho ? '親が国保のため扶養壁なし'
+      : st.isSiOverAnnual ? '扶養外（年収上限超過）'
       : st.isSiOverMonthly ? `要注意（月額上限超過: ${st.overMonths.join('・')}）`
       : '扶養内';
 
     const taxJudgeText = !st.isTaxOver ? '扶養内（親の控除満額）'
-      : st.totalTaxIncome <= 1970000 ? '段階減額ゾーン（特定親族特別控除）'
-      : '扶養外';
+      : (st.isCollegeAge && st.totalTaxIncome <= 1970000) ? '段階減額ゾーン（特定親族特別控除）'
+      : '扶養外（親の控除なし）';
 
     const rows = [];
     rows.push(['【年間収入・W扶養＆損得サマリー】']);
@@ -2317,7 +1688,6 @@
     const csvContent = '\uFEFF' + rows.map(r => r.map(escapeCSV).join(',')).join('\r\n');
     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
-
     const a = document.createElement('a');
     a.href = url;
     a.download = `kabenavi_${year}_report.csv`;
@@ -2335,13 +1705,37 @@
     document.getElementById('exportYearLabel').textContent = appData.selectedYear;
     document.getElementById('exportIcsYearLabel').textContent = appData.selectedYear;
 
+    // 適用プロフィールタグの表示
+    const ageLabel = yd.ageGroup === '19_22' ? '19〜22歳' : yd.ageGroup === '16_18' ? '16〜18歳' : '23歳以上';
+    const stuLabel = yd.studentType === 'daytime' ? '昼間学生' : yd.studentType === 'night_corresp' ? '夜間・通信・休学' : '非学生';
+    const insLabel = yd.parentInsurance === 'shakai' ? '親:健保/共済' : '親:国民健康保険';
+    const ratePct = Math.round(yd.parentTaxRate * 100);
+    document.getElementById('activeProfileStrip').innerHTML = `
+      <span class="prof-tag">${ageLabel}</span>
+      <span class="prof-tag">${stuLabel}</span>
+      <span class="prof-tag">${yd.work20h ? '週20h以上' : '週20h未満'}</span>
+      <span class="prof-tag">${insLabel}</span>
+      <span class="prof-tag">親税率 ${ratePct}%</span>
+      ${yd.parentMonthlyAllowance > 0 ? `<span class="prof-tag">家族手当 ¥${yd.parentMonthlyAllowance.toLocaleString()}/月</span>` : ''}
+      ${yd.useScholarship ? `<span class="prof-tag">奨学金・減免対象</span>` : ''}
+    `;
+
+    // 社会保険ステータス
     const siBox = document.getElementById('siStatusBox');
     const siBadge = document.getElementById('siStatusBadge');
     const siDetail = document.getElementById('siStatusDetail');
     const trLabel = yd.siIncludeTransport ? '交通費込' : '交通費除';
 
     siBox.className = 'status-box';
-    if (st.isSiOverAnnual) {
+    if (st.isWorkplaceSiForced) {
+      siBox.classList.add('ng');
+      siBadge.textContent = '勤務先社保加入';
+      siDetail.innerHTML = `昼間学生以外・週20h以上<br>(106万賃金要件撤廃対象)`;
+    } else if (st.isParentKokuho) {
+      siBox.classList.add('ok');
+      siBadge.textContent = '扶養壁なし(国保)';
+      siDetail.innerHTML = `親が国民健康保険のため<br>150万/130万の壁は対象外`;
+    } else if (st.isSiOverAnnual) {
       siBox.classList.add('ng');
       siBadge.textContent = '扶養オーバー';
       siDetail.innerHTML = `+¥${(st.totalSiIncome - yd.siLimit + 1).toLocaleString()} 超過<br>(上限 ¥${yd.siLimit.toLocaleString()})`;
@@ -2359,6 +1753,7 @@
       siDetail.innerHTML = `あと ¥${st.siRemaining.toLocaleString()}<br>(${trLabel}で判定)`;
     }
 
+    // 税金ステータス
     const taxBox = document.getElementById('taxStatusBox');
     const taxBadge = document.getElementById('taxStatusBadge');
     const taxDetail = document.getElementById('taxStatusDetail');
@@ -2373,23 +1768,24 @@
         taxBadge.textContent = '控除満額内';
       }
       taxDetail.innerHTML = `あと ¥${st.taxRemaining.toLocaleString()}<br>(給与のみ・交通費除)`;
-    } else if (st.totalTaxIncome <= 1970000) {
+    } else if (st.isCollegeAge && st.totalTaxIncome <= 1970000) {
       taxBox.classList.add('warn');
       taxBadge.textContent = '控除段階減額';
       taxDetail.innerHTML = `159万超〜197万ゾーン<br>(親の税金が少しずつ増加)`;
     } else {
       taxBox.classList.add('ng');
       taxBadge.textContent = '税金の扶養外';
-      taxDetail.innerHTML = `197万円を超過<br>(親の扶養控除なし)`;
+      taxDetail.innerHTML = `${st.isCollegeAge ? '197万円' : '136万円'}を超過<br>(親の扶養控除なし)`;
     }
 
     document.getElementById('selfIncomeTaxStatus').textContent = st.totalTaxIncome <= 1780000
       ? '本人の所得税(178万)：非課税'
       : '本人の所得税(178万)：課税対象';
-    document.getElementById('selfResidentTaxStatus').textContent = st.totalTaxIncome <= 1190000
-      ? '住民税(119万目安)：非課税'
-      : '住民税(119万目安)：課税目安超';
+    document.getElementById('selfResidentTaxStatus').textContent = st.totalTaxIncome <= st.residentTaxThreshold
+      ? `住民税(${Math.round(st.residentTaxThreshold / 10000)}万目安${st.isStudent ? '・勤労学生' : ''})：非課税`
+      : `住民税(${Math.round(st.residentTaxThreshold / 10000)}万目安)：課税超`;
 
+    // プルダウン更新
     const select = document.getElementById('jobSelect');
     const prevVal = select.value;
     let presetHtml = '';
@@ -2410,11 +1806,8 @@
     presetHtml += `</optgroup>`;
 
     select.innerHTML = presetHtml;
-    if ([...select.options].some(opt => opt.value === prevVal)) {
-      select.value = prevVal;
-    } else {
-      select.value = `job:${appData.jobs[0].id}`;
-    }
+    if ([...select.options].some(opt => opt.value === prevVal)) select.value = prevVal;
+    else select.value = `job:${appData.jobs[0].id}`;
 
     const plainJobHtml = appData.jobs.map(j => `<option value="${j.id}">${j.name} (¥${j.wage})</option>`).join('');
     const icsSelect = document.getElementById('icsJobSelect');
@@ -2430,6 +1823,7 @@
     const activeJob = getSelectedJobFromPreset();
     document.getElementById('jobTransportPreview').textContent = `¥${(activeJob.transport || 0).toLocaleString()}`;
 
+    // 損得試算
     const lossBox = document.getElementById('lossSummaryBox');
     const selfBurdenEl = document.getElementById('selfBurdenText');
     const parentBurdenEl = document.getElementById('parentBurdenText');
@@ -2475,16 +1869,21 @@
     }
 
     adviceBox.className = 'advice-box';
-    const siRatio = st.totalSiIncome / yd.siLimit;
+    const siRatio = st.isParentKokuho ? 0 : (st.totalSiIncome / yd.siLimit);
     const taxRatio = st.totalTaxIncome / yd.taxLimit;
 
-    if (st.isWorkingLossZone) {
+    if (st.isWorkplaceSiForced) {
+      adviceBox.classList.add('alert');
+      adviceTitle.textContent = '昼間学生以外×週20時間以上の社会保険加入';
+      adviceBody.innerHTML = `2026年10月の賃金要件（106万円）撤廃により、昼間部の学生以外は<strong>年収に関わらず週20時間以上の勤務で勤務先の社会保険に加入</strong>となります。扶養内で働く場合は週20時間未満に契約変更するか、しっかり稼いで保険料分を回収する働き方を選びましょう。`;
+    } else if (st.isWorkingLossZone) {
       adviceBox.classList.add('alert');
       adviceTitle.textContent = '働き損ゾーン脱出の目安';
+      const safeLimitText = st.isParentKokuho ? `¥${yd.taxLimit.toLocaleString()}` : `¥${Math.min(yd.siLimit - 1, yd.taxLimit).toLocaleString()}`;
       adviceBody.innerHTML = `現在、扶養の壁を超えたことで保険料・税金の負担が収入増を上回っています。<br>
-      <strong>① 予定シフトの場合：</strong> まだ確定していないシフトなら、合計を <strong>¥${(yd.siLimit - 1).toLocaleString()}以下</strong> に削るのが最も手取りが多くなります。<br>
-      <strong>② すでに確定している場合：</strong> 中途半端にセーブせず、損益分岐点（<strong>年収¥${st.recoveryTargetIncome.toLocaleString()}</strong>）まで一気に稼ぎ切る方が世帯全体で得をします。`;
-    } else if (st.isSiOverAnnual || st.isSiOverMonthly || st.isTaxOver) {
+      <strong>① 予定シフトの場合：</strong> まだ確定していないシフトなら、合計を <strong>${safeLimitText}以下</strong> に抑えるのが最も手取りが多くなります。<br>
+      <strong>② すでに確定している場合：</strong> 中途半端にセーブせず、損益分岐点（<strong>年収¥${st.recoveryTargetIncome.toLocaleString()}</strong>）まで稼ぎ切る方が世帯全体で得をします。`;
+    } else if (st.isSiLost || st.isTaxOver) {
       adviceTitle.textContent = '扶養外でも手取りプラス達成';
       adviceBody.innerHTML = `扶養の壁を超えていますが、それ以上にしっかり稼げているため<strong>「働き損ゾーン」を突破して世帯の手取りはプラス</strong>になっています。`;
     } else if (siRatio >= 0.85 || taxRatio >= 0.85) {
@@ -2496,47 +1895,68 @@
       adviceBody.innerHTML = `現在は社会保険・税金ともに扶養内で安全なペースです。この調子で記録を続けましょう。`;
     }
 
+    // 奨学金・多子世帯減免アラート
+    const schAlert = document.getElementById('scholarshipAlertBox');
+    if (yd.useScholarship && st.totalTaxIncome > 1360000) {
+      schAlert.style.display = 'block';
+      schAlert.innerHTML = `<strong>【奨学金・授業料減免の注意】</strong> 年収が136万円（税法上の扶養控除基準）を超えているため、多子世帯の授業料減免や給付型奨学金の「扶養人数カウント」から外れる可能性があります。必ず在学中の学校の奨学金窓口へ基準を確認してください。`;
+    } else {
+      schAlert.style.display = 'none';
+    }
+
+    // ヒーローカード更新
     document.getElementById('modeSiBtn').classList.toggle('active', yd.gaugeMode === 'si');
     document.getElementById('modeTaxBtn').classList.toggle('active', yd.gaugeMode === 'tax');
 
     const isSiMode = yd.gaugeMode === 'si';
-    const currentVal = isSiMode ? st.totalSiIncome : st.totalTaxIncome;
-    const limitVal = isSiMode ? yd.siLimit : yd.taxLimit;
-    const remMoney = Math.max(0, limitVal - currentVal);
-    const remHours = remMoney / activeJob.wage;
-    const ratio = Math.min(100, (currentVal / limitVal) * 100);
-
     const bar = document.getElementById('progressBar');
     const hoursEl = document.getElementById('remainingHours');
     const moneyEl = document.getElementById('remainingMoney');
 
     document.getElementById('baseJobBadge').textContent = `基準：${activeJob.name}（時給 ¥${activeJob.wage.toLocaleString()}）`;
-    document.getElementById('totalEarnedText').textContent = `${isSiMode ? '社保対象' : '税金対象'}：¥${currentVal.toLocaleString()}`;
-    document.getElementById('targetText').textContent = `上限：¥${limitVal.toLocaleString()}`;
-    bar.style.width = ratio + '%';
 
-    if ((isSiMode && currentVal >= limitVal) || (!isSiMode && currentVal > limitVal)) {
-      bar.style.background = '#F87171';
-      hoursEl.style.color = '#FCA5A5';
-      hoursEl.textContent = '上限オーバー';
-      moneyEl.textContent = `上限を ¥${(currentVal - limitVal).toLocaleString()} 超えています`;
-    } else {
-      const barColor = ratio >= 85 ? '#FBBF24' : '#34D399';
-      bar.style.background = barColor;
+    if (isSiMode && st.isParentKokuho) {
+      bar.style.width = '0%';
+      bar.style.background = '#34D399';
       hoursEl.style.color = '#FFFFFF';
-      hoursEl.textContent = `約 ${remHours.toFixed(1)} 時間`;
-      moneyEl.textContent = `残り枠：¥${remMoney.toLocaleString()}`;
+      hoursEl.textContent = '社保の壁なし';
+      moneyEl.textContent = '親が国民健康保険のため150万/130万制限なし';
+      document.getElementById('totalEarnedText').textContent = `社保対象収入：¥${st.totalSiIncome.toLocaleString()}`;
+      document.getElementById('targetText').textContent = '上限：なし（税金壁を参照）';
+    } else {
+      const currentVal = isSiMode ? st.totalSiIncome : st.totalTaxIncome;
+      const limitVal = isSiMode ? yd.siLimit : yd.taxLimit;
+      const remMoney = Math.max(0, limitVal - currentVal);
+      const remHours = remMoney / activeJob.wage;
+      const ratio = Math.min(100, (currentVal / limitVal) * 100);
+
+      document.getElementById('totalEarnedText').textContent = `${isSiMode ? '社保対象' : '税金対象'}：¥${currentVal.toLocaleString()}`;
+      document.getElementById('targetText').textContent = `上限：¥${limitVal.toLocaleString()}`;
+      bar.style.width = ratio + '%';
+
+      if ((isSiMode && currentVal >= limitVal) || (!isSiMode && currentVal > limitVal)) {
+        bar.style.background = '#F87171';
+        hoursEl.style.color = '#FCA5A5';
+        hoursEl.textContent = '上限オーバー';
+        moneyEl.textContent = `上限を ¥${(currentVal - limitVal).toLocaleString()} 超えています`;
+      } else {
+        const barColor = ratio >= 85 ? '#FBBF24' : '#34D399';
+        bar.style.background = barColor;
+        hoursEl.style.color = '#FFFFFF';
+        hoursEl.textContent = `約 ${remHours.toFixed(1)} 時間`;
+        moneyEl.textContent = `残り枠：¥${remMoney.toLocaleString()}`;
+      }
     }
 
     const chartData = isSiMode ? st.monthlySi : st.monthlyTax;
     const maxMonth = Math.max(...chartData, yd.siMonthlyCheck ? yd.siMonthlyLimit : 10000);
-    document.getElementById('monthlyCapHint').textContent = (isSiMode && yd.siMonthlyCheck)
+    document.getElementById('monthlyCapHint').textContent = (isSiMode && !st.isParentKokuho && yd.siMonthlyCheck)
       ? `※赤バーは月収上限(¥${yd.siMonthlyLimit.toLocaleString()})超え`
       : '';
 
     document.getElementById('monthChart').innerHTML = chartData.map((val, idx) => {
       const heightPct = Math.round((val / maxMonth) * 100);
-      const isOverMonth = isSiMode && yd.siMonthlyCheck && val >= yd.siMonthlyLimit;
+      const isOverMonth = isSiMode && !st.isParentKokuho && yd.siMonthlyCheck && val >= yd.siMonthlyLimit;
       return `
         <div class="chart-col">
           <div class="chart-bar ${isOverMonth ? 'over-month' : ''}" style="height: ${Math.max(4, heightPct)}%;" title="${idx + 1}月: ¥${val.toLocaleString()}"></div>
@@ -2564,6 +1984,15 @@
         </div>
       `).join('');
 
+    // プロフィールUI同期
+    document.getElementById('profAgeSelect').value = yd.ageGroup;
+    document.getElementById('profStudentSelect').value = yd.studentType;
+    document.getElementById('profWork20hSelect').value = String(yd.work20h);
+    document.getElementById('profParentInsSelect').value = yd.parentInsurance;
+    document.getElementById('parentTaxRateSelect').value = String(yd.parentTaxRate);
+    document.getElementById('parentAllowanceInput').value = yd.parentMonthlyAllowance || '';
+    document.getElementById('profScholarshipCheck').checked = Boolean(yd.useScholarship);
+
     const siPresets = ['1500000', '1300000'];
     const isSiPreset = siPresets.includes(String(yd.siLimit));
     document.querySelectorAll('#siWallButtons .wall-btn').forEach(btn => {
@@ -2584,9 +2013,6 @@
     });
     document.getElementById('taxCustomRow').style.display = isTaxPreset ? 'none' : 'flex';
     if (!isTaxPreset) document.getElementById('taxCustomInput').value = yd.taxLimit;
-
-    document.getElementById('parentTaxRateSelect').value = String(yd.parentTaxRate);
-    document.getElementById('parentAllowanceInput').value = yd.parentMonthlyAllowance || '';
 
     document.getElementById('patternList').innerHTML = appData.patterns.length === 0
       ? '<div style="font-size:12px; color:var(--sub);">まだパターンが登録されていません</div>'
