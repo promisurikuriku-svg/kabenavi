@@ -11,7 +11,7 @@
   img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
 })();
 
-const STORAGE_KEY = 'kabenavi_v4_data';
+const STORAGE_KEY = 'kabenavi_v5_data';
 
 function createDefaultYearData() {
   return {
@@ -19,17 +19,26 @@ function createDefaultYearData() {
     ageGroup: '19_22', studentType: 'daytime', work20h: false, parentInsurance: 'shakai', useScholarship: false,
     siLimit: 1500000, siIncludeTransport: true, siMonthlyCheck: false, siMonthlyLimit: 125000,
     taxLimit: 1590000, parentTaxRate: 0.30, parentMonthlyAllowance: 0, gaugeMode: 'si',
-    initialWage: 0, initialTransport: 0, shifts: []
+    initialWage: 0, initialTransport: 0,
+    monthOverrides: {}, // 例: { "10": { wage: 112450, transport: 6400 } }
+    shifts: []
   };
 }
 
 let appData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
   selectedYear: '2026',
-  jobs: [{ id: 1, name: 'メインバイト', wage: 1150, transport: 400 }, { id: 2, name: '単発・イベント', wage: 1300, transport: 0 }],
-  patterns: [{ id: 101, name: '早番（5h）', jobId: 1, hours: 5, isNight: false }, { id: 102, name: 'フル勤務（8h）', jobId: 1, hours: 8, isNight: false }],
+  jobs: [
+    { id: 1, name: 'メインバイト', wage: 1150, transport: 400, payTiming: 'next' },
+    { id: 2, name: '単発・イベント', wage: 1300, transport: 0, payTiming: 'same' }
+  ],
+  patterns: [
+    { id: 101, name: '早番（5h）', jobId: 1, hours: 5, isNight: false },
+    { id: 102, name: 'フル勤務（8h）', jobId: 1, hours: 8, isNight: false }
+  ],
   years: { '2026': createDefaultYearData(), '2027': createDefaultYearData() }
 };
 if (!Array.isArray(appData.patterns)) appData.patterns = [];
+appData.jobs.forEach(j => { if (!j.payTiming) j.payTiming = 'next'; });
 
 const now = new Date();
 const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
@@ -58,11 +67,97 @@ function handlePartnerClick(e, label) {
   }
 }
 
+// SNSシェア用カード画像生成（Canvas → PNG保存・Web Share API）
+function generateShareCardImage() {
+  const y = appData.selectedYear, yd = getYearData(), st = evaluateStatus(yd);
+  const aj = getSelectedJobFromPreset();
+  const isSi = yd.gaugeMode === 'si';
+  const cv = isSi ? st.totalSiIncome : st.totalTaxIncome;
+  const lv = isSi ? yd.siLimit : yd.taxLimit;
+  const remMoney = Math.max(0, lv - cv);
+  const remHours = (remMoney / aj.wage).toFixed(1);
+  const ratio = Math.min(1, cv / lv);
+
+  const canvas = document.createElement('canvas');
+  canvas.width = 1080; canvas.height = 1080;
+  const ctx = canvas.getContext('2d');
+
+  // 背景グラデーション
+  const grad = ctx.createLinearGradient(0, 0, 1080, 1080);
+  grad.addColorStop(0, '#0F172A'); grad.addColorStop(1, '#1E293B');
+  ctx.fillStyle = grad; ctx.fillRect(0, 0, 1080, 1080);
+
+  // ブランドヘッダー
+  ctx.fillStyle = '#10B981';
+  ctx.beginPath(); ctx.roundRect(80, 80, 64, 64, 16); ctx.fill();
+  ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 36px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('¥', 112, 125);
+
+  ctx.textAlign = 'left'; ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 42px sans-serif';
+  ctx.fillText(`壁ナビ ${y}年 扶養ステータス`, 168, 127);
+
+  // メイン数字（残り時間・枠）
+  ctx.fillStyle = '#94A3B8'; ctx.font = 'bold 32px sans-serif';
+  ctx.fillText(isSi ? '社会保険の壁（交通費込）まで残り' : '税金の壁（支払日基準）まで残り', 80, 250);
+
+  ctx.fillStyle = remMoney === 0 ? '#FCA5A5' : '#34D399';
+  ctx.font = 'bold 116px sans-serif';
+  ctx.fillText(remMoney === 0 ? '上限オーバー' : `約 ${remHours} 時間`, 80, 390);
+
+  ctx.fillStyle = '#E2E8F0'; ctx.font = 'bold 44px sans-serif';
+  ctx.fillText(`残り枠：¥${remMoney.toLocaleString()}（現在 ¥${cv.toLocaleString()}）`, 80, 470);
+
+  // プログレスバー
+  ctx.fillStyle = 'rgba(255,255,255,0.14)';
+  ctx.beginPath(); ctx.roundRect(80, 530, 920, 32, 16); ctx.fill();
+  ctx.fillStyle = remMoney === 0 ? '#F87171' : ratio >= 0.85 ? '#FBBF24' : '#34D399';
+  ctx.beginPath(); ctx.roundRect(80, 530, Math.max(32, 920 * ratio), 32, 16); ctx.fill();
+
+  // W扶養判定ボックス
+  ctx.fillStyle = 'rgba(255,255,255,0.07)';
+  ctx.beginPath(); ctx.roundRect(80, 630, 440, 220, 28); ctx.fill();
+  ctx.beginPath(); ctx.roundRect(560, 630, 440, 220, 28); ctx.fill();
+
+  ctx.fillStyle = '#94A3B8'; ctx.font = 'bold 28px sans-serif';
+  ctx.fillText('社会保険の扶養', 115, 690);
+  ctx.fillText('税金の扶養（親）', 595, 690);
+
+  ctx.fillStyle = st.isSiLost ? '#FCA5A5' : '#34D399'; ctx.font = 'bold 44px sans-serif';
+  ctx.fillText(st.isParentKokuho ? '対象外(国保)' : st.isSiLost ? '扶養超過' : '扶養内セーフ', 115, 765);
+
+  ctx.fillStyle = st.isTaxOver ? '#FBBF24' : '#34D399';
+  ctx.fillText(st.isTaxOver ? '159万/136万超' : '控除満額内', 595, 765);
+
+  ctx.fillStyle = '#CBD5E1'; ctx.font = '26px sans-serif';
+  ctx.fillText(`累計 ¥${st.totalSiIncome.toLocaleString()}`, 115, 815);
+  ctx.fillText(`累計 ¥${st.totalTaxIncome.toLocaleString()}`, 595, 815);
+
+  // フッター
+  ctx.fillStyle = '#64748B'; ctx.font = 'bold 28px sans-serif';
+  ctx.fillText('kabenavi.app ｜ W扶養＆働き損シミュレーター', 80, 980);
+
+  canvas.toBlob(async (blob) => {
+    if (!blob) return;
+    const file = new File([blob], `kabenavi_${y}_status.png`, { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file], title: '壁ナビ 扶養ステータス', text: `【${y}年 バイト扶養チェック】残りあと約${remHours}時間！ #壁ナビ` });
+        return;
+      } catch (e) {}
+    }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `kabenavi_${y}_status.png`;
+    a.click();
+    alert('SNSシェア用のステータス画像を保存しました！InstagramストーリーズやTikTok・Xにそのまま投稿できます。');
+  });
+}
+
 function copyParentShareText() {
   const y = appData.selectedYear, st = evaluateStatus(getYearData());
   const siS = st.isParentKokuho ? '対象外（国保）' : st.isSiLost ? '扶養超過' : `扶養内（残り枠 ¥${st.siRemaining.toLocaleString()}）`;
   const txS = st.isTaxOver ? '159万/136万ライン超過' : `控除満額内（残り枠 ¥${st.taxRemaining.toLocaleString()}）`;
-  const msg = `【${y}年 バイト収入・扶養状況の共有】\n・給与累計（税金基準）：¥${st.totalTaxIncome.toLocaleString()}\n・交通費込累計（社保基準）：¥${st.totalSiIncome.toLocaleString()}\n・社会保険の扶養：${siS}\n・税金の扶養（親）：${txS}\n※壁ナビ（kabenavi.app）で試算`;
+  const msg = `【${y}年 バイト収入・扶養状況の共有】\n・給与累計（税金・支払日基準）：¥${st.totalTaxIncome.toLocaleString()}\n・交通費込累計（社保基準）：¥${st.totalSiIncome.toLocaleString()}\n・社会保険の扶養：${siS}\n・税金の扶養（親）：${txS}\n※壁ナビ（kabenavi.app）で試算`;
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).then(() => alert('親御さんへの共有メッセージをコピーしました！'));
   else prompt('以下のテキストをコピーして送信してください：', msg);
 }
@@ -77,6 +172,7 @@ function getYearData(targetYear = appData.selectedYear) {
   if (!appData.years[targetYear]) appData.years[targetYear] = createDefaultYearData();
   const yd = appData.years[targetYear], def = createDefaultYearData();
   Object.keys(def).forEach(k => { if (yd[k] === undefined) yd[k] = def[k]; });
+  if (!yd.monthOverrides) yd.monthOverrides = {};
   return yd;
 }
 
@@ -118,6 +214,29 @@ function updateProfile() {
   if (yd.ageGroup === '19_22') { yd.siLimit = 1500000; yd.siMonthlyLimit = 125000; yd.taxLimit = 1590000; }
   else { yd.siLimit = 1300000; yd.siMonthlyLimit = 108333; yd.taxLimit = 1360000; }
   if (yd.parentInsurance === 'kokuho' && yd.gaugeMode === 'si') yd.gaugeMode = 'tax';
+  saveData();
+}
+
+// 給与明細の実績上書き
+function loadMonthOverrideInputs() {
+  const yd = getYearData(), m = document.getElementById('overrideMonthSelect').value;
+  const ov = yd.monthOverrides[m];
+  document.getElementById('overrideWageInput').value = ov ? ov.wage : '';
+  document.getElementById('overrideTransportInput').value = ov ? ov.transport : '';
+}
+function saveMonthOverride() {
+  const yd = getYearData(), m = document.getElementById('overrideMonthSelect').value;
+  const w = Number(document.getElementById('overrideWageInput').value);
+  const t = Math.max(0, Number(document.getElementById('overrideTransportInput').value) || 0);
+  if (isNaN(w) || w < 0 || document.getElementById('overrideWageInput').value === '') return alert('明細の課税給与額（円）を入力してください');
+  yd.monthOverrides[m] = { wage: w, transport: t };
+  saveData();
+  alert(`${m}月分の給与を明細の実績額（¥${w.toLocaleString()}）で確定補正しました`);
+}
+function clearMonthOverride(targetM) {
+  const yd = getYearData(), m = targetM || document.getElementById('overrideMonthSelect').value;
+  delete yd.monthOverrides[m];
+  loadMonthOverrideInputs();
   saveData();
 }
 
@@ -181,7 +300,7 @@ function parsePastedShifts() {
     if (totalH <= 0) continue;
     if (skipDup && appData.years[yearStr] && appData.years[yearStr].shifts.some(s => s.date === dateStr && s.jobName === job.name)) continue;
     const amt = Math.round((Math.max(0, totalH - nightH) * job.wage) + (nightH * job.wage * 1.25));
-    extracted.push({ date: dateStr, yearStr, title: lbl, jobName: job.name, hours: totalH, isNight: nightH > 0, amount: amt, transportAmount: job.transport || 0 });
+    extracted.push({ date: dateStr, yearStr, title: lbl, jobId: job.id, jobName: job.name, payTiming: job.payTiming || 'next', hours: totalH, isNight: nightH > 0, amount: amt, transportAmount: job.transport || 0 });
   }
   extracted.sort((a, b) => a.date.localeCompare(b.date));
   pendingIcsShifts = extracted; renderIcsPreview();
@@ -225,7 +344,7 @@ function handleIcsFile(e) {
       let rawH = (eObj - sObj) / 3600000, nightH = calcNightHoursBetween(sObj, eObj);
       if (brk > 0 && rawH >= 6) { rawH = Math.max(0.5, rawH - brk / 60); nightH = Math.min(nightH, rawH); }
       const totalH = Math.round(rawH * 100) / 100, amt = Math.round((Math.max(0, totalH - nightH) * job.wage) + (nightH * job.wage * 1.25));
-      extracted.push({ date: dateStr, yearStr, title, jobName: job.name, hours: totalH, isNight: nightH > 0, amount: amt, transportAmount: job.transport || 0 });
+      extracted.push({ date: dateStr, yearStr, title, jobId: job.id, jobName: job.name, payTiming: job.payTiming || 'next', hours: totalH, isNight: nightH > 0, amount: amt, transportAmount: job.transport || 0 });
     }
     extracted.sort((a, b) => a.date.localeCompare(b.date));
     pendingIcsShifts = extracted; renderIcsPreview(); e.target.value = '';
@@ -249,7 +368,14 @@ function clearIcsPreview() { pendingIcsShifts = []; document.getElementById('ics
 function commitIcsShifts() {
   if (pendingIcsShifts.length === 0) return;
   let baseId = Date.now();
-  pendingIcsShifts.forEach((it, idx) => getYearData(it.yearStr).shifts.push({ id: baseId + idx, date: it.date, jobName: it.jobName, hours: it.hours, isNight: it.isNight, amount: it.amount, transportAmount: it.transportAmount }));
+  pendingIcsShifts.forEach((it, idx) => {
+    const isFuture = it.date > todayStr;
+    getYearData(it.yearStr).shifts.push({
+      id: baseId + idx, date: it.date, jobId: it.jobId, jobName: it.jobName, payTiming: it.payTiming,
+      hours: it.hours, isNight: it.isNight, amount: it.amount, transportAmount: it.transportAmount,
+      status: isFuture ? 'planned' : 'confirmed'
+    });
+  });
   Object.keys(appData.years).forEach(y => appData.years[y].shifts.sort((a, b) => b.date.localeCompare(a.date)));
   const cnt = pendingIcsShifts.length, fd = pendingIcsShifts[0].date;
   calYear = +fd.slice(0, 4); calMonth = +fd.slice(5, 7); selectedCalDate = fd;
@@ -310,7 +436,34 @@ function renderCalendar() {
   document.getElementById('selectedDateLabel').textContent = `${+sp[0]}年${+sp[1]}月${+sp[2]}日のシフト`;
   const sd = dm[selectedCalDate];
   document.getElementById('selectedDateShifts').innerHTML = !sd ? '<div style="text-align:center; color:var(--sub); font-size:12px; padding:12px 0;">この日のシフト記録はありません</div>'
-    : sd.shifts.map(s => `<div class="list-item"><div><div><strong>${s.jobName}</strong> ${s.isNight ? '<span style="font-size:10px;background:#E0E7FF;color:#3730A3;padding:2px 6px;border-radius:4px;">深夜</span>' : ''}</div><div style="font-size:11px;color:var(--sub);margin-top:2px;" class="num">${s.hours}時間 → 給与 <strong>¥${s.amount.toLocaleString()}</strong> ＋ 交通費 ¥${(s.transportAmount || 0).toLocaleString()}</div></div><button class="del-btn" onclick="deleteShift(${s.id})">削除</button></div>`).join('');
+    : sd.shifts.map(s => renderShiftRowHtml(s, false)).join('');
+}
+
+function toggleShiftStatus(id) {
+  const yd = getYearData();
+  const s = yd.shifts.find(x => x.id === id);
+  if (s) {
+    s.status = s.status === 'planned' ? 'confirmed' : 'planned';
+    saveData();
+  }
+}
+
+function renderShiftRowHtml(s, showDate = true) {
+  const isPlanned = s.status === 'planned';
+  const statusBadge = isPlanned ? `<span class="badge-plan">予定</span>` : `<span class="badge-conf">確定</span>`;
+  const nightBadge = s.isNight ? `<span style="font-size:10px;background:#E0E7FF;color:#3730A3;padding:2px 6px;border-radius:4px;">深夜</span>` : '';
+  return `
+    <div class="list-item">
+      <div style="flex:1;">
+        <div>${showDate ? `<strong>${s.date}</strong> ・ ` : ''}<strong>${s.jobName}</strong> ${statusBadge} ${nightBadge}</div>
+        <div style="font-size:11px;color:var(--sub);margin-top:2px;" class="num">${s.hours}h → 給与 <strong>¥${s.amount.toLocaleString()}</strong> ＋ 交通費 ¥${(s.transportAmount || 0).toLocaleString()}</div>
+      </div>
+      <div style="display:flex; gap:5px;">
+        <button class="confirm-btn" onclick="toggleShiftStatus(${s.id})">${isPlanned ? '確定にする' : '予定へ'}</button>
+        <button class="del-btn" onclick="deleteShift(${s.id})">削除</button>
+      </div>
+    </div>
+  `;
 }
 
 document.querySelectorAll('#siWallButtons .wall-btn').forEach(b => b.addEventListener('click', () => {
@@ -340,8 +493,9 @@ function saveInitialEarned() {
 }
 function addJob() {
   const n = document.getElementById('newJobName').value.trim(), w = +document.getElementById('newJobWage').value, t = +document.getElementById('newJobTransport').value || 0;
+  const pt = document.getElementById('newJobPayTiming').value || 'next';
   if (!n || w <= 0) return alert('バイト先名と時給を入力してください');
-  appData.jobs.push({ id: Date.now(), name: n, wage: w, transport: t });
+  appData.jobs.push({ id: Date.now(), name: n, wage: w, transport: t, payTiming: pt });
   document.getElementById('newJobName').value = ''; document.getElementById('newJobWage').value = ''; document.getElementById('newJobTransport').value = '';
   saveData();
 }
@@ -351,10 +505,11 @@ function deleteJob(id) {
 }
 function addShift() {
   const date = document.getElementById('shiftDate').value, hours = +document.getElementById('shiftHours').value, isNight = document.getElementById('isNight').checked, withTr = document.getElementById('includeTransport').checked;
+  const status = document.getElementById('shiftStatusSelect').value || 'confirmed';
   if (!date || hours <= 0) return alert('日付と勤務時間を入力してください');
   const job = getSelectedJobFromPreset(), amount = Math.round(job.wage * hours * (isNight ? 1.25 : 1)), transportAmount = withTr ? (job.transport || 0) : 0, sy = date.slice(0, 4);
   const yd = getYearData(sy);
-  yd.shifts.push({ id: Date.now(), date, jobName: job.name, hours, isNight, amount, transportAmount });
+  yd.shifts.push({ id: Date.now(), date, jobId: job.id, jobName: job.name, payTiming: job.payTiming || 'next', hours, isNight, amount, transportAmount, status });
   yd.shifts.sort((a, b) => b.date.localeCompare(a.date));
   if (!document.getElementById('jobSelect').value.startsWith('pat:')) { document.getElementById('shiftHours').value = ''; document.getElementById('isNight').checked = false; }
   appData.selectedYear = sy; document.getElementById('yearSelect').value = sy; calYear = +sy; calMonth = +date.slice(5, 7); selectedCalDate = date;
@@ -364,17 +519,88 @@ function deleteShift(id) { const yd = getYearData(); yd.shifts = yd.shifts.filte
 function resetAllData() {
   if (confirm('すべてのデータを削除して初期化しますか？')) {
     localStorage.removeItem(STORAGE_KEY);
-    appData = { selectedYear: '2026', jobs: [{ id: 1, name: 'メインバイト', wage: 1150, transport: 400 }], patterns: [{ id: 101, name: '早番（5h）', jobId: 1, hours: 5, isNight: false }], years: { '2026': createDefaultYearData(), '2027': createDefaultYearData() } };
+    appData = { selectedYear: '2026', jobs: [{ id: 1, name: 'メインバイト', wage: 1150, transport: 400, payTiming: 'next' }], patterns: [{ id: 101, name: '早番（5h）', jobId: 1, hours: 5, isNight: false }], years: { '2026': createDefaultYearData(), '2027': createDefaultYearData() } };
     saveData(); alert('初期化しました');
   }
 }
 
-function evaluateStatus(yd) {
-  const sw = yd.shifts.reduce((s, x) => s + x.amount, 0), st = yd.shifts.reduce((s, x) => s + (x.transportAmount || 0), 0);
-  const totalTaxIncome = yd.initialWage + sw, totalSiIncome = totalTaxIncome + (yd.siIncludeTransport ? (yd.initialTransport + st) : 0);
-  const monthlySi = Array(12).fill(0), monthlyTax = Array(12).fill(0), monthlyHours = Array(12).fill(0);
-  yd.shifts.forEach(s => { const i = +s.date.slice(5, 7) - 1; if (i >= 0 && i < 12) { monthlyTax[i] += s.amount; monthlySi[i] += s.amount + (yd.siIncludeTransport ? (s.transportAmount || 0) : 0); monthlyHours[i] += s.hours; } });
-  const overMonths = []; if (yd.siMonthlyCheck) monthlySi.forEach((v, i) => { if (v >= yd.siMonthlyLimit) overMonths.push(`${i + 1}月`); });
+// 締め日・翌月払い・明細上書き・確定/予定分離を含む完全評価ロジック
+function evaluateStatus(yd, targetYearStr = appData.selectedYear) {
+  const targetY = Number(targetYearStr);
+  const prevYearStr = String(targetY - 1);
+  const prevYd = appData.years[prevYearStr];
+
+  const isNextMonthPay = (s) => {
+    if (s.payTiming) return s.payTiming === 'next';
+    const matchedJob = appData.jobs.find(j => j.id === s.jobId || j.name === s.jobName);
+    return matchedJob ? (matchedJob.payTiming === 'next') : true;
+  };
+
+  // 月別集計（1月〜12月）
+  const rawMonthlyWage = Array(12).fill(0);
+  const rawMonthlyTrans = Array(12).fill(0);
+  const monthlyHours = Array(12).fill(0);
+  let confirmedWage = 0, plannedWage = 0, shiftedOutDecWage = 0, carriedInPrevDecWage = 0;
+
+  yd.shifts.forEach(s => {
+    const mIdx = Number(s.date.slice(5, 7)) - 1;
+    if (mIdx >= 0 && mIdx < 12) {
+      rawMonthlyWage[mIdx] += s.amount;
+      rawMonthlyTrans[mIdx] += (s.transportAmount || 0);
+      monthlyHours[mIdx] += s.hours;
+    }
+  });
+
+  // 前年12月勤務・翌月払い分の繰り越し（今年の1月支給分として税金・社保に加算）
+  if (prevYd && Array.isArray(prevYd.shifts)) {
+    prevYd.shifts.forEach(s => {
+      if (s.date.startsWith(`${prevYearStr}-12`) && isNextMonthPay(s)) {
+        carriedInPrevDecWage += s.amount;
+        if (s.status === 'planned') plannedWage += s.amount;
+        else confirmedWage += s.amount;
+      }
+    });
+  }
+
+  // 当年1月〜12月の計算（12月勤務・翌月払い分は翌年扱いに除外）
+  yd.shifts.forEach(s => {
+    const isDec = s.date.startsWith(`${targetYearStr}-12`);
+    if (isDec && isNextMonthPay(s)) {
+      shiftedOutDecWage += s.amount;
+    } else {
+      if (s.status === 'planned') plannedWage += s.amount;
+      else confirmedWage += s.amount;
+    }
+  });
+
+  // 明細上書き補正（monthOverrides）の適用
+  const monthlyTax = Array(12).fill(0);
+  const monthlySi = Array(12).fill(0);
+  let shiftsWageTotal = 0, shiftsTransTotal = 0;
+
+  for (let i = 0; i < 12; i++) {
+    const mKey = String(i + 1);
+    const ov = yd.monthOverrides && yd.monthOverrides[mKey];
+    let w = ov ? ov.wage : rawMonthlyWage[i];
+    let t = ov ? ov.transport : rawMonthlyTrans[i];
+
+    // 12月で明細上書きがない場合、翌月払い分を税金・当年見込みから除外
+    if (i === 11 && !ov) {
+      w = Math.max(0, w - shiftedOutDecWage);
+    }
+    monthlyTax[i] = w;
+    monthlySi[i] = w + (yd.siIncludeTransport ? t : 0);
+    shiftsWageTotal += w;
+    shiftsTransTotal += t;
+  }
+
+  const totalTaxIncome = yd.initialWage + shiftsWageTotal + carriedInPrevDecWage;
+  const totalSiIncome = totalTaxIncome + (yd.siIncludeTransport ? (yd.initialTransport + shiftsTransTotal) : 0);
+
+  const overMonths = [];
+  if (yd.siMonthlyCheck) {
+    monthlySi.forEach((v, i) => { if (v >= yd.siMonthlyLimit) overMonths.push(`${i + 1}月`); });
+  }
 
   const isParentKokuho = yd.parentInsurance === 'kokuho', isWorkplaceSiForced = (yd.studentType !== 'daytime') && yd.work20h;
   const siRemaining = Math.max(0, yd.siLimit - totalSiIncome), isSiOverAnnual = !isParentKokuho && (totalSiIncome >= yd.siLimit), isSiOverMonthly = !isParentKokuho && (overMonths.length > 0);
@@ -406,15 +632,15 @@ function evaluateStatus(yd) {
   const netLossVsWall = isWorkingLossZone ? (maxSafeHouseholdNet - householdNetGain) : 0;
   const recoveryTargetIncome = isWorkingLossZone ? Math.round((maxSafeHouseholdNet + parentTotalBurden - (residentTaxThreshold * 0.10) - 85000) / 0.75) : 0;
 
-  return { totalTaxIncome, totalSiIncome, siRemaining, isParentKokuho, isWorkplaceSiForced, isSiOverAnnual, isSiOverMonthly, isSiLost, overMonths, taxRemaining, isTaxOver, isCollegeAge, isStudent, residentTaxThreshold, monthlySi, monthlyTax, monthlyHours, selfSocialInsurance, selfResidentTax, selfIncomeTax, selfTotalBurden, parentTaxIncrease, parentAllowanceLoss, parentTotalBurden, householdNetGain, isWorkingLossZone, netLossVsWall, recoveryTargetIncome };
+  return { totalTaxIncome, totalSiIncome, confirmedWage: yd.initialWage + confirmedWage, plannedWage, shiftedOutDecWage, carriedInPrevDecWage, siRemaining, isParentKokuho, isWorkplaceSiForced, isSiOverAnnual, isSiOverMonthly, isSiLost, overMonths, taxRemaining, isTaxOver, isCollegeAge, isStudent, residentTaxThreshold, monthlySi, monthlyTax, monthlyHours, selfSocialInsurance, selfResidentTax, selfIncomeTax, selfTotalBurden, parentTaxIncrease, parentAllowanceLoss, parentTotalBurden, householdNetGain, isWorkingLossZone, netLossVsWall, recoveryTargetIncome };
 }
 
 function exportCSV() {
   const y = appData.selectedYear, yd = getYearData(), st = evaluateStatus(yd);
   const siJ = st.isWorkplaceSiForced ? '勤務先社保加入' : st.isParentKokuho ? '親が国保(扶養壁なし)' : st.isSiOverAnnual ? '扶養外' : st.isSiOverMonthly ? `月収上限超(${st.overMonths.join('・')})` : '扶養内';
   const txJ = !st.isTaxOver ? '扶養内(控除満額)' : (st.isCollegeAge && st.totalTaxIncome <= 1970000) ? '段階減額ゾーン' : '扶養外';
-  const rows = [['【年間収入・W扶養＆損得サマリー】'], ['対象年', '社会保険対象収入(円)', '社会保険判定', '税金対象給与(円)', '税金扶養判定', '本人負担(円)', '親負担(円)', '世帯実質手取り(円)'], [`${y}年`, st.totalSiIncome, siJ, st.totalTaxIncome, txJ, st.selfTotalBurden, st.parentTotalBurden, st.householdNetGain], [], ['【シフト履歴明細】'], ['日付', 'バイト先', '時間(h)', '深夜', '給与(円)', '交通費(円)']];
-  [...yd.shifts].sort((a, b) => a.date.localeCompare(b.date)).forEach(s => rows.push([s.date, s.jobName, s.hours, s.isNight ? 'あり' : 'なし', s.amount, s.transportAmount || 0]));
+  const rows = [['【年間収入・W扶養＆損得サマリー】'], ['対象年', '社会保険対象収入(円)', '社会保険判定', '税金対象給与(円)', '税金扶養判定', '本人負担(円)', '親負担(円)', '世帯実質手取り(円)'], [`${y}年`, st.totalSiIncome, siJ, st.totalTaxIncome, txJ, st.selfTotalBurden, st.parentTotalBurden, st.householdNetGain], [], ['【シフト履歴明細】'], ['日付', '区分', 'バイト先', '時間(h)', '深夜', '給与(円)', '交通費(円)']];
+  [...yd.shifts].sort((a, b) => a.date.localeCompare(b.date)).forEach(s => rows.push([s.date, s.status === 'planned' ? '予定' : '確定', s.jobName, s.hours, s.isNight ? 'あり' : 'なし', s.amount, s.transportAmount || 0]));
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF' + rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8;' })); a.download = `kabenavi_${y}_report.csv`; a.click();
 }
 
@@ -424,10 +650,12 @@ function updateUI() {
   document.getElementById('exportYearLabel').textContent = appData.selectedYear;
   document.getElementById('exportIcsYearLabel').textContent = appData.selectedYear;
 
+  document.getElementById('confirmedSplitBadge').textContent = `確定 ¥${st.confirmedWage.toLocaleString()} / 予定 ¥${st.plannedWage.toLocaleString()}`;
+
   const regL = yd.regionGrade === 'grade1' ? '1級地(23区/政令市)' : yd.regionGrade === 'grade2' ? '2級地(一般市)' : '3級地(町村)';
   const ageL = yd.ageGroup === '19_22' ? '19〜22歳' : yd.ageGroup === '16_18' ? '16〜18歳' : '23歳以上';
   const stuL = yd.studentType === 'daytime' ? '昼間学生' : yd.studentType === 'night_corresp' ? '夜間・通信・休学' : '非学生';
-  document.getElementById('activeProfileStrip').innerHTML = `<span class="prof-tag">${regL}</span><span class="prof-tag">${ageL}</span><span class="prof-tag">${stuL}</span><span class="prof-tag">${yd.work20h ? '週20h以上' : '週20h未満'}</span><span class="prof-tag">${yd.parentInsurance === 'shakai' ? '親:健保/共済' : '親:国保'}</span><span class="prof-tag">親税率 ${Math.round(yd.parentTaxRate * 100)}%</span>${yd.parentMonthlyAllowance > 0 ? `<span class="prof-tag">家族手当 ¥${yd.parentMonthlyAllowance.toLocaleString()}/月</span>` : ''}`;
+  document.getElementById('activeProfileStrip').innerHTML = `<span class="prof-tag">${regL}</span><span class="prof-tag">${ageL}</span><span class="prof-tag">${stuL}</span><span class="prof-tag">${yd.work20h ? '週20h以上' : '週20h未満'}</span><span class="prof-tag">${yd.parentInsurance === 'shakai' ? '親:健保/共済' : '親:国保'}</span><span class="prof-tag">親税率 ${Math.round(yd.parentTaxRate * 100)}%</span>${yd.parentMonthlyAllowance > 0 ? `<span class="prof-tag">家族手当 ¥${yd.parentMonthlyAllowance.toLocaleString()}/月</span>` : ''}${st.shiftedOutDecWage > 0 ? `<span class="prof-tag" style="background:#EFF6FF;color:#1D4ED8;">12月翌月払 ¥${st.shiftedOutDecWage.toLocaleString()}→翌年枠</span>` : ''}`;
 
   const siB = document.getElementById('siStatusBox'), siBg = document.getElementById('siStatusBadge'), siD = document.getElementById('siStatusDetail'), trL = yd.siIncludeTransport ? '交通費込' : '交通費除';
   siB.className = 'status-box';
@@ -442,7 +670,7 @@ function updateUI() {
   txB.className = 'status-box';
   if (!st.isTaxOver) {
     if (st.totalTaxIncome / yd.taxLimit >= 0.85) { txB.classList.add('warn'); txBg.textContent = '満額ライン目前'; } else { txB.classList.add('ok'); txBg.textContent = '控除満額内'; }
-    txD.innerHTML = `あと ¥${st.taxRemaining.toLocaleString()}<br>(給与のみ・交通費除)`;
+    txD.innerHTML = `あと ¥${st.taxRemaining.toLocaleString()}<br>(支払日基準・交通費除)`;
   } else if (st.isCollegeAge && st.totalTaxIncome <= 1970000) { txB.classList.add('warn'); txBg.textContent = '控除段階減額'; txD.innerHTML = '159万超〜197万ゾーン<br>(親の税金が少しずつ増加)'; }
   else { txB.classList.add('ng'); txBg.textContent = '税金の扶養外'; txD.innerHTML = `${st.isCollegeAge ? '197万円' : '136万円'}を超過<br>(親の扶養控除なし)`; }
 
@@ -470,7 +698,7 @@ function updateUI() {
   }
   adv.className = 'advice-box';
   if (st.isWorkplaceSiForced) { adv.classList.add('alert'); document.getElementById('adviceTitle').textContent = '昼間学生以外×週20時間以上の社会保険加入'; document.getElementById('adviceBody').innerHTML = '昼間部の学生以外は年収に関わらず週20時間以上の勤務で勤務先の社会保険に加入となります。'; }
-  else if (st.isWorkingLossZone) { adv.classList.add('alert'); document.getElementById('adviceTitle').textContent = '働き損ゾーン脱出の目安'; document.getElementById('adviceBody').innerHTML = `未確定シフトなら壁以下に抑えるか、すでに確定している場合は損益分岐点（<strong>年収¥${st.recoveryTargetIncome.toLocaleString()}</strong>）まで稼ぎ切る方が世帯全体で得をします。`; }
+  else if (st.isWorkingLossZone) { adv.classList.add('alert'); document.getElementById('adviceTitle').textContent = '働き損ゾーン脱出の目安'; document.getElementById('adviceBody').innerHTML = `予定シフトが含まれている場合は「予定」分を削って壁以下に抑えるか、すでに確定している場合は損益分岐点（<strong>年収¥${st.recoveryTargetIncome.toLocaleString()}</strong>）まで稼ぎ切る方が世帯全体で得をします。`; }
   else if (st.isSiLost || st.isTaxOver) { document.getElementById('adviceTitle').textContent = '扶養外でも手取りプラス達成'; document.getElementById('adviceBody').innerHTML = '働き損ゾーンを突破して世帯の手取りはプラスになっています。'; }
   else { document.getElementById('adviceTitle').textContent = '現在のペース判定：順調'; document.getElementById('adviceBody').innerHTML = '現在は社会保険・税金ともに扶養内で安全なペースです。'; }
 
@@ -495,8 +723,15 @@ function updateUI() {
   document.getElementById('monthChart').innerHTML = cd.map((v, i) => `<div class="chart-col"><div class="chart-bar ${isSi && !st.isParentKokuho && yd.siMonthlyCheck && v >= yd.siMonthlyLimit ? 'over-month' : ''}" style="height:${Math.max(4, Math.round((v / mm) * 100))}%;"></div><div class="chart-label">${i + 1}月</div></div>`).join('');
   renderCalendar();
 
+  // 明細上書き一覧
+  const ovKeys = Object.keys(yd.monthOverrides || {}).sort((a, b) => Number(a) - Number(b));
+  document.getElementById('overrideActiveList').innerHTML = ovKeys.length === 0 ? '' : ovKeys.map(mk => {
+    const o = yd.monthOverrides[mk];
+    return `<div class="list-item" style="padding:6px 0;"><div><strong>${mk}月確定明細</strong>：給与 ¥${o.wage.toLocaleString()} / 交通費 ¥${o.transport.toLocaleString()}</div><button class="del-btn" onclick="clearMonthOverride('${mk}')">解除</button></div>`;
+  }).join('');
+
   document.getElementById('initialWageInput').value = yd.initialWage || ''; document.getElementById('initialTransportInput').value = yd.initialTransport || '';
-  document.getElementById('shiftList').innerHTML = yd.shifts.length === 0 ? '<div style="text-align:center;color:var(--sub);font-size:13px;padding:16px 0;">まだシフト記録がありません</div>' : yd.shifts.map(s => `<div class="list-item"><div><div><strong>${s.date}</strong> ・ ${s.jobName} ${s.isNight ? '<span style="font-size:10px;background:#E0E7FF;color:#3730A3;padding:2px 6px;border-radius:4px;">深夜</span>' : ''}</div><div style="font-size:11px;color:var(--sub);margin-top:2px;" class="num">${s.hours}h → 給与 <strong>¥${s.amount.toLocaleString()}</strong> ＋ 交通費 ¥${(s.transportAmount || 0).toLocaleString()}</div></div><button class="del-btn" onclick="deleteShift(${s.id})">削除</button></div>`).join('');
+  document.getElementById('shiftList').innerHTML = yd.shifts.length === 0 ? '<div style="text-align:center;color:var(--sub);font-size:13px;padding:16px 0;">まだシフト記録がありません</div>' : yd.shifts.map(s => renderShiftRowHtml(s, true)).join('');
 
   document.getElementById('profRegionSelect').value = yd.regionGrade;
   document.getElementById('profAgeSelect').value = yd.ageGroup; document.getElementById('profStudentSelect').value = yd.studentType; document.getElementById('profWork20hSelect').value = String(yd.work20h); document.getElementById('profParentInsSelect').value = yd.parentInsurance; document.getElementById('parentTaxRateSelect').value = String(yd.parentTaxRate); document.getElementById('parentAllowanceInput').value = yd.parentMonthlyAllowance || ''; document.getElementById('profScholarshipCheck').checked = Boolean(yd.useScholarship);
@@ -511,7 +746,8 @@ function updateUI() {
   document.getElementById('taxCustomRow').style.display = tp ? 'none' : 'flex'; if (!tp) document.getElementById('taxCustomInput').value = yd.taxLimit;
 
   document.getElementById('patternList').innerHTML = appData.patterns.length === 0 ? '<div style="font-size:12px;color:var(--sub);">まだパターンが登録されていません</div>' : appData.patterns.map(p => { const j = appData.jobs.find(x => x.id === p.jobId) || appData.jobs[0]; return `<div class="list-item"><div><div><strong>${p.name}</strong></div><div style="font-size:12px;color:var(--sub);">${j.name} ／ ${p.hours}時間</div></div><button class="del-btn" onclick="deletePattern(${p.id})">削除</button></div>`; }).join('');
-  document.getElementById('jobList').innerHTML = appData.jobs.map(j => `<div class="list-item"><div><div><strong>${j.name}</strong></div><div style="font-size:12px;color:var(--sub);" class="num">時給 ¥${j.wage.toLocaleString()} ／ 交通費 ¥${(j.transport || 0).toLocaleString()}/日</div></div><button class="del-btn" onclick="deleteJob(${j.id})">削除</button></div>`).join('');
+  document.getElementById('jobList').innerHTML = appData.jobs.map(j => `<div class="list-item"><div><div><strong>${j.name}</strong> <span style="font-size:10px;background:#F1F5F9;padding:2px 6px;border-radius:4px;">${j.payTiming === 'same' ? '当月払い' : '翌月払い'}</span></div><div style="font-size:12px;color:var(--sub);" class="num">時給 ¥${j.wage.toLocaleString()} ／ 交通費 ¥${(j.transport || 0).toLocaleString()}/日</div></div><button class="del-btn" onclick="deleteJob(${j.id})">削除</button></div>`).join('');
 }
 
+loadMonthOverrideInputs();
 updateUI();
