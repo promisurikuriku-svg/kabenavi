@@ -1,4 +1,3 @@
-// アプリアイコン自動生成
 (function() {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180"><defs><linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0F172A"/><stop offset="100%" stop-color="#1E293B"/></linearGradient></defs><rect width="180" height="180" rx="40" fill="url(#bg)"/><path d="M90 32 L136 51 V89 C136 121 116 144 90 153 C64 144 44 121 44 89 V51 Z" fill="#10B981" fill-opacity="0.15" stroke="#10B981" stroke-width="5" stroke-linejoin="round"/><text x="90" y="107" font-family="Inter,sans-serif" font-size="60" font-weight="800" fill="#FFFFFF" text-anchor="middle">¥</text></svg>`;
   const c = document.createElement('canvas'); c.width = 180; c.height = 180;
@@ -16,7 +15,7 @@ const STORAGE_KEY = 'kabenavi_v4_data';
 
 function createDefaultYearData() {
   return {
-    regionGrade: 'grade1', // 'grade1'(東京23区・政令市) | 'grade2'(一般市) | 'grade3'(町村)
+    regionGrade: 'grade1',
     ageGroup: '19_22', studentType: 'daytime', work20h: false, parentInsurance: 'shakai', useScholarship: false,
     siLimit: 1500000, siIncludeTransport: true, siMonthlyCheck: false, siMonthlyLimit: 125000,
     taxLimit: 1590000, parentTaxRate: 0.30, parentMonthlyAllowance: 0, gaugeMode: 'si',
@@ -370,7 +369,6 @@ function resetAllData() {
   }
 }
 
-// コア判定ロジック（居住地域・年齢・学生区分・親の年収・家族手当を反映）
 function evaluateStatus(yd) {
   const sw = yd.shifts.reduce((s, x) => s + x.amount, 0), st = yd.shifts.reduce((s, x) => s + (x.transportAmount || 0), 0);
   const totalTaxIncome = yd.initialWage + sw, totalSiIncome = totalTaxIncome + (yd.siIncludeTransport ? (yd.initialTransport + st) : 0);
@@ -385,11 +383,9 @@ function evaluateStatus(yd) {
 
   let selfSocialInsurance = isWorkplaceSiForced ? Math.round(totalTaxIncome * 0.145) : (isSiOverAnnual || isSiOverMonthly) ? Math.round(Math.max(245000, totalTaxIncome * 0.15)) : 0;
 
-  // 居住地域（級地）に応じた住民税の非課税基準
   const baseResidentMap = { grade1: 1190000, grade2: 1100000, grade3: 1030000 };
   const baseResidentThreshold = baseResidentMap[yd.regionGrade] || 1190000;
   const isStudent = yd.studentType !== 'non_student';
-  // 学生なら給与163万円以下で勤労学生控除により非課税枠が+15万円拡大
   const residentTaxThreshold = (isStudent && totalTaxIncome <= 1630000) ? (baseResidentThreshold + 150000) : baseResidentThreshold;
 
   const selfResidentTax = totalTaxIncome > residentTaxThreshold ? Math.round((totalTaxIncome - residentTaxThreshold) * 0.10 + 5000) : 0;
