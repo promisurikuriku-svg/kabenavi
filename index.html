@@ -4,10 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="壁ナビ" />
+  <meta name="theme-color" content="#0F172A" />
+  <link rel="manifest" href="manifest.json" />
   <title>壁ナビ｜学生・パートのためのW扶養＆働き損シミュレーター</title>
-  <meta name="description" content="150万・130万の社会保険の壁と159万・136万の税金の壁をリアルタイムで同時判定。親の年収や居住地域、家族手当を含めた世帯トータルの働き損ラインと残り勤務時間を自動計算する無料Webアプリ。" />
+  <meta name="description" content="150万・130万の社会保険の壁と159万・136万の税金の壁をリアルタイムで同時判定。翌月払い・確定/予定管理・居住地域・親の年収を含めた世帯トータルの働き損ラインと残り時間を自動計算。" />
   <meta property="og:title" content="壁ナビ｜W扶養＆働き損シミュレーター" />
   <meta property="og:description" content="あと何時間働ける？壁を超えたら世帯でいくら損する？大学生・パートの扶養管理をこれ1つで完結。" />
   <meta property="og:type" content="website" />
@@ -48,7 +50,10 @@
         <button class="hero-mode-btn active" id="modeSiBtn" onclick="setGaugeMode('si')">社会保険の壁で逆算</button>
         <button class="hero-mode-btn" id="modeTaxBtn" onclick="setGaugeMode('tax')">税金の壁で逆算</button>
       </div>
-      <span class="hero-job-pill" id="baseJobBadge">基準：メインバイト</span>
+      <div class="hero-meta-bar">
+        <span class="hero-job-pill" id="baseJobBadge">基準：メインバイト</span>
+        <span class="hero-plan-pill" id="confirmedSplitBadge">確定 ¥0 / 予定 ¥0</span>
+      </div>
       <div class="hero-main-value" id="remainingHours">約 0.0 時間</div>
       <div class="hero-sub-money" id="remainingMoney">残り枠：¥1,500,000</div>
       <div class="hero-bar-bg"><div class="hero-bar-fill" id="progressBar" style="width:0%;"></div></div>
@@ -68,7 +73,11 @@
         <select id="jobSelect" onchange="onSelectShiftPreset()"></select>
       </div>
       <div class="row">
-        <input type="number" id="shiftHours" step="0.5" min="0.5" placeholder="勤務時間（例: 5.5）" />
+        <input type="number" id="shiftHours" step="0.5" min="0.5" placeholder="勤務時間（例: 5.5）" style="flex:1.2;" />
+        <select id="shiftStatusSelect" style="flex:1;">
+          <option value="confirmed">確定済み</option>
+          <option value="planned">予定（試算用）</option>
+        </select>
       </div>
       <label class="checkbox-row">
         <input type="checkbox" id="isNight" />
@@ -96,7 +105,7 @@
         <div class="status-box ok" id="taxStatusBox">
           <div class="status-title">税金の扶養（親）</div>
           <div class="status-badge" id="taxStatusBadge">控除満額内</div>
-          <div class="status-detail" id="taxStatusDetail">あと ¥1,590,000<br>(交通費除で判定)</div>
+          <div class="status-detail" id="taxStatusDetail">あと ¥1,590,000<br>(支払日基準・交通費除)</div>
         </div>
       </div>
       <div class="sub-tax-bar">
@@ -161,6 +170,20 @@
       <div class="chart-grid" id="monthChart"></div>
     </div>
 
+    <!-- AdSense審査＆SEO対策：扶養制度の解説ガイドセクション -->
+    <article class="card guide-article">
+      <span class="label">扶養の壁・基礎知識ガイド（令和8年・2026年最新制度対応）</span>
+      <h3>1. 「社会保険の壁」と「税金の壁」は全く別の仕組み</h3>
+      <p>アルバイトの収入制限には大きく分けて2つの基準があります。1つは親の健康保険から外れて自分で国民年金・国民健康保険を払う<strong>「社会保険の壁（19〜22歳は150万円未満・それ以外は130万円未満）」</strong>で、多くの健康保険組合では<strong>交通費も含めた総支給額</strong>で判定されます。</p>
+      <p>もう1つは親の所得税・住民税の控除額に影響する<strong>「税金の壁（19〜22歳は159万円以下・それ以外は136万円以下）」</strong>です。こちらは交通費を除いた給与収入のみで判定され、1月1日〜12月31日に<strong>実際に給与が支払われた日</strong>が基準になります。そのため、12月勤務・翌年1月払いのバイト代は翌年の収入としてカウントされます。</p>
+
+      <h3>2. 2026年最新「特定親族特別控除（159万〜197万）」とは？</h3>
+      <p>19歳以上23歳未満の大学生年代については、年収159万円までは親の扶養控除（63万円）が満額適用されます。さらに159万円を超えても197万円までは控除額が段階的に減額される仕組み（特定親族特別控除）が導入されており、1円超えただけで親の税金が急に数万円跳ね上がる「崖」が緩和されています。</p>
+
+      <h3>3. なぜ「働き損ゾーン」が生まれるのか？</h3>
+      <p>年収150万円（または130万円）の社会保険の壁をわずかに超えると、年間約24万〜30万円前後の社会保険料負担が新たに発生します。壁ギリギリで働いた場合よりも世帯全体の手取りが減ってしまう区間を<strong>「働き損ゾーン」</strong>と呼びます。予定シフトの段階であれば壁以下に調整し、すでに超えることが確定している場合は損益分岐点（損を取り返す年収ライン）までしっかり稼ぎ切るのが合理的です。</p>
+    </article>
+
     <footer class="app-footer">
       <div class="footer-links">
         <span onclick="openLegalModal('terms')">利用規約・免責事項</span>
@@ -170,7 +193,7 @@
     </footer>
   </div>
 
-  <!-- タブ2：履歴・カレンダー・一括取込 -->
+  <!-- タブ2：履歴・カレンダー・明細補正・一括取込 -->
   <div id="tab-history" class="tab-content">
     <div class="card">
       <div class="mode-switch">
@@ -203,6 +226,26 @@
       </div>
     </div>
 
+    <!-- 給与明細の確定額による月別上書き補正 -->
+    <div class="card">
+      <span class="label">給与明細の実績額で月合計を補正（1円単位の誤差調整）</span>
+      <div class="row">
+        <select id="overrideMonthSelect" style="width:95px;" onchange="loadMonthOverrideInputs()">
+          <option value="1">1月</option><option value="2">2月</option><option value="3">3月</option><option value="4">4月</option>
+          <option value="5">5月</option><option value="6">6月</option><option value="7">7月</option><option value="8">8月</option>
+          <option value="9">9月</option><option value="10">10月</option><option value="11">11月</option><option value="12" selected>12月</option>
+        </select>
+        <input type="number" id="overrideWageInput" placeholder="明細の課税給与額(円)" />
+        <input type="number" id="overrideTransportInput" placeholder="交通費(円)" style="width:110px;" />
+      </div>
+      <div class="row" style="margin-bottom:0;">
+        <button class="btn-primary" onclick="saveMonthOverride()" style="flex:2;">この月の確定額を上書き保存</button>
+        <button class="btn-secondary" onclick="clearMonthOverride()" style="flex:1; margin-top:0;">解除</button>
+      </div>
+      <div id="overrideActiveList" style="margin-top:10px;"></div>
+    </div>
+
+    <!-- シフト一括取り込み -->
     <div class="card">
       <span class="label">シフト一括取り込み（LINEコピペ / カレンダー）</span>
       <div class="mode-switch">
@@ -259,9 +302,11 @@
       </div>
     </div>
 
+    <!-- SNS画像シェア＆レポート出力 -->
     <div class="card">
-      <span class="label">家族への共有・レポート出力</span>
-      <button class="btn-primary" onclick="copyParentShareText()" style="margin-bottom:8px;">LINEで親に現在の扶養状況をコピーして送る</button>
+      <span class="label">SNSシェアカード画像・家族共有・レポート出力</span>
+      <button class="btn-primary" onclick="generateShareCardImage()" style="margin-bottom:8px; background:linear-gradient(135deg,#0F172A,#2563EB);">SNSシェア用の扶養ステータス画像を保存・共有</button>
+      <button class="btn-secondary" onclick="copyParentShareText()" style="margin-top:0; margin-bottom:8px;">LINEで親に現在の扶養状況をコピーして送る</button>
       <button class="btn-export" onclick="exportCSV()"><span id="exportYearLabel">2026</span>年の収入・損得判定をCSV保存</button>
       <button class="btn-secondary" onclick="exportICS()"><span id="exportIcsYearLabel">2026</span>年のシフトをカレンダー(.ics)で書き出す</button>
     </div>
@@ -372,13 +417,17 @@
     </div>
 
     <div class="card">
-      <span class="label">バイト先の登録（時給・1日あたりの交通費）</span>
+      <span class="label">バイト先の登録（時給・交通費・給与支払月）</span>
       <div class="row">
         <input type="text" id="newJobName" placeholder="バイト先名（例: カフェ）" />
         <input type="number" id="newJobWage" placeholder="時給（円）" style="width:110px;" />
       </div>
       <div class="row">
-        <input type="number" id="newJobTransport" placeholder="1日の往復交通費（円）" />
+        <input type="number" id="newJobTransport" placeholder="1日の往復交通費（円）" style="flex:1;" />
+        <select id="newJobPayTiming" style="flex:1;">
+          <option value="next">翌月払い（12月分→翌年扱い）</option>
+          <option value="same">当月払い（12月分→今年扱い）</option>
+        </select>
       </div>
       <button class="btn-primary" onclick="addJob()">バイト先を追加する</button>
       <div id="jobList" style="margin-top:12px;"></div>
